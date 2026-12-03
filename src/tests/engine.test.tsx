@@ -437,6 +437,11 @@ describe("offline URL analysis", () => {
       analyzeUrls("https://[invalid and https:// and https://%zz"),
     ).not.toThrow();
   });
+  it("preserves IPv6 brackets and balanced paths while removing outer wrappers", () => {
+    const result = analyzeUrls("(https://[::1]). [https://127.0.0.1/login] https://bit.ly/topic(one)");
+    expect(result.find(f => f.ruleId === "U02")?.evidence.map(e => e.text)).toEqual(["https://[::1]", "https://127.0.0.1/login"]);
+    expect(result.find(f => f.ruleId === "U01")?.evidence[0]?.text).toBe("https://bit.ly/topic(one)");
+  });
   it("does not label every ordinary URL suspicious", () => {
     expect(analyzeUrls("https://paperbird.example/help")).toEqual([]);
   });

@@ -57,11 +57,13 @@ flowchart LR
   UI --> V[Input and language validation]
   V --> N[Unicode normalization + original offset map]
   N --> S[Scam rules + offline URL parsing]
-  N --> P[Privacy rules + disclosure coverage]
+  N --> P[Privacy clause rules]
+  N --> D[Independent disclosure coverage]
   S --> C[Contextual compound findings]
   C --> W[Unique rule weights + category caps]
   P --> W
   W --> R[Typed deterministic result]
+  D --> R
   R --> E[Evidence + score + next actions]
   E --> UI
 ```
@@ -126,6 +128,8 @@ Follow [the demo script](docs/DEMO.md). Use [presentation notes and seven-minute
 Alternatively, from this folder with an authenticated Vercel CLI: `npx vercel`, then `npx vercel --prod`. The owner must review login/linking prompts. No deployment was performed or claimed during implementation.
 
 `vercel.json` supplies SPA rewrites and security headers. Production `connect-src 'none'` prevents script-initiated network connections; static script/style/image requests still load from the same origin. Host-level page/asset logs may contain ordinary connection metadata, but submitted text is neither placed in URLs nor transmitted.
+
+Windows note: Git may report different sandbox/interactive file ownership. [SUBMISSION.md](docs/SUBMISSION.md) explains a per-command trust option scoped to this known project; no global Git safety setting was changed.
 
 ## Privacy boundaries
 

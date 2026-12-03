@@ -930,6 +930,35 @@
     transition: none !important;
   }
 }
+.finding-body > p,
+.finding-action p,
+.finding-body blockquote p,
+.score-overview > p,
+.coverage-intro p,
+.coverage-row > p,
+.next-steps li,
+.original-text,
+.privacy-notice p,
+.tool-card > p,
+.hero-description,
+.document-body p,
+.document-body li,
+.about-body p {
+  font-size: 16px;
+}
+.honesty-note p,
+.limitations li,
+.input-disclaimer,
+.scope-field legend,
+.scope-field label,
+.filters select {
+  font-size: 14px;
+}
+@media (max-width: 380px) {
+  .filters { flex-wrap: wrap; }
+  .filters > svg { display: none; }
+  .filters select { width: 100%; flex-basis: 100%; }
+}
 @media print {
   .site-header,
   .site-footer,

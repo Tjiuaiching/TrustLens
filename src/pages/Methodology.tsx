@@ -169,7 +169,7 @@ export function Methodology() {
               ))}
             </ul>
             <p>
-              Supporting findings must occur within 600 normalized characters.
+              Supporting findings must occur within 600 original-text characters.
               The job context must also appear within 180 characters of fee
               evidence. This is a proximity heuristic, not semantic
               understanding.

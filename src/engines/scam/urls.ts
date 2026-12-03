@@ -1,11 +1,32 @@
 import type { RiskIndicator } from "../../types/analysis";
 
+/** Remove unmatched wrappers, while preserving a valid IPv6 host or balanced URL path. */
+function trimUrlPunctuation(value: string): string {
+  const opening: Record<string, string> = { "(": ")", "[": "]", "{": "}" };
+  const balance: Record<string, number> = { ")": 0, "]": 0, "}": 0 };
+  for (const char of value) {
+    const closing = opening[char];
+    if (closing) balance[closing] = (balance[closing] ?? 0) + 1;
+    else if (char in balance) balance[char] = (balance[char] ?? 0) - 1;
+  }
+  let end = value.length;
+  while (end > 0) {
+    const tail = value[end - 1] ?? "";
+    if (/[.,;!?]/u.test(tail)) end--;
+    else if ((balance[tail] ?? 0) < 0) {
+      balance[tail] = (balance[tail] ?? 0) + 1;
+      end--;
+    } else break;
+  }
+  return value.slice(0, end);
+}
+
 /** Pure lexical parsing: no fetch, DNS lookup, navigation, or reputation request. */
 export function analyzeUrls(text: string): RiskIndicator[] {
   const results = new Map<string, RiskIndicator>();
   const patterns = /\b(?:https?:\/\/|www\.)[^\s<>"']+/giu;
   for (const match of text.matchAll(patterns)) {
-    const raw = match[0].replace(/[.,;!?)\]}]+$/u, "");
+    const raw = trimUrlPunctuation(match[0]);
     let url: URL;
     try {
       url = new URL(/^www\./iu.test(raw) ? `https://${raw}` : raw);

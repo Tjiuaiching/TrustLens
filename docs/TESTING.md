@@ -8,7 +8,7 @@ Verified during implementation on **December 3, 2026** (client date), Windows, N
 | --- | --- |
 | `npm install` | Successful; lockfile committed. Use `npm.cmd` in restricted PowerShell. |
 | `npm run lint` | Passed with zero errors and warnings after declaring the Node environment for the HTTP helper. |
-| `npm run test` / `npm run test:coverage` | **71 tests passed** in the final regression suite. |
+| `npm run test` / `npm run test:coverage` | **72 tests passed** in the final regression suite. |
 | `npm run build` | Passed: strict TypeScript and production Vite bundle. |
 | `npm run dev` | Starts successfully at `http://127.0.0.1:5173/`. |
 | `npm run preview` | Starts successfully at `http://127.0.0.1:4173/`. |
@@ -26,10 +26,10 @@ V8 coverage is configured for `src/engines/**` and `src/utils/**`, not the full 
 
 | Metric | Actual result |
 | --- | --- |
-| Statements | 96.75% (179/185) |
-| Branches | 88.95% (145/163) |
-| Functions | 100% (39/39) |
-| Lines | 97.6% (163/167) |
+| Statements | 98.52% (200/203) |
+| Branches | 88.95% (161/181) |
+| Functions | 100% (40/40) |
+| Lines | 98.89% (179/181) |
 
 These are code execution metrics from a small fixture suite. They are **not detection accuracy, recall, precision, a false-positive rate or population evidence**. Uncovered branches include fallback/conditional paths in context mapping, compounds, URL evidence limits and overlap handling. HTML coverage is generated under ignored `coverage/`.
 
@@ -49,7 +49,7 @@ These are code execution metrics from a small fixture suite. They are **not dete
 - Full-policy versus excerpt handling, missing disclosures with zero fabricated evidence and unchanged concern scoring across scope.
 - Exact evidence offsets for every demo, fullwidth characters, ligatures, emoji, curly apostrophes and newlines.
 - Overlap merging, invalid-span rejection and server-rendered HTML escaping with malicious script/image text.
-- URL parsing without network requests, shorteners, numeric hosts, punycode, embedded usernames, sentence punctuation, www forms, malformed URLs and link caps.
+- URL parsing without network requests, shorteners, numeric hosts including bare IPv6, punycode, embedded usernames, sentence punctuation, balanced paths and outer wrappers, www forms, malformed URLs and link caps.
 
 The URL test stubs `fetch` to throw if called. Source inspection confirms no network/navigation API is present in the engine. The rendering test exercises real React text-node output; it does not claim browser execution of a full UI test.
 
@@ -59,6 +59,7 @@ The URL test stubs `fetch` to throw if called. Source inspection confirms no net
 2. A greedy credential pattern could consume a second, positive request after a negated first request. Credential gaps now stop at the first eligible secret term.
 3. www-prefixed shorteners were parsed but did not match the known shortener list. Host canonicalization now ignores that prefix.
 4. A promise not to make unannounced policy changes could trigger the positive change rule. That rule now uses the negation check, with English/Indonesian regressions.
+5. Sentence punctuation trimming could remove the closing bracket of a bare IPv6 host. Linear bracket balancing now preserves valid hosts and balanced paths while removing unmatched outer wrappers.
 
 No tests were disabled and no TypeScript or lint rules were weakened to pass checks.
 
