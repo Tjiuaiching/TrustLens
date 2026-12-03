@@ -1,23 +1,49 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ShieldCheck,
   ScanText,
   FileText,
   LockKeyhole,
-  Languages,
   Search,
-  Check,
   CircleHelp,
-  ExternalLink,
 } from "lucide-react";
+import { SherpawMascot } from "../components/SherpawMascot";
 
+const CLUES = {
+  suspended: {
+    title: "Pressure through consequences",
+    explanation:
+      "Threatening account suspension can pressure you into acting before verifying a request.",
+  },
+  code: {
+    title: "A request for a secret",
+    explanation:
+      "Requests to share verification codes may be attempts to gain access to an account.",
+  },
+  immediately: {
+    title: "An artificial deadline",
+    explanation:
+      "Urgency can discourage independent verification. Pause and check through a channel you know.",
+  },
+};
 export function Home() {
+  const [clue, setClue] = useState<keyof typeof CLUES>("code");
+  const phrase = (id: keyof typeof CLUES, text: string) => (
+    <button
+      className="hero-clue"
+      aria-pressed={clue === id}
+      aria-controls="hero-clue-copy"
+      onClick={() => setClue(id)}
+    >
+      {text}
+    </button>
+  );
   return (
     <>
-      <section className="home-hero page-width">
+      <section className="home-hero page-width refined-hero">
         <div className="hero-copy">
           <p className="eyebrow">
-            <span /> A clearer view of digital trust
+            <span /> A closer look at digital trust
           </p>
           <h1>
             Understand
@@ -25,141 +51,108 @@ export function Home() {
             before you <em>trust.</em>
           </h1>
           <p className="hero-description">
-            A suspicious message. A privacy policy you didn’t read.
-            <br className="desktop-break" /> Get a clearer picture before you
-            take the next step.
+            Look beyond a suspicious message or a privacy policy. See the
+            evidence, understand the concern, choose your next step.
           </p>
           <div className="hero-actions">
             <Link to="/scam" className="button button-primary">
               <ScanText size={19} /> Check a message
             </Link>
             <Link to="/privacy" className="button button-secondary">
-              Read a privacy policy
+              <FileText size={18} /> Review a privacy policy
             </Link>
           </div>
           <p className="hero-assurance">
-            <LockKeyhole size={15} /> Your text stays in your browser. Always.
+            <LockKeyhole size={17} />
+            <span>
+              Your text is processed in your browser and is not uploaded for
+              analysis.
+            </span>
           </p>
         </div>
         <div
-          className="hero-illustration"
-          aria-label="Illustration: a message examined for evidence"
+          className="hero-case"
+          aria-label="Interactive fictional message preview"
         >
-          <div className="illustration-orbit orbit-one" />
-          <div className="illustration-orbit orbit-two" />
-          <div className="specimen">
+          <div className="specimen interactive-specimen">
             <div className="specimen-top">
               <span className="specimen-sender">
                 <span className="avatar">N</span>
                 <span>
-                  Northstar support<small>Fictional message</small>
+                  Northstar support<small>Fictional educational example</small>
                 </span>
               </span>
-              <span className="specimen-time">Just now</span>
+              <Search size={19} />
             </div>
-            <p>
-              Your account will be <mark>suspended</mark>.<br />
-              Send your <mark>verification code</mark>
-              <br />
-              <mark>immediately</mark> to restore access.
+            <div
+              className="specimen-message"
+              role="group"
+              aria-label="Select a phrase to explore its meaning"
+            >
+              Your account will be {phrase("suspended", "suspended")}.<br />
+              Send your {phrase("code", "verification code")}{" "}
+              {phrase("immediately", "immediately")} to restore access.
+            </div>
+            <p className="specimen-note">
+              Select a highlighted phrase. This preview is curated, not a live
+              analysis.
             </p>
-            <div className="specimen-note">
-              <Search size={15} /> Look closer before you respond.
-            </div>
           </div>
-          <div className="evidence-float">
-            <span className="evidence-float-icon">
-              <ShieldCheck size={27} />
-            </span>
-            <div>
-              <strong>The evidence, explained.</strong>
-              <span>Understand what deserves a second look.</span>
-            </div>
+          <SherpawMascot
+            state="ready"
+            variant="hero"
+            dialogue={false}
+            priority
+          />
+          <div
+            className="hero-clue-note"
+            id="hero-clue-copy"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <span className="eyebrow">A clue worth checking</span>
+            <strong>{CLUES[clue].title}</strong>
+            <p>{CLUES[clue].explanation}</p>
           </div>
-          <span className="illustration-caption">
-            LESS GUESSWORK. MORE CONTEXT.
-          </span>
         </div>
       </section>
-      <section
-        className="tool-section page-width"
-        aria-labelledby="tools-title"
-      >
+      <section className="home-tools page-width" aria-labelledby="tools-title">
         <div className="section-heading">
-          <div>
-            <p className="eyebrow">Your digital second opinion</p>
-            <h2 id="tools-title">What would you like to understand?</h2>
-          </div>
-          <span>Two tools. One more informed you.</span>
+          <h2 id="tools-title">Choose what to investigate.</h2>
+          <span>English & Bahasa Indonesia inputs</span>
         </div>
-        <div className="tool-grid">
-          <Link className="tool-card" to="/scam">
-            <div className="tool-card-top">
-              <span className="tool-icon">
-                <ScanText size={26} />
-              </span>
-              <span className="text-link">
-                Open analyzer <ExternalLink size={15} />
-              </span>
+        <div className="home-tool-links">
+          <Link to="/scam">
+            <ScanText size={26} />
+            <div>
+              <h3>A message or offer</h3>
+              <p>
+                Examine pressure, sensitive requests and unusual payment
+                patterns.
+              </p>
             </div>
-            <h3>Does this message feel off?</h3>
-            <p>
-              Spot pressure, unusual requests and other scam indicators in
-              messages, emails and offers.
-            </p>
-            <div className="tool-tags">
-              <span>Messages & emails</span>
-              <span>English & Indonesian</span>
-            </div>
+            <span>Scam analyzer</span>
           </Link>
-          <Link className="tool-card" to="/privacy">
-            <div className="tool-card-top">
-              <span className="tool-icon">
-                <FileText size={26} />
-              </span>
-              <span className="text-link">
-                Open analyzer <ExternalLink size={15} />
-              </span>
+          <Link to="/privacy">
+            <FileText size={26} />
+            <div>
+              <h3>A policy or agreement</h3>
+              <p>
+                Review concerning clauses and what the provided text discloses.
+              </p>
             </div>
-            <h3>What are you agreeing to?</h3>
-            <p>
-              Make sense of data sharing, tracking and the privacy choices
-              buried in a policy.
-            </p>
-            <div className="tool-tags">
-              <span>Policies & terms</span>
-              <span>Full text or excerpts</span>
-            </div>
+            <span>Privacy analyzer</span>
           </Link>
         </div>
       </section>
-      <section className="principles page-width">
-        <div>
-          <LockKeyhole />
-          <h3>Private, by default.</h3>
-          <p>No uploads, accounts or stored messages.</p>
-        </div>
-        <div>
-          <Search />
-          <h3>Evidence over guesswork.</h3>
-          <p>Every finding points to your original text.</p>
-        </div>
-        <div>
-          <Languages />
-          <h3>Built for everyday words.</h3>
-          <p>English and Indonesian. Plain explanations.</p>
-        </div>
-      </section>
-      <section className="honesty-note page-width">
+      <section className="honesty-note page-width home-limit">
         <CircleHelp size={21} />
         <p>
-          <strong>A useful lens, not a safety guarantee.</strong> TrustLens
-          finds patterns using transparent rules. It can miss things. A low
-          score doesn’t mean a message or policy is safe.
+          <strong>A reading aid, not a safety verdict.</strong> Transparent
+          rules can miss or misinterpret wording. A low score does not establish
+          safety.
         </p>
-        <Link to="/methodology">
-          <Check size={15} /> See how it works
-        </Link>
+        <Link to="/methodology">How it works</Link>
       </section>
     </>
   );

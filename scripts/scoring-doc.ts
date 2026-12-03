@@ -5,6 +5,9 @@ import { PRIVACY_RULES } from "../src/rules/privacy";
 import { COMPOUND_RULES } from "../src/engines/scam/compounds";
 import { analyze } from "../src/engines/analyze";
 import { EXAMPLES } from "../src/data/examples";
+import { scoringTotals } from "../src/utils/investigation";
+
+const cappedDemo = scoringTotals(analyze(EXAMPLES.find(example => example.id === "bank")!));
 
 const lines = [
   "# Scoring methodology",
@@ -78,6 +81,14 @@ const lines = [
   "## Example calculation",
   "",
   "`Please send your OTP immediately.` produces S01 urgency 12 + S03 secret request 28 + C01 compound 15 = **55**, elevated concern. No rule repetition changes that score.",
+  "",
+  "## Investigation workspace totals",
+  "",
+  "The Score breakdown reads `CategoryScore.score`, where category caps have already been applied. It sums those category contributions exactly once, including the combined-signals category. It displays `AnalysisResult.score` as the final score; it does not calculate a replacement risk assessment.",
+  "",
+  `For the bundled bank example, the actual rule-weight total is ${cappedDemo.rawTotal}; category caps remove ${cappedDemo.categoryReduction}, leaving ${cappedDemo.totalBeforeCap} before the overall cap. Combined signals contribute ${cappedDemo.compoundContribution} within that total. The maximum is ${cappedDemo.maximum}, the overall cap removes ${cappedDemo.overallReduction}, and the final score is ${cappedDemo.finalScore}. These documentation values are generated from the engine; no example total is hardcoded in the interface.`,
+  "",
+  "Category bars represent applied points relative to that category's cap, never a probability. Per-rule technical details expose base/applied weights and original offsets. Missing disclosures remain independent of these totals. Engine version, weights, thresholds and rules were unchanged by the UI refinement.",
   "",
   "## Bundled examples (computed by this script)",
   "",

@@ -1,94 +1,102 @@
-# Verification record
+# Refinement verification record
 
-Verified during implementation on **December 3, 2026** (client date), Windows, Node **24.14.1**, npm **11.11.0**. These are actual executed checks, not an accuracy evaluation. The app requires no credentials for analysis.
+Date: **December 4, 2026** (client date). Windows, Node 24.14.1, npm 11.11.0. The original 72-test suite passed before changes and remains byte-for-byte unchanged. Engine, rule, type and bundled-example source files are unchanged. This report separates executed checks from unverified browser behavior.
 
-## Automated results
+## Actual automated results
 
 | Check | Result |
 | --- | --- |
-| `npm install` | Successful; lockfile committed. Use `npm.cmd` in restricted PowerShell. |
-| `npm run lint` | Passed with zero errors and warnings after declaring the Node environment for the HTTP helper. |
-| `npm run test` / `npm run test:coverage` | **72 tests passed** in the final regression suite. |
-| `npm run build` | Passed: strict TypeScript and production Vite bundle. |
-| `npm run dev` | Starts successfully at `http://127.0.0.1:5173/`. |
-| `npm run preview` | Starts successfully at `http://127.0.0.1:4173/`. |
-| `node scripts/check-preview.mjs` | Passed: six document paths and three local assets over HTTP. |
-| `npm audit` | Zero vulnerabilities after upgrading Vitest and its coverage package to patched 5.1.2. |
-| PDF presentation | Seven pages generated, text extracted, 71 text boxes within bounds, no text overlap; all seven rendered PNGs visually inspected. |
-| Browser visual / interaction QA | **Not completed.** See environment limits below. |
-| Public Vercel deployment | **Not performed or verified.** No deployment credentials were present. |
+| `npm run test` with coverage | **140 tests passed, zero failed**, across four files |
+| Original `engine.test.tsx` | **72 passed**; unchanged |
+| `workspace.test.ts` | **38 passed**: state mapping, snapshots, overlaps, filters, totals |
+| `interface.test.tsx` | **23 passed**: React DOM interaction workflows in jsdom |
+| `mascot-assets.test.ts` | **7 passed**: all supplied files, hashes, dimensions and derivative paths |
+| `npm run lint` | **Passed**, zero warnings/errors |
+| `npm run build` | **Passed**, strict TypeScript and production Vite build |
+| `npm run docs:scoring` | Passed; rule tables and example totals generated from executable data |
+| `npm run dev` | Starts successfully; this refinement's isolated server selected port 5174 because 5173 was already occupied |
+| `npm run preview` | Starts successfully on port 4173 |
+| `node scripts/check-preview.mjs` | Passed: **6 document routes, 3 app assets, 18 mascot image paths** |
+| Image conversion | All six PNG originals preserved; full WebP RGBA pixels match; responsive WebP pixels match the expected proportional resizes |
+| Image inspection | All original poses and all six responsive derivatives visually inspected as local images |
+| Real browser / responsive visual QA | **Unavailable / unverified** |
+| Public deployment | **Not authorized, performed or verified** during refinement |
 
-The preview smoke check covers `/`, `/scam`, `/privacy`, `/methodology`, `/about` and an unknown document route, along with the emitted JavaScript, CSS and icon. It confirms HTTP delivery, **not** React interaction, mobile layout, browser accessibility or actual Vercel rewrite/header behavior.
+The final dependency audit is recorded in DELIVERY.md. Two development-only tools were added: React Testing Library and jsdom. Production dependencies did not change. No tests, TypeScript settings or lint rules were disabled or weakened. An unsupported test-query option was corrected; a pending-state regression uses controlled test timers without changing application timing or increasing the test timeout.
 
-## Code coverage
+## What the tests establish
 
-V8 coverage is configured for `src/engines/**` and `src/utils/**`, not the full React UI. Recorded final regression run:
+- Real engine results still cover benign/suspicious English and Indonesian input, validation, 30,000+ characters, the 100,000 limit, negation, compounds, category and overall caps, deterministic output, Unicode offsets and offline URLs.
+- Sherpaw maps empty, input-present, actual pending, insufficient context, every real concern classification, stale and reset states. Repeated typing in the same state preserves the image element; image failures preserve dialogue and controls.
+- The homepage offers both analyzer actions and keyboard-focusable phrase buttons. The educational preview is explicitly labelled as curated and renders no fake live score.
+- Completed results replace the editor with a real overview, priority action and collapsed findings. Selecting a finding selects its source; selecting shared source evidence opens related findings. Pointer-equivalent DOM events and keyboard tab navigation are exercised.
+- Filters retain category/severity behavior, expose an empty state, and reset appropriately when source navigation needs hidden findings. Edit keeps the previous snapshot; stale highlights remain attached to that original text. Reanalysis and Start fresh reset the intended state.
+- Internal navigation to Methodology and back preserves the draft in page memory. No persistent history is added.
+- Full-policy and partial-excerpt scope remain distinct; missing disclosure topics do not add points. Ordinary/protective observations remain separate from weighted concerns.
+- The bank fixture's presentation totals are **131 raw → 129 after category caps → 100 final**, with combined signals counted once. The 55-point miniature and excerpt scope checks remain dynamic engine results.
+- Malicious-looking HTML renders as literal text; original content contains no executable script/image/anchor elements. Unicode, long URLs, overlapping/repeated spans and long policies preserve every original character.
+- Asset tests verify original PNG signatures, RGBA format, dimensions and SHA-256 hashes, plus local full/responsive WebP paths and recorded byte lengths.
 
-| Metric | Actual result |
+The original text renderer's assertions and engine network-isolation tests remain intact. jsdom does not render browser layout or load images like a real browser. It cannot establish pixel geometry, actual touch behavior, screen-reader output, observed network traffic or visual contrast.
+
+## Measured code coverage
+
+V8 scope remains `src/engines/**` and `src/utils/**`; component files are not included in these percentages. The new React components are exercised by the separate DOM tests.
+
+| Metric | Actual final run |
 | --- | --- |
-| Statements | 98.52% (200/203) |
-| Branches | 88.95% (161/181) |
-| Functions | 100% (40/40) |
-| Lines | 98.89% (179/181) |
+| Statements | 98.20% (273/278) |
+| Branches | 89.25% (216/242) |
+| Functions | 100% (65/65) |
+| Lines | 98.38% (243/247) |
 
-These are code execution metrics from a small fixture suite. They are **not detection accuracy, recall, precision, a false-positive rate or population evidence**. Uncovered branches include fallback/conditional paths in context mapping, compounds, URL evidence limits and overlap handling. HTML coverage is generated under ignored `coverage/`.
+These metrics describe execution of selected code, **not detection accuracy, precision, recall, calibration or population-level evidence**. Fallback and conditional paths remain uncovered. The HTML report is generated in ignored `coverage/`.
 
-## Regression scope
+## Source and accessibility review
 
-`src/tests/engine.test.tsx` contains realistic fixtures and targeted edge cases:
+Source inspection confirms safe React text rendering, no input logging, no storage API, no analytics/remote fonts, no analysis fetch/navigation and no new backend or AI dependency. Formal text labels identify severity and observation kinds; color is supplementary. Native buttons implement hero/highlight interactions, ARIA controls expose accordions, and result tabs use arrow/Home/End navigation with a single active tab stop. Explicit focus navigation is covered in DOM tests. Motion is limited to subtle hover movement and respects `prefers-reduced-motion`.
 
-- Empty and whitespace-only input; short context; unsupported language; unrelated policy input.
-- More than 30,000 characters; exact 100,000-character maximum; oversized input rejection.
-- Benign English and Indonesian reminders, suspicious English bank/prize/marketplace messages and an Indonesian job offer.
-- Urgency, credential and identity requests, explicit authority claims, remote access, secrecy and unusual payments.
-- Compounds, proximity limits, duplicate rule prevention, real category-cap allocation and overall cap of 100.
-- Deterministic full output, deduplicated actions and stable priority ordering.
-- Protective English/Indonesian OTP warnings, ordinary payments and a positive request after negation.
-- Privacy advertising, sale, third-party service providers, tracking, retention, control restrictions, protective wording and international processing.
-- “We do not sell your data,” Indonesian no-sale wording and promises not to change a policy without notice.
-- Full-policy versus excerpt handling, missing disclosures with zero fabricated evidence and unchanged concern scoring across scope.
-- Exact evidence offsets for every demo, fullwidth characters, ligatures, emoji, curly apostrophes and newlines.
-- Overlap merging, invalid-span rejection and server-rendered HTML escaping with malicious script/image text.
-- URL parsing without network requests, shorteners, numeric hosts including bare IPv6, punycode, embedded usernames, sentence punctuation, balanced paths and outer wrappers, www forms, malformed URLs and link caps.
+Key opaque text/background pairs were calculated from the CSS palette (body, muted text, primary button, caution, high concern, mascot speech, selected hero clue, selected evidence and textarea placeholder). The selected clue color and placeholder were refined for readability. This is a source-level palette check, **not a completed browser accessibility or WCAG conformance audit**.
 
-The URL test stubs `fetch` to throw if called. Source inspection confirms no network/navigation API is present in the engine. The rendering test exercises real React text-node output; it does not claim browser execution of a full UI test.
+## Environment and browser limit
 
-## Discovered issues that were fixed
+Vite/esbuild still require the approved execution path because the Windows sandbox blocks config-loader parent-directory traversal. `npm.cmd` avoids PowerShell's npm script execution-policy restriction; system execution policy was not changed.
 
-1. A bank authority claim in the preceding sentence was missed because request context was limited to one clause. Authority rules now use a bounded nearby request window.
-2. A greedy credential pattern could consume a second, positive request after a negated first request. Credential gaps now stop at the first eligible secret term.
-3. www-prefixed shorteners were parsed but did not match the known shortener list. Host canonicalization now ignores that prefix.
-4. A promise not to make unannounced policy changes could trigger the positive change rule. That rule now uses the negation check, with English/Indonesian regressions.
-5. Sentence punctuation trimming could remove the closing bracket of a bare IPv6 host. Linear bracket balancing now preserves valid hosts and balanced paths while removing unmatched outer wrappers.
+The safe browser attempt opened only a new in-app tab at the refinement server URL. It failed with **“The browser access host is unavailable.”** No unrelated Chrome window, account, private tab or browsing history was accessed. No browser-permission workaround was attempted. No UI screenshot, real viewport check, console inspection, touch test or completed screen-reader/DevTools network audit is claimed.
 
-No tests were disabled and no TypeScript or lint rules were weakened to pass checks.
+## Required real-browser matrix — all pending
 
-## Environment limits
+| Viewport | Status / emphasis |
+| --- | --- |
+| 1440 × 900 | Unverified: hero balance, full overview, sticky source |
+| 1366 × 768 | Unverified: compact editor and Analyze visibility |
+| 1280 × 720 | Unverified: above-fold action and short-height layout |
+| Approximately 1024px width | Unverified: panel widths and tab labels |
+| Approximately 768px width | Unverified: stacked result workspace and source disclosure |
+| 390px width | Unverified: touch targets and mobile source navigation |
+| 375px width | Unverified: wrapping, controls and mascot proportions |
+| 320px width | Unverified: narrow filters, long URLs and horizontal overflow |
 
-The initial Windows sandbox prevented esbuild from traversing parent directories during config loading and blocked registry access. Dependency installation and Vite/Vitest checks succeeded through the approved execution path. This is an environment permission issue, not an instruction to change system execution policy. `npm.cmd` avoids the blocked PowerShell npm script.
+Narrow-screen navigation is simulated with a media-query stub in DOM tests. This does **not** verify any of the viewport rows above.
 
-The browser access host was unavailable. A native Chrome connection was rejected by automatic permission review because the selected pre-existing window contained unrelated private content. A fresh direct local-app tab could not open because the browser host remained unavailable. No private browsing content was read. **No desktop/mobile screenshot, real browser interaction, DevTools network observation or completed browser accessibility audit is claimed.**
+## Manual QA checklist
 
-## Manual browser checklist (owner)
-
-Use a current browser at 1440×900, 768×1024 and 390×844; additionally check 320px width and 200% text zoom.
-
-- [ ] Home has clear entry actions and no horizontal overflow.
-- [ ] Main navigation and mobile menu work; active routes are visible. Unknown routes show the 404 page.
-- [ ] Empty input announces validation. Short/unsupported input gets no numeric score.
-- [ ] All twelve examples load the right text; privacy excerpts select excerpt mode.
-- [ ] Analyze produces real evidence and updates when text changes; stale-result notice appears before rerunning.
-- [ ] Clear and Start fresh remove input/result state. Route changes and reload clear text.
-- [ ] Category and severity filters work and show useful empty states.
-- [ ] Evidence/original/coverage tabs work by mouse and arrow/Home/End keys; focus is visible.
-- [ ] Highlights contain exact text and safely merge overlapping spans. Analyzed URLs are not clickable.
-- [ ] Full/excerpt coverage messages explain absence accurately, without extra missing-topic points.
-- [ ] Results are announced and receive focus after analysis. Check screen-reader order and contrast.
-- [ ] The mobile layout is a usable single column; filters and long evidence fit the viewport.
-- [ ] Input of 30,000+ characters remains responsive; the 100,000 limit is visible.
-- [ ] In DevTools Network, analysis causes no request containing submitted text. Initial asset requests are expected.
-- [ ] No local/session storage, cookies, analytics or remote fonts appear from app code.
-- [ ] Production: directly open/refresh nested URLs and verify CSP, referrer and content-type headers.
+- [ ] Home: both entry actions visible, six supplied poses correctly served, phrase buttons work by keyboard/pointer/touch; curated preview has no live score.
+- [ ] At each viewport: check headline, navigation, mascot overlap, clipping, footer, wrapping, horizontal overflow and 200% text zoom.
+- [ ] Initial editor: Analyze is visible without unnecessary desktop scrolling; examples, count, Clear and full/excerpt scope remain accessible.
+- [ ] Scam flow: sleepy → investigating → actual high concern/alert; review score and priority action.
+- [ ] Open a finding, reveal its original evidence, select an overlapping highlight, switch related findings and verify selection/focus in both directions.
+- [ ] On mobile: Show text, View in original text and Return to finding work without troublesome nested scrolling.
+- [ ] Check Evidence / Score breakdown / Recommended actions / Disclosure coverage tabs with keyboard arrows, Home/End and visible focus.
+- [ ] Inspect category/overall reductions; combined contributions occur once; values match the actual input's result.
+- [ ] Filters, empty-filter feedback and technical details work without changing the score.
+- [ ] Edit text/scope, inspect the explicitly stale previous snapshot, reanalyze and Start fresh; verify all reset state.
+- [ ] Privacy: full policy, excerpt, missing topics, unclear retention, ordinary collection/sharing and protective no-sale statements remain distinct.
+- [ ] Test normal reminder, protective OTP warning, Indonesian job offer, short/empty/unsupported input, long policy, long URLs and Unicode.
+- [ ] Test reduced motion, actual screen-reader descriptions, contrast and touch target sizes. Disable/interrupt image loading; controls and formal guidance must remain usable.
+- [ ] DevTools: analysis produces no request containing submitted text, no analytics/storage or automatic URL visit; normal local asset requests are expected.
+- [ ] Confirm no unexpected console errors and all image formats decode in the target browser.
+- [ ] After owner-approved deployment: direct-open/refresh all routes; verify mascot MIME types, cache/security headers and 404 behavior. Local preview does not prove Vercel behavior.
 
 ## Reproduce
 
@@ -99,8 +107,8 @@ npm run test
 npm run test:coverage
 npm run build
 npm run preview
-# In another terminal:
-node scripts/check-preview.mjs
+# Another terminal; pass a different printed URL if the preview port is occupied:
+node scripts/check-preview.mjs http://127.0.0.1:4173
 ```
 
-Optional PDF authoring requires Python with reportlab, pymupdf and pypdf, independently of the web app. Run `python scripts/create-presentation.py`; PNGs and the layout report go to ignored `tmp/pdfs/`. Team facts can be supplied with `--team` and `--contributions`. The delivered PDF was generated from this script and visually checked.
+Optional asset regeneration: `python scripts/optimize-mascot.py` with Pillow available. This does not install a runtime image service. For asset measurements and character mapping, see SHERPAW.md; for a matching demo, see DEMO.md.

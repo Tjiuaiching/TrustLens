@@ -1,0 +1,98 @@
+[
+  {
+    "name": "sleepy",
+    "width": 1536,
+    "height": 1024,
+    "pngBytes": 1331637,
+    "webpBytes": 870114,
+    "pixelIdentical": true,
+    "alphaRange": [
+      0,
+      254
+    ],
+    "pngSha256": "fc2507e21ec9677ae14abf4a7e11c2aa33c669dc72999f239ccb55b9178f8dde",
+    "responsiveWidth": 640,
+    "responsiveHeight": 427,
+    "responsiveBytes": 108846
+  },
+  {
+    "name": "confused",
+    "width": 1312,
+    "height": 1199,
+    "pngBytes": 1257032,
+    "webpBytes": 782572,
+    "pixelIdentical": true,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "pngSha256": "4291a79e53233e02cfa12f8e66b7278f39346b5835ba2c48d6d63af88bd48a74",
+    "responsiveWidth": 640,
+    "responsiveHeight": 585,
+    "responsiveBytes": 212456
+  },
+  {
+    "name": "confident",
+    "width": 1334,
+    "height": 1179,
+    "pngBytes": 1165067,
+    "webpBytes": 720348,
+    "pixelIdentical": true,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "pngSha256": "20ef19a4265e69bc3fed0073222863fae9e73e75254d62ce643d78c4f17adb2b",
+    "responsiveWidth": 640,
+    "responsiveHeight": 566,
+    "responsiveBytes": 208952
+  },
+  {
+    "name": "alert",
+    "width": 1312,
+    "height": 1199,
+    "pngBytes": 1262330,
+    "webpBytes": 793752,
+    "pixelIdentical": true,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "pngSha256": "1e66a64a235f76cd8864207df7630b8e70bceee6fde417c56aabb841102516a6",
+    "responsiveWidth": 640,
+    "responsiveHeight": 585,
+    "responsiveBytes": 217302
+  },
+  {
+    "name": "investigating",
+    "width": 1357,
+    "height": 1159,
+    "pngBytes": 1187629,
+    "webpBytes": 746260,
+    "pixelIdentical": true,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "pngSha256": "df5e8eb3bba015d162f5398fba857c6f2dfabe2abb196cb938511b2cf7f1b0b0",
+    "responsiveWidth": 640,
+    "responsiveHeight": 547,
+    "responsiveBytes": 201212
+  },
+  {
+    "name": "suspicious",
+    "width": 1312,
+    "height": 1199,
+    "pngBytes": 1428980,
+    "webpBytes": 882680,
+    "pixelIdentical": true,
+    "alphaRange": [
+      0,
+      255
+    ],
+    "pngSha256": "0630f47b0950269dff203a3fd9514968c3a9207dcc4cdb52e04fde520913b0c9",
+    "responsiveWidth": 640,
+    "responsiveHeight": 585,
+    "responsiveBytes": 245614
+  }
+]

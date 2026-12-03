@@ -85,12 +85,17 @@ export function Methodology() {
               rating.
             </p>
             <pre className="formula">
-              score = min(100, sum of capped category scores)
+              {
+                "total before cap = sum(capped category contributions)\nfinal score = min(100, total before cap)"
+              }
             </pre>
             <p>
               Combined signals form their own category capped at 40. Within a
               category, rules receive weight in the documented rule order, up to
-              the cap. The result shows both base and applied weights.
+              the cap. The result shows both base and applied weights. In the
+              Score breakdown, you can inspect the total before the overall cap
+              and trace combined signals back to their evidence. Combined
+              signals are counted once in their own category.
             </p>
             <div className="level-list">
               {LEVELS.map((l) => (
@@ -169,9 +174,9 @@ export function Methodology() {
               ))}
             </ul>
             <p>
-              Supporting findings must occur within 600 original-text characters.
-              The job context must also appear within 180 characters of fee
-              evidence. This is a proximity heuristic, not semantic
+              Supporting findings must occur within 600 original-text
+              characters. The job context must also appear within 180 characters
+              of fee evidence. This is a proximity heuristic, not semantic
               understanding.
             </p>
             <h3>Category caps</h3>

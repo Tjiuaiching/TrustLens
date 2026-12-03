@@ -3,9 +3,16 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/((?!assets/|favicon.svg).*)", "destination": "/index.html" }
+    {
+      "source": "/((?!assets/|mascot/|favicon.svg).*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
+    {
+      "source": "/mascot/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+    },
     {
       "source": "/(.*)",
       "headers": [

@@ -1,302 +1,204 @@
 import { useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import {
-  AlertCircle,
-  BookOpen,
-  Check,
-  FileText,
-  Fingerprint,
-  FlaskConical,
-  LockKeyhole,
-  ScanText,
-  Search,
-  ShieldCheck,
-  Trash2,
-} from "lucide-react";
-import type { AnalysisMode, AnalysisResult } from "../types/analysis";
+import { Link, useOutletContext } from "react-router-dom";
+import { AlertCircle, FileText, LockKeyhole, ScanText } from "lucide-react";
+import type { AnalysisMode } from "../types/analysis";
 import { EXAMPLES } from "../data/examples";
 import { analyze } from "../engines/analyze";
-import { MAX_INPUT_LENGTH } from "../rules/categories";
+import { isStale, type SessionContext } from "../utils/analyzerSession";
+import { mascotState } from "../utils/mascot";
+import { AnalysisOverview } from "../components/AnalysisOverview";
+import { AnalyzerInput } from "../components/AnalyzerInput";
 import { Results } from "../components/Results";
+import { SherpawMascot } from "../components/SherpawMascot";
 
 export function Analyzer({ mode }: { mode: AnalysisMode }) {
-  const [text, setText] = useState("");
-  const [scope, setScope] = useState<"full" | "excerpt">("full");
-  const [example, setExample] = useState("");
-  const [result, setResult] = useState<AnalysisResult | null>(null);
+  const { sessions, dispatch } = useOutletContext<SessionContext>();
+  const session = sessions[mode];
+  const { text, scope, result, view } = session;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [dirty, setDirty] = useState(false);
-  const textarea = useRef<HTMLTextAreaElement>(null);
-  const resultsHeading = useRef<HTMLHeadingElement>(null);
-  const isScam = mode === "scam";
-  const Icon = isScam ? ScanText : FileText;
-  const updateText = (value: string) => {
-    setText(value);
-    setExample("");
+  const input = useRef<HTMLTextAreaElement>(null);
+  const overviewHeading = useRef<HTMLHeadingElement>(null);
+  const feedbackHeading = useRef<HTMLHeadingElement>(null);
+  const stale = isStale(session);
+  const complete = result?.status === "complete";
+  const state = mascotState({
+    text,
+    result,
+    stale,
+    busy,
+    wasReset: session.wasReset,
+  });
+  const Icon = mode === "scam" ? ScanText : FileText;
+  const focusEditor = () => requestAnimationFrame(() => input.current?.focus());
+  const fresh = () => {
+    dispatch({ mode, type: "fresh" });
     setError("");
-    if (result) setDirty(true);
+    focusEditor();
   };
-  const clear = () => {
-    setText("");
-    setResult(null);
-    setError("");
-    setExample("");
-    setDirty(false);
-    textarea.current?.focus();
+  const edit = () => {
+    dispatch({ mode, type: "edit" });
+    focusEditor();
   };
   const run = async () => {
+    if (busy) return;
     setError("");
     if (!text.trim()) {
-      setError("Paste a message or policy, or load a fictional example first.");
-      textarea.current?.focus();
+      setError("Paste text or load a fictional example first.");
+      focusEditor();
       return;
     }
     setBusy(true);
-    // Yield one frame so long documents do not hide the accessible working state.
+    // Preserve the existing one-frame yield. There is no artificial delay or remote processing.
     await new Promise<void>((resolve) =>
       requestAnimationFrame(() => resolve()),
     );
     try {
-      setResult(analyze({ text, mode, scope }));
-      setDirty(false);
+      const next = analyze({ text, mode, scope });
+      dispatch({ mode, type: "analyzed", result: next });
+      requestAnimationFrame(() =>
+        (next.status === "complete"
+          ? overviewHeading.current
+          : feedbackHeading.current
+        )?.focus(),
+      );
     } catch {
       setError(
         "The analysis could not finish. Try a shorter excerpt. Your text has not been uploaded.",
       );
+      dispatch({ mode, type: "edit" });
     } finally {
       setBusy(false);
     }
-    requestAnimationFrame(() => resultsHeading.current?.focus());
   };
   return (
-    <div className="page-width analyzer-page">
-      <div className="page-intro">
-        <p className="eyebrow">
-          <Icon size={16} />{" "}
-          {isScam ? "Scam analyzer" : "Privacy policy analyzer"}
-        </p>
-        <h1>
-          {isScam
-            ? "A second look before you respond."
-            : "Know what’s in the fine print."}
-        </h1>
-        <p>
-          {isScam
-            ? "Look for pressure, unusual requests and patterns that deserve a closer look."
-            : "Understand data practices, concerning clauses and the choices available to you."}
-        </p>
-      </div>
-      <div className="analysis-workspace">
-        <section className="input-pane" aria-labelledby="input-title">
-          <div className="pane-heading">
-            <h2 id="input-title">{isScam ? "Your message" : "Your policy"}</h2>
-            <span>English / Bahasa Indonesia</span>
-          </div>
-          <div className="example-picker">
-            <FlaskConical size={17} />
-            <label className="sr-only" htmlFor="example-select">
-              Load a fictional example
-            </label>
-            <select
-              id="example-select"
-              value={example}
-              disabled={busy}
-              onChange={(e) => {
-                const ex = EXAMPLES.find((x) => x.id === e.target.value);
-                setExample(e.target.value);
-                if (ex) {
-                  setText(ex.text);
-                  setScope(ex.scope ?? "full");
-                  setError("");
-                  if (result) setDirty(true);
-                }
-              }}
-            >
-              <option value="">Try a fictional example</option>
-              {EXAMPLES.filter((e) => e.mode === mode).map((e) => (
-                <option key={e.id} value={e.id}>
-                  {e.title} ({e.language})
-                </option>
-              ))}
-            </select>
-          </div>
-          {example && (
-            <p className="example-label">
-              <Check size={14} /> Fictional demo text. No real organization or
-              person.
-            </p>
-          )}
-          {!isScam && (
-            <fieldset className="scope-field">
-              <legend>What are you analyzing?</legend>
-              <label>
-                <input
-                  type="radio"
-                  name="scope"
-                  value="full"
-                  checked={scope === "full"}
-                  disabled={busy}
-                  onChange={() => {
-                    setScope("full");
-                    if (result) setDirty(true);
-                  }}
-                />{" "}
-                Full policy
-              </label>
-              <label>
-                <input
-                  type="radio"
-                  name="scope"
-                  value="excerpt"
-                  checked={scope === "excerpt"}
-                  disabled={busy}
-                  onChange={() => {
-                    setScope("excerpt");
-                    if (result) setDirty(true);
-                  }}
-                />{" "}
-                Partial excerpt
-              </label>
-            </fieldset>
-          )}
-          <label htmlFor="analysis-text" className="sr-only">
-            {isScam ? "Message to analyze" : "Policy to analyze"}
-          </label>
-          <textarea
-            ref={textarea}
-            id="analysis-text"
-            value={text}
-            disabled={busy}
-            maxLength={MAX_INPUT_LENGTH}
-            onChange={(e) => updateText(e.target.value)}
-            placeholder={
-              isScam
-                ? "Paste an SMS, WhatsApp message, email or offer here…\n\nThe more context you include, the more useful the analysis."
-                : "Paste a privacy policy, terms of service or a specific clause here…\n\nIf this is only part of the policy, select “Partial excerpt” above."
-            }
-            aria-invalid={Boolean(error)}
-            aria-describedby="input-help input-count input-error"
-            spellCheck={false}
-          />
-          <div className="input-toolbar">
-            <button
-              type="button"
-              className="text-button"
-              disabled={!text || busy}
-              onClick={clear}
-            >
-              <Trash2 size={15} /> Clear text
-            </button>
-            <span id="input-count">
-              {text.length.toLocaleString()} / 100,000 characters
-            </span>
-          </div>
-          <div className="privacy-notice" id="input-help">
-            <LockKeyhole size={17} />
-            <p>
-              <strong>Your text stays with you.</strong> Processed in your
-              browser, never uploaded for analysis. Avoid pasting actual
-              passwords, active OTPs or financial credentials.
-            </p>
-          </div>
-          <div id="input-error" role="alert">
-            {error && (
-              <p className="error-message">
-                <AlertCircle size={17} />
-                {error}
-              </p>
-            )}
-          </div>
-          <button
-            type="button"
-            className="button button-primary analyze-button"
-            disabled={busy}
-            onClick={() => void run()}
-          >
-            <Search size={19} />
-            {busy
-              ? "Analyzing in your browser…"
-              : isScam
-                ? "Analyze message"
-                : "Analyze policy"}
-          </button>
-          <p className="input-disclaimer">
-            A reading aid, not a verdict.{" "}
-            <Link to="/methodology">How the analysis works</Link>
+    <div className="page-width case-page">
+      <header className="case-page-heading">
+        <div>
+          <p className="eyebrow">
+            <Icon size={16} />
+            {mode === "scam" ? "Scam analyzer" : "Privacy analyzer"}
           </p>
-        </section>
-        <section
-          className="result-pane"
-          aria-labelledby="result-title"
-          aria-busy={busy}
-        >
-          <div className="pane-heading">
-            <h2 id="result-title" ref={resultsHeading} tabIndex={-1}>
-              Your insights
-            </h2>
-            {result && (
-              <button className="text-button" onClick={clear} disabled={busy}>
-                Start fresh
-              </button>
-            )}
-          </div>
-          {dirty && (
-            <p className="stale-notice" role="status">
-              <AlertCircle size={17} /> Text or scope changed. Run analysis
-              again to update these results.
-            </p>
-          )}
-          <div className="sr-only" role="status" aria-live="polite">
-            {busy
-              ? "Analysis in progress"
-              : result
-                ? `Analysis finished. ${result.level}. ${result.score === null ? "No score assigned." : `Score ${result.score} out of 100.`}`
-                : ""}
-          </div>
-          {result ? (
-            <Results
-              key={`${result.originalText}-${result.scope}`}
-              result={result}
-            />
-          ) : (
-            <div className="insight-empty">
-              <div className="empty-lens">
-                <ShieldCheck size={42} strokeWidth={1.4} />
-                <span />
-              </div>
-              <p className="eyebrow">A little context goes a long way</p>
-              <h3>Clarity starts here.</h3>
+          <h1>
+            {complete && view === "results"
+              ? "Investigation workspace"
+              : mode === "scam"
+                ? "Check a message."
+                : "Review a privacy policy."}
+          </h1>
+        </div>
+        <span className="case-local">
+          <LockKeyhole size={15} /> Local analysis · no account required
+        </span>
+      </header>
+      <div className="sr-only" role="status" aria-live="polite">
+        {busy
+          ? "Analysis in progress"
+          : stale
+            ? "Input changed. The previous analysis is out of date."
+            : result
+              ? `Analysis finished. ${result.level}. ${result.score === null ? "No score assigned." : `Score ${result.score} out of 100.`}`
+              : ""}
+      </div>
+      {(!complete || view === "editor") && (
+        <div className="case-editor">
+          {complete && (
+            <div className={`editing-notice ${stale ? "is-stale" : ""}`}>
+              <AlertCircle size={18} />
               <p>
-                {isScam
-                  ? "Add a message to see what deserves a closer look, and why."
-                  : "Add policy text to see concerning clauses and disclosure coverage."}
+                {stale
+                  ? "Input or scope changed. Analyze again to update the score and evidence."
+                  : "Your previous analysis is kept while you edit."}
               </p>
-              <div className="empty-steps">
-                <span>
-                  <Search size={17} /> Transparent, rule-based insights
-                </span>
-                <span>
-                  <BookOpen size={17} /> Evidence from your original text
-                </span>
-                <span>
-                  <Fingerprint size={17} /> Nothing leaves your browser
-                </span>
-              </div>
+              <button
+                className="text-button"
+                onClick={() => dispatch({ mode, type: "show-results" })}
+              >
+                {stale ? "View previous analysis" : "Return to analysis"}
+              </button>
             </div>
           )}
-        </section>
-      </div>
-      <div className="analyzer-bottom">
-        <ShieldCheck size={18} />
-        <p>
-          TrustLens can help you notice patterns. It cannot verify identity,
-          guarantee safety or determine legal compliance.
-        </p>
-        <Link to={isScam ? "/privacy" : "/scam"}>
-          Try the {isScam ? "privacy" : "scam"} analyzer
-        </Link>
-      </div>
+          <div className="case-editor-grid">
+            <AnalyzerInput
+              mode={mode}
+              session={session}
+              busy={busy}
+              error={error}
+              inputRef={input}
+              onText={(value) => {
+                dispatch({ mode, type: "text", text: value });
+                setError("");
+              }}
+              onScope={(value) =>
+                dispatch({ mode, type: "scope", scope: value })
+              }
+              onExample={(id) => {
+                const example = EXAMPLES.find(
+                  (e) => e.id === id && e.mode === mode,
+                );
+                if (example) {
+                  dispatch({ mode, type: "example", example });
+                  setError("");
+                }
+              }}
+              onClear={fresh}
+              onRun={() => void run()}
+            />
+            <section
+              className="case-companion"
+              aria-label="Analysis guidance"
+              aria-busy={busy}
+            >
+              <SherpawMascot state={state} priority />
+              {result && result.status !== "complete" && !stale ? (
+                <div className="context-feedback">
+                  <h2 ref={feedbackHeading} tabIndex={-1}>
+                    More context needed
+                  </h2>
+                  <p>{result.summary}</p>
+                  <strong>No score has been assigned.</strong>
+                </div>
+              ) : (
+                <p className="companion-help">
+                  {stale
+                    ? "When you’re ready, analyze again. The previous result remains linked to its original text."
+                    : "Paste a complete message or policy, or try a fictional example. Every observation will point to the words behind it."}
+                </p>
+              )}
+              <Link to="/methodology" className="inline-methodology">
+                How the rules work
+              </Link>
+            </section>
+          </div>
+        </div>
+      )}
+      {complete && (
+        <div
+          hidden={view !== "results"}
+          className="completed-case"
+          aria-busy={busy}
+        >
+          {view === "results" && (
+            <AnalysisOverview
+              result={result}
+              state={state}
+              stale={stale}
+              busy={busy}
+              onEdit={edit}
+              onFresh={fresh}
+              onAnalyze={() => void run()}
+              headingRef={overviewHeading}
+            />
+          )}
+          <Results key={session.revision} result={result} stale={stale} />
+        </div>
+      )}
+      <p className="case-page-boundary">
+        {mode === "scam"
+          ? "Pattern detection does not verify identity or link safety."
+          : "Concern scoring does not determine legal compliance."}{" "}
+        <Link to="/about">About & privacy</Link>
+      </p>
     </div>
   );
 }

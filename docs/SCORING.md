@@ -113,6 +113,14 @@ Nine wording checks run independently of concern scoring: collection, sharing, t
 
 `Please send your OTP immediately.` produces S01 urgency 12 + S03 secret request 28 + C01 compound 15 = **55**, elevated concern. No rule repetition changes that score.
 
+## Investigation workspace totals
+
+The Score breakdown reads `CategoryScore.score`, where category caps have already been applied. It sums those category contributions exactly once, including the combined-signals category. It displays `AnalysisResult.score` as the final score; it does not calculate a replacement risk assessment.
+
+For the bundled bank example, the actual rule-weight total is 131; category caps remove 2, leaving 129 before the overall cap. Combined signals contribute 40 within that total. The maximum is 100, the overall cap removes 29, and the final score is 100. These documentation values are generated from the engine; no example total is hardcoded in the interface.
+
+Category bars represent applied points relative to that category's cap, never a probability. Per-rule technical details expose base/applied weights and original offsets. Missing disclosures remain independent of these totals. Engine version, weights, thresholds and rules were unchanged by the UI refinement.
+
 ## Bundled examples (computed by this script)
 
 | Example | Mode | Scope | Score | Weighted findings |

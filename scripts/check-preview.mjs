@@ -1,7 +1,8 @@
 // HTTP/asset smoke checks only. This does not substitute for a real browser.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
-const base = "http://127.0.0.1:4173";
+const base = process.argv[2] ?? "http://127.0.0.1:4173";
 const paths = [
   "/",
   "/scam",
@@ -35,6 +36,26 @@ for (const asset of assets) {
       "Remote CSS resource",
     );
 }
+const mascots = JSON.parse(readFileSync("public/mascot/manifest.json", "utf8"));
+for (const mascot of mascots) {
+  for (const [suffix, expectedType, expectedBytes] of [
+    [".png", "image/png", mascot.pngBytes],
+    [".webp", "image/webp", mascot.webpBytes],
+    ["-640.webp", "image/webp", mascot.responsiveBytes],
+  ]) {
+    const response = await fetch(`${base}/mascot/${mascot.name}${suffix}`);
+    assert.equal(response.status, 200, mascot.name + suffix);
+    assert.ok(
+      response.headers.get("content-type")?.includes(expectedType),
+      mascot.name + suffix,
+    );
+    assert.equal(
+      (await response.arrayBuffer()).byteLength,
+      expectedBytes,
+      mascot.name + suffix,
+    );
+  }
+}
 console.log(
-  `HTTP smoke check passed: ${paths.length} document paths, ${assets.length} local assets. Not a browser or deployed Vercel check.`,
+  `HTTP smoke check passed: ${paths.length} document paths, ${assets.length} app assets, ${mascots.length * 3} mascot assets. Not a browser or deployed Vercel check.`,
 );

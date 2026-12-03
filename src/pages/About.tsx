@@ -49,7 +49,9 @@ export function About() {
             <p>
               <strong>No saved messages.</strong> There is no account, history,
               database, local storage or session storage. Text stays in page
-              memory until you clear it, leave the analyzer or reload.
+              memory until you clear it or reload. Navigating within TrustLens
+              keeps your current case available; nothing is saved to browser
+              storage.
             </p>
           </div>
           <div>
@@ -65,6 +67,14 @@ export function About() {
             including standard connection metadata such as IP address. Don’t put
             sensitive text into a page URL. Source links on the methodology page
             open external sites only when you choose to follow them.
+          </p>
+        </section>
+        <section>
+          <h2>A companion for the investigation.</h2>
+          <p>
+            Sherpaw, our detective dog, adds a little encouragement as you
+            explore. His expressions follow the engine’s concern labels. The
+            evidence and formal recommendations always guide the analysis.
           </p>
         </section>
         <section>

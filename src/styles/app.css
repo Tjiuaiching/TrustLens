@@ -1,5 +1,6 @@
-@layer base, responsive;
+@layer base, responsive, refinement;
 @import url("./responsive.css") layer(responsive);
+@import url("./refinement.css") layer(refinement);
 @layer base {
   :root {
     font-family: "Segoe UI", Inter, Arial, sans-serif;

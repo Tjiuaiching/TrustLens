@@ -1,10 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useReducer, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { Fingerprint, Menu, X } from "lucide-react";
 import { Logo } from "../components/Logo";
+import { initialSessions, sessionReducer } from "../utils/analyzerSession";
 
 export function AppLayout() {
   const [open, setOpen] = useState(false);
+  const [sessions, dispatch] = useReducer(
+    sessionReducer,
+    undefined,
+    initialSessions,
+  );
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -62,14 +68,13 @@ export function AppLayout() {
         </div>
       </header>
       <main id="main" tabIndex={-1}>
-        <Outlet />
+        <Outlet context={{ sessions, dispatch }} />
       </main>
       <footer className="site-footer">
         <div>
           <Logo small />
           <span>Understand before you trust.</span>
         </div>
-        <p>A little clarity. A more informed decision.</p>
         <Link to="/about">About & privacy</Link>
       </footer>
     </div>
