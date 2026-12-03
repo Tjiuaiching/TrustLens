@@ -1,0 +1,139 @@
+# Scoring methodology
+
+Engine version: **1.0.0**.
+
+TrustLens scores matched wording. These original prototype weights and thresholds are not validated probabilities, accuracy measures, legal advice or a compliance test. Reference organizations do not endorse the scores.
+
+## Calculation
+
+```text
+categoryScore = min(categoryCap, sum(unique matched rule weights))
+totalScore = min(100, sum(categoryScore))
+```
+
+Compound findings are included in their own category capped at 40. Every rule contributes at most once; up to three original spans can illustrate it. Rules are allocated weight in the stable order listed below; the UI displays base and applied weights. Repeated matches add no weight. Zero-point observations do not subtract from scores.
+
+## Levels
+
+| Score | Label |
+| --- | --- |
+| 0–19 | Few indicators detected |
+| 20–39 | Some concerns |
+| 40–69 | Elevated concern |
+| 70–100 | High concern |
+
+## Category caps
+
+| Mode | Category | Cap |
+| --- | --- | --- |
+| scam | Urgency & pressure | 18 |
+| scam | Threats & intimidation | 20 |
+| scam | Sensitive information | 30 |
+| scam | Financial manipulation | 28 |
+| scam | Impersonation signals | 12 |
+| scam | Link behavior | 22 |
+| scam | Secrecy & isolation | 15 |
+| scam | Access & installation | 25 |
+| privacy | Data collection | 16 |
+| privacy | Data sharing | 28 |
+| privacy | Tracking & profiling | 20 |
+| privacy | Data retention | 18 |
+| privacy | Your controls | 15 |
+| privacy | Policy changes | 12 |
+| privacy | Content & data usage | 20 |
+| privacy | International transfers | 10 |
+| privacy | Purpose of processing | 12 |
+| both | Combined signals | 40 |
+
+## Active text rules
+
+| ID | Mode | Category | Finding | Kind | Severity | Weight | Rationale |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S01 | scam | urgency | Pressure to act quickly | indicator | medium | 12 | ftc |
+| S02 | scam | threat | Threat of an account or financial consequence | indicator | high | 18 | ftc |
+| S03 | scam | credentials | Request for a secret or verification code | indicator | high | 28 | ftc |
+| S04 | scam | credentials | Request for identity or bank details | indicator | medium | 16 | ftc |
+| S05 | scam | financial | Advance fee or payment to unlock a benefit | indicator | high | 24 | ftc |
+| S06 | scam | financial | Guaranteed returns or an unexpected prize | indicator | medium | 18 | ftc |
+| S07 | scam | financial | Payment outside normal protections | indicator | high | 20 | ftc |
+| S08 | scam | impersonation | Claim of official authority | indicator | low | 8 | ftc |
+| S09 | scam | links | Request to follow a link | indicator | low | 8 | ftc |
+| S10 | scam | secrecy | Discourages independent verification | indicator | high | 15 | prototype |
+| S11 | scam | installation | Request to install software or allow remote access | indicator | high | 25 | ftc |
+| P01 | privacy | collection | Ordinary data collection disclosed | disclosed | info | 0 | ico |
+| P02 | privacy | collection | Precise location or sensitive data collection | concern | medium | 12 | prototype |
+| P03 | privacy | sharing | Sharing with advertising partners | concern | medium | 18 | prototype |
+| P04 | privacy | sharing | Sale of personal information | concern | high | 24 | prototype |
+| P05 | privacy | sharing | Third-party or affiliate sharing disclosed | disclosed | info | 0 | ico |
+| P06 | privacy | tracking | Behavioral profiling or tracking across services | concern | medium | 16 | prototype |
+| P07 | privacy | retention | Indefinite or open-ended retention | concern | medium | 18 | ico |
+| P08 | privacy | retention | A concrete retention period is stated | protective | info | 0 | ico |
+| P09 | privacy | control | A user control is described | protective | info | 0 | ico |
+| P10 | privacy | control | A data control is explicitly restricted | concern | medium | 15 | prototype |
+| P11 | privacy | changes | Changes without meaningful notification | concern | medium | 12 | prototype |
+| P12 | privacy | usage | Broad rights over submitted content | concern | high | 18 | prototype |
+| P13 | privacy | usage | Content or data used for model training | concern | medium | 14 | prototype |
+| P14 | privacy | transfers | International transfers disclosed | disclosed | info | 0 | ico |
+| P15 | privacy | purpose | Broad or unspecified purposes | concern | medium | 12 | prototype |
+| P16 | privacy | sharing | A no-sale statement is present | protective | info | 0 | ico |
+
+## Offline URL rules
+
+| ID | Condition | Weight |
+| --- | --- | --- |
+| U01 | Known shortener host: bit.ly, tinyurl.com, t.co, s.id, rb.gy, or fictional short.example (www prefix ignored) | 12 |
+| U02 | IPv4 or bracketed IPv6 hostname | 14 |
+| U03 | Punycode hostname containing xn-- | 10 |
+| U04 | Embedded username/password, more than five hostname labels, or URL length >220 | 12 |
+
+All use the links category cap of 22. Only http(s) and www forms are parsed. The URL constructor does not perform a network request. Reputation, redirects, DNS, TLS and destination content are not checked. Shorteners can be legitimate; international names are not inherently deceptive.
+
+## Compound rules
+
+| ID | Required signals | Additional context | Weight |
+| --- | --- | --- | --- |
+| C01 | S01 + S03 | supporting first spans within 600 original UTF-16 characters | 15 |
+| C02 | S02 + S09 | supporting first spans within 600 original UTF-16 characters | 12 |
+| C03 | S05 | job/employment language within 180 original characters of fee evidence | 15 |
+| C04 | S08 + S03 | supporting first spans within 600 original UTF-16 characters | 15 |
+
+All compounds also require supporting first spans within 600 original UTF-16 characters. This avoids combining widely separated messages; it does not establish semantic relations.
+
+## Evidence and normalization
+
+NFKC normalization per Unicode code point, lowercase conversion, smart-apostrophe normalization and whitespace normalization map every normalized code unit back to an original UTF-16 range. `text.slice(start, end)` equals every evidence string. Offsets are zero-based, with an exclusive end. The highlighter rejects invalid ranges and merges overlap before rendering React text nodes.
+
+Basic clause-aware negation suppresses many positive patterns after not/never/jangan/tidak. Explicit negative restrictions and secrecy rules are intentionally handled separately. This is a bounded heuristic, not natural-language understanding. Quotation, obfuscation, complex negation and transliteration can fail.
+
+## Privacy coverage
+
+Nine wording checks run independently of concern scoring: collection, sharing, tracking, retention, control, changes, usage, transfers, purpose. Missing topics carry zero points and no invented evidence. Retention wording without a numeric period or recognized criteria is marked unclear; broad purpose wording is marked unclear. Recognized wording does not establish completeness. In excerpt mode, absent categories explicitly refer users to the full policy.
+
+## Example calculation
+
+`Please send your OTP immediately.` produces S01 urgency 12 + S03 secret request 28 + C01 compound 15 = **55**, elevated concern. No rule repetition changes that score.
+
+## Bundled examples (computed by this script)
+
+| Example | Mode | Scope | Score | Weighted findings |
+| --- | --- | --- | --- | --- |
+| Bank verification request | scam | full | 100 | 9 |
+| Tawaran pekerjaan | scam | full | 75 | 5 |
+| Unexpected prize | scam | full | 100 | 7 |
+| Marketplace payment | scam | full | 47 | 3 |
+| Ordinary payment reminder | scam | full | 0 | 0 |
+| Protective security warning | scam | full | 0 | 0 |
+| Advertising & broad sharing | privacy | full | 100 | 9 |
+| Clear retention & choices | privacy | full | 0 | 0 |
+| Unclear retention | privacy | full | 18 | 1 |
+| Explicit no-sale statement | privacy | full | 0 | 0 |
+| A single policy excerpt | privacy | excerpt | 12 | 1 |
+| Kebijakan privasi | privacy | full | 64 | 4 |
+
+## Conceptual sources
+
+- [FTC: How to avoid a scam](https://consumer.ftc.gov/articles/how-avoid-scam)
+- [FTC: Recognize and avoid phishing](https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams)
+- [ICO: What privacy information should we provide?](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/what-privacy-information-should-we-provide/)
+
+FTC guidance informs pressure, impersonation, financial and secret-request patterns. ICO transparency concepts inform disclosure topics, retention and user-control wording. Privacy concern weights, secrecy heuristics, compound weights, URL parsing choices and all numerical scores are original prototype decisions. See the source modules for exact executable patterns.
