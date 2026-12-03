@@ -1,27 +1,87 @@
-import type { RiskIndicator } from '../../types/analysis';
+import type { RiskIndicator } from "../../types/analysis";
 
 /** Pure lexical parsing: no fetch, DNS lookup, navigation, or reputation request. */
 export function analyzeUrls(text: string): RiskIndicator[] {
   const results = new Map<string, RiskIndicator>();
   const patterns = /\b(?:https?:\/\/|www\.)[^\s<>"']+/giu;
   for (const match of text.matchAll(patterns)) {
-    const raw = match[0].replace(/[.,;!?)\]}]+$/u, '');
+    const raw = match[0].replace(/[.,;!?)\]}]+$/u, "");
     let url: URL;
-    try { url = new URL(/^www\./iu.test(raw) ? `https://${raw}` : raw); } catch { continue; }
-    const host = url.hostname.toLowerCase().replace(/^www\./u, '');
-    const add = (id: string, title: string, explanation: string, weight: number) => {
-      const evidence = { text: raw, start: match.index, end: match.index + raw.length };
+    try {
+      url = new URL(/^www\./iu.test(raw) ? `https://${raw}` : raw);
+    } catch {
+      continue;
+    }
+    const host = url.hostname.toLowerCase().replace(/^www\./u, "");
+    const add = (
+      id: string,
+      title: string,
+      explanation: string,
+      weight: number,
+    ) => {
+      const evidence = {
+        text: raw,
+        start: match.index,
+        end: match.index + raw.length,
+      };
       const existing = results.get(id);
-      if (existing) { if (existing.evidence.length < 3) existing.evidence.push(evidence); return; }
-      results.set(id, { id, ruleId: id, category: 'links', title, explanation, weight, appliedWeight: 0,
-        severity: 'medium', kind: 'indicator', evidence: [evidence],
-        action: { id: 'link', text: 'Open the service through its official app or a known address instead of using the supplied link.', priority: 2 },
+      if (existing) {
+        if (existing.evidence.length < 3) existing.evidence.push(evidence);
+        return;
+      }
+      results.set(id, {
+        id,
+        ruleId: id,
+        category: "links",
+        title,
+        explanation,
+        weight,
+        appliedWeight: 0,
+        severity: "medium",
+        kind: "indicator",
+        evidence: [evidence],
+        action: {
+          id: "link",
+          text: "Open the service through its official app or a known address instead of using the supplied link.",
+          priority: 2,
+        },
       });
     };
-    if (/^(?:bit\.ly|tinyurl\.com|t\.co|s\.id|rb\.gy|short\.example)$/u.test(host)) add('U01', 'Shortened link hides its destination', 'The visible host is a known shortening service or the fictional demo shortener. No destination was resolved.', 12);
-    if (/^(?:\d{1,3}\.){3}\d{1,3}$/u.test(host) || host.startsWith('[')) add('U02', 'Link uses a numeric address', 'An IP-address link gives less recognizable identity context. Numeric addresses can also have legitimate uses.', 14);
-    if (host.includes('xn--')) add('U03', 'Internationalized hostname needs careful review', 'Punycode can represent ordinary international names or lookalike characters. The engine cannot distinguish intent.', 10);
-    if (url.username || url.password || host.split('.').length > 5 || raw.length > 220) add('U04', 'Unusual link structure', 'Embedded user information, many subdomains or a long URL can make the actual host harder to inspect.', 12);
+    if (
+      /^(?:bit\.ly|tinyurl\.com|t\.co|s\.id|rb\.gy|short\.example)$/u.test(host)
+    )
+      add(
+        "U01",
+        "Shortened link hides its destination",
+        "The visible host is a known shortening service or the fictional demo shortener. No destination was resolved.",
+        12,
+      );
+    if (/^(?:\d{1,3}\.){3}\d{1,3}$/u.test(host) || host.startsWith("["))
+      add(
+        "U02",
+        "Link uses a numeric address",
+        "An IP-address link gives less recognizable identity context. Numeric addresses can also have legitimate uses.",
+        14,
+      );
+    if (host.includes("xn--"))
+      add(
+        "U03",
+        "Internationalized hostname needs careful review",
+        "Punycode can represent ordinary international names or lookalike characters. The engine cannot distinguish intent.",
+        10,
+      );
+    if (
+      url.username ||
+      url.password ||
+      host.split(".").length > 5 ||
+      raw.length > 220
+    )
+      add(
+        "U04",
+        "Unusual link structure",
+        "Embedded user information, many subdomains or a long URL can make the actual host harder to inspect.",
+        12,
+      );
   }
   return [...results.values()];
 }
