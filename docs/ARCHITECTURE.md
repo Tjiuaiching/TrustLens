@@ -31,6 +31,8 @@ The typed static catalog in `src/i18n/messages.ts` and `documents.ts` requires b
 7. Allocate rule weights in stable registry order within category caps. Clamp the category sum to 100. Assemble deduplicated, priority-sorted actions.
 8. Return an immutable-by-convention plain typed result with engine version 1.0.0. No timestamps, randomness or external state affect results.
 
+The pre-submission audit made coverage's retention/purpose qualifiers and the job compound's contextual checks use the same compatibility normalization as rule matching. Proximity windows still use original-text character positions; source evidence/offsets are unchanged. This resolves full-width text inconsistencies without changing rule weights, caps, thresholds or the rule registry.
+
 `scoreFindings` intentionally allocates `appliedWeight` on freshly created findings before returning them. It never mutates input text or the shared rule registry. Fresh regex instances prevent persistent `lastIndex` state between analyses. The exact same input, scope, mode and engine version produce the same result.
 
 ## Contracts

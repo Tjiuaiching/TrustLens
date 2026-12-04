@@ -49,8 +49,8 @@ export const messages = {
     id: "Pilih frasa untuk memahami maknanya",
   },
   "home.curated": {
-    en: "Select a highlighted phrase. This preview is curated, not a live analysis.",
-    id: "Pilih frasa yang disorot. Pratinjau ini telah disiapkan sebagai contoh, bukan hasil analisis langsung.",
+    en: "Fictional educational example, not a live analysis.",
+    id: "Contoh fiktif untuk belajar, bukan analisis langsung.",
   },
   "home.clue": { en: "Sherpaw’s clue", id: "Petunjuk Sherpaw" },
   "home.default.title": {

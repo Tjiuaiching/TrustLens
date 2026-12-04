@@ -69,7 +69,6 @@ export function Home() {
                 <span className="avatar">N</span>
                 <span>
                   <span lang="en">Northstar support</span>
-                  <small>{t("home.fictional")}</small>
                 </span>
               </span>
               <Search size={19} aria-hidden="true" />

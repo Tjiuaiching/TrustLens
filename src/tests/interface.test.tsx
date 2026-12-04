@@ -98,7 +98,7 @@ describe("interactive educational homepage", () => {
         .getAttribute("href"),
     ).toBe("/privacy");
     expect(
-      screen.getByText(/This preview is curated, not a live analysis/),
+      screen.getByText("Fictional educational example, not a live analysis."),
     ).toBeTruthy();
     expect(document.querySelector(".case-score")).toBeNull();
   });

@@ -74,13 +74,13 @@ export function disclosureCoverage(
       item.id === "retention" &&
       matches.length &&
       !/\b\d+ (?:days?|months?|years?|hari|bulan|tahun)\b|until (?:you|the|your)|until account|sampai|hingga/iu.test(
-        text,
+        normalized.text,
       )
     )
       status = "unclear";
     if (
       item.id === "purpose" &&
-      /for any purpose|untuk tujuan apa pun/iu.test(text)
+      /for any purpose|untuk tujuan apa pun/iu.test(normalized.text)
     )
       status = "unclear";
     return {

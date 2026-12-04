@@ -61,7 +61,7 @@ export function SherpawMascot({
   const character = MASCOT[state];
   const sizes =
     variant === "hero"
-      ? "(max-width: 600px) 110px, (max-width: 1150px) 160px, 180px"
+      ? "(max-width: 360px) 113px, (max-width: 600px) 132px, (max-width: 1150px) 192px, 216px"
       : variant === "compact"
         ? "(max-width: 360px) 78px, (max-width: 600px) 91px, (max-width: 900px) 86px, 98px"
         : "(max-width: 360px) 125px, (max-width: 600px) 165px, (max-width: 900px) 175px, 220px";

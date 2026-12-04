@@ -1,5 +1,7 @@
 # TrustLens
 
+
+
 **Understand before you trust.**
 
 A browser-only utility for understanding suspicious messages and privacy policies before making a digital trust decision. Built for UREEKA General Member Recruitment: **Building Resilience in an Uncertain World / Trusted & Secure Digital Society**.
@@ -121,7 +123,7 @@ npm run build
 
 Fixtures cover empty and short inputs, 30,000+ characters, language/context gates, benign/suspicious English and Indonesian messages, negation, compounds, caps, determinism, exact Unicode offsets, overlapping highlights, safe HTML rendering, privacy disclosure scope and offline URLs. Tests are bounded regression fixtures, not a population evaluation or an accuracy estimate.
 
-Follow [the demo script](docs/DEMO.md). Use [presentation notes and seven-minute timing](docs/PRESENTATION.md); the seven-slide PDF is in `output/pdf/TrustLens-presentation.pdf`. The owner must supply real team names and contributions before submission. No actual browser screenshots are included because browser automation was unavailable during implementation.
+
 
 ## Deploy to Vercel
 
@@ -164,6 +166,10 @@ These organizations do not endorse TrustLens or validate its weights. Numerical 
 
 ## Next improvements
 
-Broader labeled English/Indonesian evaluation with error analysis; better handling of quotation and clause-level negation; complete Indonesian UI localization; independent accessibility review; user-consented metadata-only history or a deliberately initiated local report export. Any future feature must preserve the no-upload boundary.
+Broader labeled English/Indonesian evaluation with error analysis; better handling of quotation and clause-level negation; independent accessibility review. The complete EN/ID interface is already implemented. Any future feature must preserve the no-upload boundary.
+
+Sherpaw mascot illustrations were created using ChatGPT Image Generation specifically for TrustLens.
 
 Read the [final delivery report](docs/DELIVERY.md) for implementation and verification status. For submission, use [docs/SUBMISSION.md](docs/SUBMISSION.md). No team identity, user study, reach statistic or member contribution has been invented.
+
+Latest verification: **282 tests passed**, lint/build passed, npm audit reported zero vulnerabilities, and production route/asset checks passed. See the [pre-submission audit](docs/FINAL-AUDIT.md) for independently reproduced fixes, security/history findings and the remaining manual browser/deployment work.

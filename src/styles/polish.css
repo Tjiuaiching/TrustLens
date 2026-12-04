@@ -41,8 +41,8 @@
   gap: 32px;
 }
 .hero-case {
-  --hero-mascot-size: 180px;
-  --hero-overlap: 56px;
+  --hero-mascot-size: 216px;
+  --hero-overlap: 40px;
   position: relative;
   isolation: isolate;
   grid-template-columns: var(--hero-mascot-size) minmax(0, 1fr);
@@ -75,7 +75,7 @@
   justify-self: end;
   margin: 0;
   /* This lower band is reserved for the foreground art, never message text. */
-  padding: 22px 24px calc(var(--hero-overlap) + 8px);
+  padding: 22px 24px calc(var(--hero-overlap) + 4px);
   transform: none;
   background: #fffdf7;
   box-shadow: 0 8px 22px #3343320c;
@@ -107,6 +107,7 @@
   grid-row: 2;
   align-self: start;
   margin: calc(-1 * var(--hero-overlap)) 0 0;
+  transform: translateX(6px);
   z-index: 2;
 }
 .hero-clue-note {
@@ -116,17 +117,21 @@
   padding: 16px 18px;
   min-height: 140px;
   margin: 16px 0 0;
-  border: 0;
-  border-radius: 3px 10px 10px 10px;
+  border: 1px solid var(--cream-line);
+  border-radius: 14px;
   background: var(--cream);
 }
 .hero-clue-note::before {
   content: "";
   position: absolute;
-  left: -8px;
-  top: 18px;
-  border-block: 7px solid transparent;
-  border-right: 8px solid var(--cream);
+  left: -6px;
+  top: 24px;
+  width: 10px;
+  height: 10px;
+  background: var(--cream);
+  border-left: 1px solid var(--cream-line);
+  border-bottom: 1px solid var(--cream-line);
+  transform: rotate(45deg);
 }
 .hero-clue-stack {
   display: grid;
@@ -353,7 +358,7 @@
 }
 @media (max-width: 1150px) {
   .hero-case {
-    --hero-mascot-size: 160px;
+    --hero-mascot-size: 192px;
   }
   .hero-case .interactive-specimen {
     padding-inline: 22px;
@@ -436,8 +441,8 @@
     font-size: clamp(42px, 10vw, 57px);
   }
   .hero-case {
-    --hero-mascot-size: 110px;
-    --hero-overlap: 36px;
+    --hero-mascot-size: 132px;
+    --hero-overlap: 28px;
     column-gap: 12px;
   }
   .hero-case .interactive-specimen {
@@ -447,6 +452,9 @@
   }
   .hero-clue-note {
     padding: 13px 14px;
+  }
+  .hero-case .sherpaw-hero {
+    transform: translateX(4px);
   }
   .hero-clue-note strong {
     font-size: 14px;
@@ -527,7 +535,7 @@
 }
 @media (max-width: 360px) {
   .hero-case {
-    --hero-mascot-size: 94px;
+    --hero-mascot-size: 113px;
     column-gap: 10px;
   }
   .hero-case .interactive-specimen {

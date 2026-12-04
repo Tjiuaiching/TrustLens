@@ -37,7 +37,10 @@ export function compoundFindings(
     const sources = rule.requires.map((id) =>
       findings.find((f) => f.ruleId === id),
     );
-    if (sources.some((f) => !f) || (rule.context && !rule.context.test(text)))
+    if (
+      sources.some((f) => !f) ||
+      (rule.context && !rule.context.test(text.normalize("NFKC")))
+    )
       return [];
     const unique = new Map(
       sources
@@ -50,7 +53,9 @@ export function compoundFindings(
       !sources.some((f) =>
         f?.evidence.some((e) =>
           rule.context.test(
-            text.slice(Math.max(0, e.start - 180), e.end + 180),
+            text
+              .slice(Math.max(0, e.start - 180), e.end + 180)
+              .normalize("NFKC"),
           ),
         ),
       )

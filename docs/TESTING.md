@@ -1,8 +1,14 @@
 # Refinement verification record
 
-Date: **December 4, 2026** (client date). Windows, Node 24.14.1, npm 11.11.0. The original 72-test suite passed before changes and remains byte-for-byte unchanged. Engine, rule, type and bundled-example source files are unchanged. This report separates executed checks from unverified browser behavior.
+Date: **December 4, 2026** (client date). The original 72-test suite remains unchanged. The final audit fixes compatibility normalization in two secondary engine checks; rule definitions, weights, thresholds, types and bundled examples remain unchanged. This report separates executed checks from unverified browser behavior.
 
-## Latest targeted UX verification
+## Final independent audit
+
+**282 tests passed, zero failed, across eight files**: all 264 existing cases plus 18 independent fixtures. The new tests first reproduced three failures (15 passed / 3 failed), then passed after the narrow fixes. Final lint, strict production build and npm audit passed; npm reports zero vulnerabilities. Production HTTP smoke checks passed for six document routes, three app assets and eighteen mascot images. A partial result produced during a tool restart was discarded; the complete run includes all eight test files. See FINAL-AUDIT.md for scope, history/security findings, presentation readiness, rubric estimate and manual tasks.
+
+The refreshed seven-slide PDF was rendered and visually inspected, with 75 in-bounds text boxes and no reported text overlap. This PDF review is separate from the unavailable application browser checks. The safe production-browser attempt on port 4182 again returned “The browser access host is unavailable.” Actual app visual/responsive/touch/screen-reader/console/network checks remain unverified.
+
+## Previous targeted UX verification
 
 After the Home composition, fresh-entry navigation and recommendation-layout fixes: **264 tests passed, zero failed**, across seven files. All 235 baseline cases are preserved unchanged; `home-investigation.test.tsx` adds 29 regressions. `npm.cmd run lint` passes with zero warnings/errors and `npm.cmd run build` passes strict TypeScript/Vite compilation. The isolated development URL on port 5181 returns HTTP 200. A fresh browser request again failed with “The browser access host is unavailable”; rendered/responsive/touch/screen-reader/console checks remain unverified. No dependency changes or external deployment were made. See TARGETED-UX.md for scope and modified files.
 
