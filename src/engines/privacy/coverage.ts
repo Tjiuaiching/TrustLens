@@ -6,25 +6,25 @@ export const DISCLOSURES = [
     id: "collection",
     label: "What is collected",
     patterns:
-      /\b(?:collect|gather|personal data|mengumpulkan|data pribadi)\b/gu,
+      /\b(?:collect|gather|personal data|device identifiers|accesses your (?:camera|microphone|location)|mengumpulkan|data pribadi|informasi pengguna)\b/gu,
   },
   {
     id: "sharing",
     label: "Who receives data",
     patterns:
-      /\b(?:shar(?:e|ing)|sell|sale|third.part(?:y|ies)|recipients|membagikan|berbagi|menjual|pihak ketiga)\b/gu,
+      /\b(?:shar(?:e|ing)|sell|sold|sale|third.part(?:y|ies)|recipients|(?:business|commercial|advertising) partners|made available|membagikan|dibagikan|diteruskan|berbagi|menjual|pihak ketiga|mitra usaha)\b/gu,
   },
   {
     id: "tracking",
     label: "Tracking & profiling",
     patterns:
-      /\b(?:cookies?|tracking|profiling|behavioral|behavioural|pelacakan|profil perilaku)\b/gu,
+      /\b(?:cookies?|tracking|profiling|behavioral|behavioural|personalize offers across services|pelacakan|profil perilaku|personalisasi lintas layanan)\b/gu,
   },
   {
     id: "retention",
     label: "Retention period or criteria",
     patterns:
-      /\b(?:retain|retention|keep|store|delete after|menyimpan|disimpan|retensi|hapus setelah)\b/gu,
+      /\b(?:retain|retention|keep|store|deleted|delete after|menyimpan|disimpan|retensi|dihapus|hapus setelah)\b/gu,
   },
   {
     id: "control",
@@ -36,7 +36,7 @@ export const DISCLOSURES = [
     id: "changes",
     label: "Policy change notification",
     patterns:
-      /\b(?:(?:change|update|modify)[^.!?;]{0,35}(?:policy|terms)|(?:policy|terms)[^.!?;]{0,35}(?:change|update)|(?:mengubah|memperbarui)[^.!?;]{0,35}kebijakan|perubahan kebijakan)\b/gu,
+      /\b(?:(?:changes?|updates?|modify)[^.!?;]{0,35}(?:policy|terms)|(?:policy|terms)[^.!?;]{0,35}(?:changes?|updates?)|(?:mengubah|memperbarui)[^.!?;]{0,35}kebijakan|perubahan kebijakan|ketentuan ini[^.!?;]{0,35}berubah)\b/gu,
   },
   {
     id: "usage",
@@ -80,7 +80,9 @@ export function disclosureCoverage(
       status = "unclear";
     if (
       item.id === "purpose" &&
-      /for any purpose|untuk tujuan apa pun/iu.test(normalized.text)
+      /for any (?:business |commercial )?purpose|untuk tujuan apa pun|kepentingan komersial[^.!?;]{0,80}keperluan lain/iu.test(
+        normalized.text,
+      )
     )
       status = "unclear";
     return {

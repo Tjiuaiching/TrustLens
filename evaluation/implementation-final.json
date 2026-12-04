@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-04 Asia/Jakarta",
+  "engineVersion": "1.2.0",
+  "startingCommit": "00d6040",
+  "purpose": "Final pre-release candidate after independently reproduced P17 safeguard-negation correction. Original seven holdout misses were not used for tuning. Repeated holdout is verification of already-seen data, not a new unseen benchmark.",
+  "holdoutSha256": "a8dab89df965c8a791dec4bbed1c60eab747d1e735c9577c92c5c5c8bd442616",
+  "files": [
+    {
+      "path": "src/engines/analyze.ts",
+      "sha256": "0cb218ab1b8cf563488f308aea45e3459ba126cbfb2c838f44ca392aaf87fb1b"
+    },
+    {
+      "path": "src/engines/privacy/coverage.ts",
+      "sha256": "b5a44397cb42c13998df4afe6dcfd43043b8cb4b66aadf6aca543811aefa761f"
+    },
+    {
+      "path": "src/engines/scam/compounds.ts",
+      "sha256": "24cdbe55b1b23c1a1835d068451e3ee46aefb7fdb41d0b45fb088dd72dbe59f2"
+    },
+    {
+      "path": "src/engines/scam/context.ts",
+      "sha256": "6fe8f3cc335c80952b2823675640d696c7d6c8ddf7316b471e747804ad94293b"
+    },
+    {
+      "path": "src/engines/scam/reported.ts",
+      "sha256": "eaa58a1b9e8de3a3ff4c5dc75498e2454ce5f34badfa278753afac2ec0fca06b"
+    },
+    {
+      "path": "src/engines/scam/urls.ts",
+      "sha256": "996dd47389ba8e2f6566223fbe84586ae18dc6f82368320efe49e3040207a020"
+    },
+    {
+      "path": "src/engines/shared/match.ts",
+      "sha256": "6d856c66c1a46ba7521df4cb887e2b3ec24d7506bfde3bb521ca3c537f5d421c"
+    },
+    {
+      "path": "src/engines/shared/relevance.ts",
+      "sha256": "a3c5ea5cbf1fb71d8133a521b19ddb3b959799eb13354281391244e0e0c6d411"
+    },
+    {
+      "path": "src/engines/shared/text.ts",
+      "sha256": "d484d69111e0a338dacb6b443c2419fbaf4bcd93051a4aa46a0785d9b7266e81"
+    },
+    {
+      "path": "src/rules/categories.ts",
+      "sha256": "e54756512b91f07ac678d3238a8588b498d636800a733528f7ff336487fbb4a3"
+    },
+    {
+      "path": "src/rules/privacy.ts",
+      "sha256": "b79bec6310cfd77017a49066b19bd92a2973d6e46e057e53ae8610444425a69d"
+    },
+    {
+      "path": "src/rules/scam.ts",
+      "sha256": "01ef7e0c364d22ec5bafb22282ce37cf6f6eb8bbe1a7d0c944993887533b5f85"
+    },
+    {
+      "path": "src/types/analysis.ts",
+      "sha256": "d40d715d7392a93544983ca8b74377387566a9eb92d1f3e4eadf2197e8ff132e"
+    }
+  ],
+  "priorFreezeSha256": "ea3260aac937ac629c635fd6525e73580cdba0871fc898ea1cd45932ff79cd00",
+  "postReviewChanges": [
+    "P17 uses local negation and rejects upload-without-consent as a safeguard; three new non-holdout development cases reproduced and fixed."
+  ]
+}

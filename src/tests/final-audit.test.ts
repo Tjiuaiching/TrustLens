@@ -135,12 +135,17 @@ describe("independent pre-submission fixtures", () => {
       vi.unstubAllGlobals();
     }
   });
-  it("records a quoted-training false positive without treating the score as fraud certainty", () => {
+  it("shows a clearly attributed training request as informational without concern points", () => {
     const result = analyze({
       mode: "scam",
       text: "This is a training example: Please send your OTP immediately.",
     });
-    expect(result.score).toBe(55);
+    expect(result.score).toBe(0);
+    expect(result.findings.find((f) => f.ruleId === "S03")).toMatchObject({
+      kind: "reported",
+      sourceWeight: 28,
+      weight: 0,
+    });
     expect(result.summary).not.toMatch(/confirmed fraud|definitely a scam/iu);
   });
   it("records an obfuscated-secret false negative with an explicit reading-aid boundary", () => {

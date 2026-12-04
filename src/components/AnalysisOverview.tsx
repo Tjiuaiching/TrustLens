@@ -73,6 +73,11 @@ export function AnalysisOverview({
             {result.level}
           </h2>
           <p>{result.summary}</p>
+          {result.partialAnalysis && (
+            <p className="partial-analysis" role="note">
+              {t("limit.partial")}
+            </p>
+          )}
           <div className="case-metadata">
             <span>
               {t("overview.count", { weighted, total: result.findings.length })}

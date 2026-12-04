@@ -17,6 +17,8 @@ import { detectLanguage, normalizeText } from "./shared/text";
 import { analyzeUrls } from "./scam/urls";
 import { compoundFindings } from "./scam/compounds";
 import { disclosureCoverage } from "./privacy/coverage";
+import { messageRelevant, privacyRelevant } from "./shared/relevance";
+import { contextualizeReports, REPORTED_ACTION } from "./scam/reported";
 
 export function scoreFindings(
   findings: RiskIndicator[],
@@ -87,9 +89,20 @@ export function analyze(input: AnalysisInput): AnalysisResult {
       status: "too-long",
       summary: `Use up to ${MAX_INPUT_LENGTH.toLocaleString("en-US")} characters. Split longer documents into excerpts.`,
     };
+  const words = text.match(/[\p{L}]+/gu) ?? [];
+  const normalized = normalizeText(text).text;
+  const language = detectLanguage(normalized);
+  const briefRequest =
+    words.length >= 3 &&
+    text.trim().length >= 12 &&
+    (language !== "unknown" ||
+      /\b(?:send|share|kirim(?:kan)?|bagikan)\b.{0,30}\b(?:otp|password|kata sandi|kode)\b/iu.test(
+        text,
+      ));
   if (
-    text.trim().length < MIN_INPUT_LENGTH ||
-    (text.match(/[\p{L}]+/gu)?.length ?? 0) < 4
+    (!briefRequest &&
+      (text.trim().length < MIN_INPUT_LENGTH || words.length < 4)) ||
+    new Set(words.map((w) => w.toLowerCase())).size < 3
   )
     return {
       ...base,
@@ -97,26 +110,33 @@ export function analyze(input: AnalysisInput): AnalysisResult {
       summary:
         "There is too little context. Include a complete message or a few policy sentences (at least 20 characters and four words).",
     };
-  const normalized = normalizeText(text).text;
-  const language = detectLanguage(normalized);
-  if (language === "unknown")
+  let findings = matchRules(text, mode === "scam" ? SCAM_RULES : PRIVACY_RULES);
+  if (mode === "scam") {
+    findings.push(...analyzeUrls(text));
+    findings = contextualizeReports(findings, text);
+    findings.push(
+      ...compoundFindings(
+        findings.filter((f) => f.weight > 0),
+        text,
+      ),
+    );
+  }
+  const relevant =
+    mode === "privacy"
+      ? privacyRelevant(normalized)
+      : messageRelevant(normalized);
+  if (language === "unknown" && !relevant && !findings.length)
     return {
       ...base,
       status: "unsupported",
       summary:
-        "English or Indonesian context was not recognized reliably. The current rules support those languages; add more context or use a bundled example.",
+        "Supported-language context could not be established. English and Indonesian rules cannot reliably assess this input.",
     };
-  const findings = matchRules(
-    text,
-    mode === "scam" ? SCAM_RULES : PRIVACY_RULES,
-  );
-  if (mode === "scam") {
-    findings.push(...analyzeUrls(text));
-    findings.push(...compoundFindings(findings, text));
-  }
+  const partialAnalysis = language === "unknown";
   const coverage = mode === "privacy" ? disclosureCoverage(text, scope) : [];
   if (
     mode === "privacy" &&
+    !relevant &&
     findings.length === 0 &&
     coverage.every((c) => c.status === "not-detected")
   )
@@ -134,6 +154,8 @@ export function analyze(input: AnalysisInput): AnalysisResult {
   const actions = new Map(
     findings.filter((f) => f.weight > 0).map((f) => [f.action.id, f.action]),
   );
+  if (!actions.size && findings.some((f) => f.context === "reported"))
+    actions.set("reported", REPORTED_ACTION);
   if (!actions.size)
     actions.set("review", {
       id: "review",
@@ -159,10 +181,15 @@ export function analyze(input: AnalysisInput): AnalysisResult {
         : "Disclosure coverage is a wording check, separate from the concern score; missing topics add no points.",
     );
   }
+  if (partialAnalysis)
+    base.limitations.push(
+      "Only recognizable English/Indonesian fragments were inspected. Language is uncertain; this is a partial analysis and may miss the surrounding meaning.",
+    );
   return {
     ...base,
     status: "complete",
     language,
+    partialAnalysis,
     score,
     level,
     findings,

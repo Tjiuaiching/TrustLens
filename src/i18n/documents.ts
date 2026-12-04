@@ -1,5 +1,27 @@
 import type { Locale } from "./messages";
 export const documentMessages = {
+  "method.interpretation": {
+    en: "Language identification, domain relevance and risk matching are separate checks. Uncertain supported fragments receive an explicit partial-analysis notice. Locally attributed stories and educational requests can be shown as informational observations with their original rule weight excluded; direct requests elsewhere still count. Financial projections and stated privacy safeguards are informational, not safety or legal assessments. These heuristics can still misread context.",
+    id: "Pengenalan bahasa, relevansi bidang dan pencocokan risiko diperiksa terpisah. Bagian yang dikenali saat bahasa belum pasti diberi keterangan analisis sebagian. Cerita yang jelas mengutip pihak lain dan contoh edukasi dapat ditampilkan sebagai informasi dengan bobot aturan aslinya tidak diterapkan; permintaan langsung di bagian lain tetap dihitung. Proyeksi keuangan dan perlindungan privasi yang disebutkan bersifat informasional, bukan penilaian keamanan atau hukum. Heuristik ini tetap bisa salah membaca konteks.",
+  },
+  "about.summary": { en: "Privacy at a glance", id: "Ringkasan privasi" },
+  "about.summaryLocal": {
+    en: "Local analysis in your browser",
+    id: "Analisis lokal di browser",
+  },
+  "about.summaryAccount": { en: "No account required", id: "Tanpa akun" },
+  "about.summaryUpload": {
+    en: "No submitted-text uploads for analysis",
+    id: "Tanpa unggahan teks untuk analisis",
+  },
+  "about.summaryHistory": {
+    en: "No persistent message storage",
+    id: "Tanpa penyimpanan pesan permanen",
+  },
+  "about.credit": {
+    en: "An Acecoops project for UREEKA General Member Recruitment.",
+    id: "Proyek Acecoops untuk UREEKA General Member Recruitment.",
+  },
   "method.engine": { en: "Engine {version}", id: "Mesin versi {version}" },
   "method.title": { en: "No black box.", id: "Tanpa kotak hitam." },
   "method.subtitle": { en: "Just a closer look.", id: "Mari cermati bersama." },
@@ -145,8 +167,8 @@ export const documentMessages = {
     id: "Penanganan negasi masih sederhana. Kutipan ucapan, klausul campuran, dan hubungan antarkata yang jauh bisa menghasilkan penandaan keliru atau temuan yang terlewat.",
   },
   "method.limit3": {
-    en: "Only English and Indonesian are supported; language detection uses a small vocabulary and may reject unusual valid text.",
-    id: "Hanya bahasa Inggris dan Indonesia yang didukung. Pengenalan bahasa memakai kosakata terbatas dan bisa menolak teks valid yang tidak umum.",
+    en: "English and Indonesian rules are evaluated together. Language uses lexical hints, excluding URLs and email addresses. Uncertain fragments are explicitly labelled partial; unsupported or unrelated input receives no score. Valid unfamiliar language can still be missed.",
+    id: "Aturan bahasa Inggris dan Indonesia diperiksa bersama. Bahasa diperkirakan dari kosakata tanpa menghitung URL dan alamat email. Bagian yang belum pasti diberi label analisis sebagian; teks yang tidak didukung atau tidak relevan tidak diberi skor. Bahasa valid yang tidak dikenal tetap bisa terlewat.",
   },
   "method.limit4": {
     en: "URL checks cannot establish reputation, destination contents, ownership or whether a link is harmful.",
@@ -157,8 +179,8 @@ export const documentMessages = {
     id: "Teks kebijakan tidak dapat membuktikan pelaksanaan, keabsahan pemrosesan, keberlakuan ketentuan, atau kelayakan penyedia layanan untuk dipercaya.",
   },
   "method.limit6": {
-    en: "Inputs below 20 characters or four words receive no score. Inputs are limited to 100,000 UTF-16 characters; use excerpts for longer documents.",
-    id: "Teks di bawah 20 karakter atau empat kata tidak mendapat skor. Batas teks adalah 100.000 karakter UTF-16. Gunakan kutipan untuk dokumen yang lebih panjang.",
+    en: "Usually at least 20 characters and four words are required. Recognizable short supported-language text can be inspected from 12 characters and three distinct words. Inputs are limited to 100,000 UTF-16 characters; use excerpts for longer documents.",
+    id: "Biasanya diperlukan minimal 20 karakter dan empat kata. Teks singkat dalam bahasa yang dikenali dapat diperiksa mulai 12 karakter dan tiga kata berbeda. Batas teks adalah 100.000 karakter UTF-16; gunakan kutipan untuk dokumen yang lebih panjang.",
   },
   "method.ideas": {
     en: "The ideas behind the rules.",
@@ -196,8 +218,8 @@ export const documentMessages = {
     id: "Alat praktis di tengah ketidakpastian dunia digital.",
   },
   "about.context": {
-    en: "Built for UREEKA General Member Recruitment under “Building Resilience in an Uncertain World,” TrustLens explores “Trusted & Secure Digital Society.” Students and everyday internet users deserve explanations they can inspect, without needing cybersecurity or legal expertise.",
-    id: "Dibuat untuk UREEKA General Member Recruitment dengan tema “Building Resilience in an Uncertain World”, TrustLens mengangkat subtema “Trusted & Secure Digital Society”. Mahasiswa dan pengguna internet sehari-hari berhak mendapat penjelasan yang bisa diperiksa tanpa harus ahli keamanan siber atau hukum.",
+    en: "TrustLens helps students and everyday internet users inspect requests and privacy clauses before deciding what to do. You do not need cybersecurity or legal expertise to follow the evidence.",
+    id: "TrustLens membantu mahasiswa dan pengguna internet sehari-hari memeriksa permintaan dan klausul privasi sebelum bertindak. Kamu tidak perlu ahli keamanan siber atau hukum untuk mengikuti buktinya.",
   },
   "about.principle": {
     en: "Both analyzers reduce information asymmetry before a decision. Suspicious requests get context; dense policies become readable observations.",

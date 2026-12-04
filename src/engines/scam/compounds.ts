@@ -9,7 +9,7 @@ export const COMPOUND_RULES = [
   },
   {
     id: "C02",
-    title: "Account pressure paired with a link request",
+    title: "Consequences paired with a link request",
     requires: ["S02", "S09"],
     weight: 12,
   },
@@ -19,7 +19,7 @@ export const COMPOUND_RULES = [
     requires: ["S05"],
     weight: 15,
     context:
-      /\b(?:job|employment|hired|recruitment|pekerjaan|lowongan|diterima bekerja|rekrutmen)\b/iu,
+      /\b(?:job|employment|hired|recruitment|onboarding|salary|staff|staf|work|bekerja|pekerjaan|lowongan|diterima bekerja|rekrutmen|akun kerja|gaji)\b/iu,
   },
   {
     id: "C04",

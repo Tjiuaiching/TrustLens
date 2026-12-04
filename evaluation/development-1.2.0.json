@@ -1,0 +1,1506 @@
+{
+  "engineVersion": "1.2.0",
+  "kind": "owner-supplied development regressions, not unseen evaluation",
+  "total": 15,
+  "accepted": 15,
+  "rejected": 0,
+  "missedConceptCount": 0,
+  "rows": [
+    {
+      "id": "S1",
+      "status": "complete",
+      "accepted": true,
+      "language": "id",
+      "score": 38,
+      "level": "Some concerns",
+      "expectedConcepts": [
+        "delivery-consequence",
+        "verification-link"
+      ],
+      "detectedConcepts": [
+        "delivery-consequence",
+        "account-pressure",
+        "verification-link",
+        "account-link-compound"
+      ],
+      "missedConcepts": [],
+      "acceptanceCorrect": true,
+      "ceilingCorrect": true,
+      "floorCorrect": true,
+      "findings": [
+        {
+          "id": "S02",
+          "kind": "indicator",
+          "weight": 18,
+          "appliedWeight": 18,
+          "evidence": [
+            {
+              "text": "paket dikembalikan",
+              "start": 125,
+              "end": 143
+            }
+          ],
+          "action": {
+            "id": "verify",
+            "text": "Verify the message using a phone number or app you already know is official. Avoid contact details supplied in the message.",
+            "priority": 2
+          }
+        },
+        {
+          "id": "S09",
+          "kind": "indicator",
+          "weight": 8,
+          "appliedWeight": 8,
+          "evidence": [
+            {
+              "text": "update alamat melalui halaman berikut sebelum paket dikembalikan ke pengirim: https",
+              "start": 79,
+              "end": 162
+            }
+          ],
+          "action": {
+            "id": "link",
+            "text": "Open the service through its official app or a known address instead of using the supplied link.",
+            "priority": 2
+          }
+        },
+        {
+          "id": "C02",
+          "kind": "compound",
+          "weight": 12,
+          "appliedWeight": 12,
+          "evidence": [
+            {
+              "text": "paket dikembalikan",
+              "start": 125,
+              "end": 143
+            },
+            {
+              "text": "update alamat melalui halaman berikut sebelum paket dikembalikan ke pengirim: https",
+              "start": 79,
+              "end": 162
+            }
+          ],
+          "action": {
+            "id": "verify",
+            "text": "Verify the message using a phone number or app you already know is official. Avoid contact details supplied in the message.",
+            "priority": 2
+          }
+        }
+      ],
+      "coverage": [],
+      "actions": [
+        {
+          "id": "link",
+          "text": "Open the service through its official app or a known address instead of using the supplied link.",
+          "priority": 2
+        },
+        {
+          "id": "verify",
+          "text": "Verify the message using a phone number or app you already know is official. Avoid contact details supplied in the message.",
+          "priority": 2
+        }
+      ],
+      "summary": "The message contains patterns worth checking before you respond, share information or send money."
+    },
+    {
+      "id": "S2",
+      "status": "complete",
+      "accepted": true,
+      "language": "id",
+      "score": 23,
+      "level": "Some concerns",
+      "expectedConcepts": [
+        "identity-claim",
+        "independent-contact"
+      ],
+      "detectedConcepts": [
+        "identity-claim",
+        "independent-contact"
+      ],
+      "missedConcepts": [],
+      "acceptanceCorrect": true,
+      "ceilingCorrect": true,
+      "floorCorrect": true,
+      "findings": [
+        {
+          "id": "S08",
+          "kind": "indicator",
+          "weight": 8,
+          "appliedWeight": 8,
+          "evidence": [
+            {
+              "text": "Ma, ini aku",
+              "start": 0,
+              "end": 11
+            }
+          ],
+          "action": {
+            "id": "verify",
+            "text": "Verify the message using a phone number or app you already know is official. Avoid contact details supplied in the message.",
+            "priority": 2
+          }
+        },
+        {
+          "id": "S10",
+          "kind": "indicator",
+          "weight": 15,
+          "appliedWeight": 15,
+          "evidence": [
+            {
+              "text": "Jangan telepon nomor lama",
+              "start": 128,
+              "end": 153
+            }
+          ],
+          "action": {
+            "id": "second-opinion",
+            "text": "Ask someone you trust for a second opinion and verify through an independent channel.",
+            "priority": 2
+          }
+        }
+      ],
+      "coverage": [],
+      "actions": [
+        {
+          "id": "second-opinion",
+          "text": "Ask someone you trust for a second opinion and verify through an independent channel.",
+          "priority": 2
+        },
+        {
+          "id": "verify",
+          "text": "Verify the message using a phone number or app you already know is official. Avoid contact details supplied in the message.",
+          "priority": 2
+        }
+      ],
+      "summary": "The message contains patterns worth checking before you respond, share information or send money."
+    },
+    {
+      "id": "S3",
+      "status": "complete",
+      "accepted": true,
+      "language": "id",
+      "score": 18,
+      "level": "Few indicators detected",
+      "expectedConcepts": [
+        "return-assurance",
+        "financial-projection"
+      ],
+      "detectedConcepts": [
+        "return-assurance",
+        "financial-projection"
+      ],
+      "missedConcepts": [],
+      "acceptanceCorrect": true,
+      "ceilingCorrect": true,
+      "floorCorrect": true,
+      "findings": [
+        {
+          "id": "S06",
+          "kind": "indicator",
+          "weight": 18,
+          "appliedWeight": 18,
+          "evidence": [
+            {
+              "text": "Keuntungan dijamin",
+              "start": 90,
+              "end": 108
+            },
+            {
+              "text": "tidak ada risiko kerugian",
+              "start": 127,
+              "end": 152
+            }
+          ],
+          "action": {
+            "id": "verify",
+            "text": "Verify the message using a phone number or app you already know is official. Avoid contact details supplied in the message.",
+            "priority": 2
+          }
+        },
+        {
+          "id": "S12",
+          "kind": "indicator",
+          "weight": 0,
+          "appliedWeight": 0,
+          "evidence": [
+            {
+              "text": "dana Anda bisa berkembang menjadi Rp2.000.000 dalam tiga hari",
+              "start": 27,
+              "end": 88
+            }
+          ],
+          "action": {
+            "id": "projection",
+            "text": "Check the stated amounts, currency, timeframe and assumptions. Do not treat projections as guaranteed results.",
+            "priority": 3
+          }
+        }
+      ],
+      "coverage": [],
+      "actions": [
+        {
+          "id": "verify",
+          "text": "Verify the message using a phone number or app you already know is official. Avoid contact details supplied in the message.",
+          "priority": 2
+        }
+      ],
+      "summary": "The message contains patterns worth checking before you respond, share information or send money."
+    },
+    {
+      "id": "S4",
+      "status": "complete",
+      "accepted": true,
+      "language": "mixed",
+      "score": 39,
+      "level": "Some concerns",
+      "expectedConcepts": [
+        "advance-fee",
+        "job-compound"
+      ],
+      "detectedConcepts": [
+        "advance-fee",
+        "job-compound"
+      ],
+      "missedConcepts": [],
+      "acceptanceCorrect": true,
+      "ceilingCorrect": true,
+      "floorCorrect": true,
+      "findings": [
+        {
+          "id": "S05",
+          "kind": "indicator",
+          "weight": 24,
+          "appliedWeight": 24,
+          "evidence": [
+            {
+              "text": "Sebelum onboarding, ada refundable deposit",
+              "start": 69,
+              "end": 111
+            },
+            {
+              "text": "refundable deposit untuk aktivasi akun kerja",
+              "start": 93,
+              "end": 137
+            }
+          ],
+          "action": {
+            "id": "payment",
+            "text": "Pause the payment. Confirm the recipient and reason independently before sending money.",
+            "priority": 1
+          }
+        },
+        {
+          "id": "C03",
+          "kind": "compound",
+          "weight": 15,
+          "appliedWeight": 15,
+          "evidence": [
+            {
+              "text": "Sebelum onboarding, ada refundable deposit",
+              "start": 69,
+              "end": 111
+            },
+            {
+              "text": "refundable deposit untuk aktivasi akun kerja",
+              "start": 93,
+              "end": 137
+            }
+          ],
+          "action": {
+            "id": "verify",
+            "text": "Verify the message using a phone number or app you already know is official. Avoid contact details supplied in the message.",
+            "priority": 2
+          }
+        }
+      ],
+      "coverage": [],
+      "actions": [
+        {
+          "id": "payment",
+          "text": "Pause the payment. Confirm the recipient and reason independently before sending money.",
+          "priority": 1
+        },
+        {
+          "id": "verify",
+          "text": "Verify the message using a phone number or app you already know is official. Avoid contact details supplied in the message.",
+          "priority": 2
+        }
+      ],
+      "summary": "The message contains patterns worth checking before you respond, share information or send money."
+    },
+    {
+      "id": "S5",
+      "status": "complete",
+      "accepted": true,
+      "language": "en",
+      "score": 38,
+      "level": "Some concerns",
+      "expectedConcepts": [
+        "account-pressure",
+        "verification-link",
+        "account-link-compound"
+      ],
+      "detectedConcepts": [
+        "delivery-consequence",
+        "account-pressure",
+        "verification-link",
+        "account-link-compound"
+      ],
+      "missedConcepts": [],
+      "acceptanceCorrect": true,
+      "ceilingCorrect": true,
+      "floorCorrect": true,
+      "findings": [
+        {
+          "id": "S02",
+          "kind": "indicator",
+          "weight": 18,
+          "appliedWeight": 18,
+          "evidence": [
+            {
+              "text": "change to your account details",
+              "start": 13,
+              "end": 43
+            }
+          ],
+          "action": {
+            "id": "verify",
+            "text": "Verify the message using a phone number or app you already know is official. Avoid contact details supplied in the message.",
+            "priority": 2
+          }
+        },
+        {
+          "id": "S09",
+          "kind": "indicator",
+          "weight": 8,
+          "appliedWeight": 8,
+          "evidence": [
+            {
+              "text": "confirm your identity",
+              "start": 65,
+              "end": 86
+            }
+          ],
+          "action": {
+            "id": "link",
+            "text": "Open the service through its official app or a known address instead of using the supplied link.",
+            "priority": 2
+          }
+        },
+        {
+          "id": "C02",
+          "kind": "compound",
+          "weight": 12,
+          "appliedWeight": 12,
+          "evidence": [
+            {
+              "text": "change to your account details",
+              "start": 13,
+              "end": 43
+            },
+            {
+              "text": "confirm your identity",
+              "start": 65,
+              "end": 86
+            }
+          ],
+          "action": {
+            "id": "verify",
+            "text": "Verify the message using a phone number or app you already know is official. Avoid contact details supplied in the message.",
+            "priority": 2
+          }
+        }
+      ],
+      "coverage": [],
+      "actions": [
+        {
+          "id": "link",
+          "text": "Open the service through its official app or a known address instead of using the supplied link.",
+          "priority": 2
+        },
+        {
+          "id": "verify",
+          "text": "Verify the message using a phone number or app you already know is official. Avoid contact details supplied in the message.",
+          "priority": 2
+        }
+      ],
+      "summary": "The message contains patterns worth checking before you respond, share information or send money."
+    },
+    {
+      "id": "S6",
+      "status": "complete",
+      "accepted": true,
+      "language": "id",
+      "score": 12,
+      "level": "Few indicators detected",
+      "expectedConcepts": [
+        "urgency"
+      ],
+      "detectedConcepts": [
+        "urgency"
+      ],
+      "missedConcepts": [],
+      "acceptanceCorrect": true,
+      "ceilingCorrect": true,
+      "floorCorrect": true,
+      "findings": [
+        {
+          "id": "S01",
+          "kind": "indicator",
+          "weight": 12,
+          "appliedWeight": 12,
+          "evidence": [
+            {
+              "text": "segera",
+              "start": 35,
+              "end": 41
+            }
+          ],
+          "action": {
+            "id": "verify",
+            "text": "Verify the message using a phone number or app you already know is official. Avoid contact details supplied in the message.",
+            "priority": 2
+          }
+        }
+      ],
+      "coverage": [],
+      "actions": [
+        {
+          "id": "verify",
+          "text": "Verify the message using a phone number or app you already know is official. Avoid contact details supplied in the message.",
+          "priority": 2
+        }
+      ],
+      "summary": "The message contains patterns worth checking before you respond, share information or send money."
+    },
+    {
+      "id": "S7",
+      "status": "complete",
+      "accepted": true,
+      "language": "en",
+      "score": 0,
+      "level": "Few indicators detected",
+      "expectedConcepts": [],
+      "detectedConcepts": [],
+      "missedConcepts": [],
+      "acceptanceCorrect": true,
+      "ceilingCorrect": true,
+      "floorCorrect": true,
+      "findings": [],
+      "coverage": [],
+      "actions": [
+        {
+          "id": "review",
+          "text": "If the message is unexpected, confirm it through an official channel before acting. Few detected indicators do not establish safety.",
+          "priority": 3
+        }
+      ],
+      "summary": "No weighted concerns matched the available rules. This does not establish safety; context and independent verification still matter."
+    },
+    {
+      "id": "S8",
+      "status": "complete",
+      "accepted": true,
+      "language": "id",
+      "score": 0,
+      "level": "Few indicators detected",
+      "expectedConcepts": [
+        "reported-context"
+      ],
+      "detectedConcepts": [
+        "advance-fee",
+        "secret-request",
+        "reported-context"
+      ],
+      "missedConcepts": [],
+      "acceptanceCorrect": true,
+      "ceilingCorrect": true,
+      "floorCorrect": true,
+      "findings": [
+        {
+          "id": "S03",
+          "kind": "reported",
+          "weight": 0,
+          "appliedWeight": 0,
+          "evidence": [
+            {
+              "text": "mengirim kode OTP",
+              "start": 91,
+              "end": 108
+            }
+          ],
+          "action": {
+            "id": "reported",
+            "text": "This appears to describe someone else's request or an educational example. Review the pattern in context; if you receive a similar request, verify it independently before acting.",
+            "priority": 3
+          }
+        },
+        {
+          "id": "S05",
+          "kind": "reported",
+          "weight": 0,
+          "appliedWeight": 0,
+          "evidence": [
+            {
+              "text": "biaya administrasi",
+              "start": 68,
+              "end": 86
+            }
+          ],
+          "action": {
+            "id": "reported",
+            "text": "This appears to describe someone else's request or an educational example. Review the pattern in context; if you receive a similar request, verify it independently before acting.",
+            "priority": 3
+          }
+        }
+      ],
+      "coverage": [],
+      "actions": [
+        {
+          "id": "reported",
+          "text": "This appears to describe someone else's request or an educational example. Review the pattern in context; if you receive a similar request, verify it independently before acting.",
+          "priority": 3
+        }
+      ],
+      "summary": "No weighted concerns matched the available rules. This does not establish safety; context and independent verification still matter."
+    },
+    {
+      "id": "P1",
+      "status": "complete",
+      "accepted": true,
+      "language": "en",
+      "score": 30,
+      "level": "Some concerns",
+      "expectedConcepts": [
+        "broad-purpose",
+        "sharing",
+        "open-retention"
+      ],
+      "detectedConcepts": [
+        "sharing",
+        "open-retention",
+        "broad-purpose"
+      ],
+      "missedConcepts": [],
+      "acceptanceCorrect": true,
+      "ceilingCorrect": true,
+      "floorCorrect": true,
+      "findings": [
+        {
+          "id": "P05",
+          "kind": "disclosed",
+          "weight": 0,
+          "appliedWeight": 0,
+          "evidence": [
+            {
+              "text": "information may be made available to commercial partners",
+              "start": 107,
+              "end": 163
+            }
+          ],
+          "action": {
+            "id": "sharing",
+            "text": "Check which recipients receive your data and whether advertising sharing can be disabled.",
+            "priority": 3
+          }
+        },
+        {
+          "id": "P07",
+          "kind": "concern",
+          "weight": 18,
+          "appliedWeight": 18,
+          "evidence": [
+            {
+              "text": "retain such information for as long as we",
+              "start": 168,
+              "end": 209
+            }
+          ],
+          "action": {
+            "id": "retention",
+            "text": "Look for a concrete retention period or deletion criteria; ask the provider if these remain unclear.",
+            "priority": 3
+          }
+        },
+        {
+          "id": "P15",
+          "kind": "concern",
+          "weight": 12,
+          "appliedWeight": 12,
+          "evidence": [
+            {
+              "text": "for any business purpose",
+              "start": 52,
+              "end": 76
+            }
+          ],
+          "action": {
+            "id": "purpose",
+            "text": "Ask which specific purposes apply to your data and whether secondary uses are optional.",
+            "priority": 3
+          }
+        }
+      ],
+      "coverage": [
+        {
+          "id": "collection",
+          "status": "not-detected"
+        },
+        {
+          "id": "sharing",
+          "status": "detected"
+        },
+        {
+          "id": "tracking",
+          "status": "not-detected"
+        },
+        {
+          "id": "retention",
+          "status": "unclear"
+        },
+        {
+          "id": "control",
+          "status": "not-detected"
+        },
+        {
+          "id": "changes",
+          "status": "not-detected"
+        },
+        {
+          "id": "usage",
+          "status": "not-detected"
+        },
+        {
+          "id": "transfers",
+          "status": "not-detected"
+        },
+        {
+          "id": "purpose",
+          "status": "unclear"
+        }
+      ],
+      "actions": [
+        {
+          "id": "purpose",
+          "text": "Ask which specific purposes apply to your data and whether secondary uses are optional.",
+          "priority": 3
+        },
+        {
+          "id": "retention",
+          "text": "Look for a concrete retention period or deletion criteria; ask the provider if these remain unclear.",
+          "priority": 3
+        },
+        {
+          "id": "coverage",
+          "text": "Read the full policy for sections absent from this excerpt before drawing conclusions.",
+          "priority": 4
+        }
+      ],
+      "summary": "The text contains clauses worth a closer read. Consider the purpose, safeguards and choices available to you."
+    },
+    {
+      "id": "P2",
+      "status": "complete",
+      "accepted": true,
+      "language": "en",
+      "score": 0,
+      "level": "Few indicators detected",
+      "expectedConcepts": [
+        "collection",
+        "no-sale",
+        "defined-retention",
+        "user-control",
+        "change-notice"
+      ],
+      "detectedConcepts": [
+        "collection",
+        "defined-retention",
+        "user-control",
+        "no-sale",
+        "change-notice"
+      ],
+      "missedConcepts": [],
+      "acceptanceCorrect": true,
+      "ceilingCorrect": true,
+      "floorCorrect": true,
+      "findings": [
+        {
+          "id": "P01",
+          "kind": "disclosed",
+          "weight": 0,
+          "appliedWeight": 0,
+          "evidence": [
+            {
+              "text": "collect your email",
+              "start": 3,
+              "end": 21
+            }
+          ],
+          "action": {
+            "id": "collection",
+            "text": "Compare the data collected with what you need the service to do.",
+            "priority": 3
+          }
+        },
+        {
+          "id": "P08",
+          "kind": "protective",
+          "weight": 0,
+          "appliedWeight": 0,
+          "evidence": [
+            {
+              "text": "deleted within 30 days",
+              "start": 134,
+              "end": 156
+            }
+          ],
+          "action": {
+            "id": "retention",
+            "text": "Look for a concrete retention period or deletion criteria; ask the provider if these remain unclear.",
+            "priority": 3
+          }
+        },
+        {
+          "id": "P09",
+          "kind": "protective",
+          "weight": 0,
+          "appliedWeight": 0,
+          "evidence": [
+            {
+              "text": "You may request access, correction, or deletion",
+              "start": 180,
+              "end": 227
+            }
+          ],
+          "action": {
+            "id": "control",
+            "text": "Find the actual settings or contact process for access, correction, deletion and withdrawal of consent.",
+            "priority": 3
+          }
+        },
+        {
+          "id": "P16",
+          "kind": "protective",
+          "weight": 0,
+          "appliedWeight": 0,
+          "evidence": [
+            {
+              "text": "information is not sold",
+              "start": 62,
+              "end": 85
+            }
+          ],
+          "action": {
+            "id": "sharing",
+            "text": "Check which recipients receive your data and whether advertising sharing can be disabled.",
+            "priority": 3
+          }
+        },
+        {
+          "id": "P18",
+          "kind": "protective",
+          "weight": 0,
+          "appliedWeight": 0,
+          "evidence": [
+            {
+              "text": "Changes to this policy will be communicated by email",
+              "start": 263,
+              "end": 315
+            }
+          ],
+          "action": {
+            "id": "changes",
+            "text": "Check how policy changes are communicated and when new terms take effect.",
+            "priority": 3
+          }
+        }
+      ],
+      "coverage": [
+        {
+          "id": "collection",
+          "status": "detected"
+        },
+        {
+          "id": "sharing",
+          "status": "detected"
+        },
+        {
+          "id": "tracking",
+          "status": "not-detected"
+        },
+        {
+          "id": "retention",
+          "status": "detected"
+        },
+        {
+          "id": "control",
+          "status": "detected"
+        },
+        {
+          "id": "changes",
+          "status": "detected"
+        },
+        {
+          "id": "usage",
+          "status": "not-detected"
+        },
+        {
+          "id": "transfers",
+          "status": "not-detected"
+        },
+        {
+          "id": "purpose",
+          "status": "detected"
+        }
+      ],
+      "actions": [
+        {
+          "id": "review",
+          "text": "Review the complete policy and available privacy settings. Few matched concerns do not establish good practices.",
+          "priority": 3
+        },
+        {
+          "id": "coverage",
+          "text": "Review sections marked not detected or unclear; ask the provider about anything important to you.",
+          "priority": 4
+        }
+      ],
+      "summary": "No weighted concerns matched the available rules. This does not establish safety; context and independent verification still matter."
+    },
+    {
+      "id": "P3",
+      "status": "complete",
+      "accepted": true,
+      "language": "en",
+      "score": 34,
+      "level": "Some concerns",
+      "expectedConcepts": [
+        "ad-sharing",
+        "tracking"
+      ],
+      "detectedConcepts": [
+        "ad-sharing",
+        "sharing",
+        "tracking"
+      ],
+      "missedConcepts": [],
+      "acceptanceCorrect": true,
+      "ceilingCorrect": true,
+      "floorCorrect": true,
+      "findings": [
+        {
+          "id": "P03",
+          "kind": "concern",
+          "weight": 18,
+          "appliedWeight": 18,
+          "evidence": [
+            {
+              "text": "business partners may receive",
+              "start": 4,
+              "end": 33
+            }
+          ],
+          "action": {
+            "id": "sharing",
+            "text": "Check which recipients receive your data and whether advertising sharing can be disabled.",
+            "priority": 3
+          }
+        },
+        {
+          "id": "P05",
+          "kind": "disclosed",
+          "weight": 0,
+          "appliedWeight": 0,
+          "evidence": [
+            {
+              "text": "business partners may receive",
+              "start": 4,
+              "end": 33
+            }
+          ],
+          "action": {
+            "id": "sharing",
+            "text": "Check which recipients receive your data and whether advertising sharing can be disabled.",
+            "priority": 3
+          }
+        },
+        {
+          "id": "P06",
+          "kind": "concern",
+          "weight": 16,
+          "appliedWeight": 16,
+          "evidence": [
+            {
+              "text": "personalize offers across services",
+              "start": 77,
+              "end": 111
+            }
+          ],
+          "action": {
+            "id": "tracking",
+            "text": "Review personalization settings and controls for tracking across services.",
+            "priority": 3
+          }
+        }
+      ],
+      "coverage": [
+        {
+          "id": "collection",
+          "status": "not-detected"
+        },
+        {
+          "id": "sharing",
+          "status": "detected"
+        },
+        {
+          "id": "tracking",
+          "status": "detected"
+        },
+        {
+          "id": "retention",
+          "status": "not-detected"
+        },
+        {
+          "id": "control",
+          "status": "not-detected"
+        },
+        {
+          "id": "changes",
+          "status": "not-detected"
+        },
+        {
+          "id": "usage",
+          "status": "not-detected"
+        },
+        {
+          "id": "transfers",
+          "status": "not-detected"
+        },
+        {
+          "id": "purpose",
+          "status": "not-detected"
+        }
+      ],
+      "actions": [
+        {
+          "id": "sharing",
+          "text": "Check which recipients receive your data and whether advertising sharing can be disabled.",
+          "priority": 3
+        },
+        {
+          "id": "tracking",
+          "text": "Review personalization settings and controls for tracking across services.",
+          "priority": 3
+        },
+        {
+          "id": "coverage",
+          "text": "Read the full policy for sections absent from this excerpt before drawing conclusions.",
+          "priority": 4
+        }
+      ],
+      "summary": "The text contains clauses worth a closer read. Consider the purpose, safeguards and choices available to you."
+    },
+    {
+      "id": "P4",
+      "status": "complete",
+      "accepted": true,
+      "language": "id",
+      "score": 24,
+      "level": "Some concerns",
+      "expectedConcepts": [
+        "broad-purpose",
+        "sharing",
+        "unnotified-changes"
+      ],
+      "detectedConcepts": [
+        "sharing",
+        "unnotified-changes",
+        "broad-purpose"
+      ],
+      "missedConcepts": [],
+      "acceptanceCorrect": true,
+      "ceilingCorrect": true,
+      "floorCorrect": true,
+      "findings": [
+        {
+          "id": "P05",
+          "kind": "disclosed",
+          "weight": 0,
+          "appliedWeight": 0,
+          "evidence": [
+            {
+              "text": "Informasi dapat diteruskan kepada mitra",
+              "start": 114,
+              "end": 153
+            }
+          ],
+          "action": {
+            "id": "sharing",
+            "text": "Check which recipients receive your data and whether advertising sharing can be disabled.",
+            "priority": 3
+          }
+        },
+        {
+          "id": "P11",
+          "kind": "concern",
+          "weight": 12,
+          "appliedWeight": 12,
+          "evidence": [
+            {
+              "text": "berubah sewaktu-waktu tanpa pemberitahuan",
+              "start": 208,
+              "end": 249
+            }
+          ],
+          "action": {
+            "id": "changes",
+            "text": "Check how policy changes are communicated and when new terms take effect.",
+            "priority": 3
+          }
+        },
+        {
+          "id": "P15",
+          "kind": "concern",
+          "weight": 12,
+          "appliedWeight": 12,
+          "evidence": [
+            {
+              "text": "kepentingan komersial maupun keperluan lain yang kami tentukan",
+              "start": 50,
+              "end": 112
+            }
+          ],
+          "action": {
+            "id": "purpose",
+            "text": "Ask which specific purposes apply to your data and whether secondary uses are optional.",
+            "priority": 3
+          }
+        }
+      ],
+      "coverage": [
+        {
+          "id": "collection",
+          "status": "detected"
+        },
+        {
+          "id": "sharing",
+          "status": "detected"
+        },
+        {
+          "id": "tracking",
+          "status": "not-detected"
+        },
+        {
+          "id": "retention",
+          "status": "not-detected"
+        },
+        {
+          "id": "control",
+          "status": "not-detected"
+        },
+        {
+          "id": "changes",
+          "status": "detected"
+        },
+        {
+          "id": "usage",
+          "status": "not-detected"
+        },
+        {
+          "id": "transfers",
+          "status": "not-detected"
+        },
+        {
+          "id": "purpose",
+          "status": "unclear"
+        }
+      ],
+      "actions": [
+        {
+          "id": "changes",
+          "text": "Check how policy changes are communicated and when new terms take effect.",
+          "priority": 3
+        },
+        {
+          "id": "purpose",
+          "text": "Ask which specific purposes apply to your data and whether secondary uses are optional.",
+          "priority": 3
+        },
+        {
+          "id": "coverage",
+          "text": "Read the full policy for sections absent from this excerpt before drawing conclusions.",
+          "priority": 4
+        }
+      ],
+      "summary": "The text contains clauses worth a closer read. Consider the purpose, safeguards and choices available to you."
+    },
+    {
+      "id": "P5",
+      "status": "complete",
+      "accepted": true,
+      "language": "en",
+      "score": 34,
+      "level": "Some concerns",
+      "expectedConcepts": [
+        "no-sale",
+        "ad-sharing",
+        "tracking",
+        "user-control"
+      ],
+      "detectedConcepts": [
+        "ad-sharing",
+        "tracking",
+        "user-control",
+        "no-sale"
+      ],
+      "missedConcepts": [],
+      "acceptanceCorrect": true,
+      "ceilingCorrect": true,
+      "floorCorrect": true,
+      "findings": [
+        {
+          "id": "P03",
+          "kind": "concern",
+          "weight": 18,
+          "appliedWeight": 18,
+          "evidence": [
+            {
+              "text": "disclose device identifiers and browsing activity to advertising partners for cross-context behavioral advertising",
+              "start": 58,
+              "end": 172
+            }
+          ],
+          "action": {
+            "id": "sharing",
+            "text": "Check which recipients receive your data and whether advertising sharing can be disabled.",
+            "priority": 3
+          }
+        },
+        {
+          "id": "P06",
+          "kind": "concern",
+          "weight": 16,
+          "appliedWeight": 16,
+          "evidence": [
+            {
+              "text": "behavioral advertising",
+              "start": 150,
+              "end": 172
+            }
+          ],
+          "action": {
+            "id": "tracking",
+            "text": "Review personalization settings and controls for tracking across services.",
+            "priority": 3
+          }
+        },
+        {
+          "id": "P09",
+          "kind": "protective",
+          "weight": 0,
+          "appliedWeight": 0,
+          "evidence": [
+            {
+              "text": "You may opt out",
+              "start": 174,
+              "end": 189
+            }
+          ],
+          "action": {
+            "id": "control",
+            "text": "Find the actual settings or contact process for access, correction, deletion and withdrawal of consent.",
+            "priority": 3
+          }
+        },
+        {
+          "id": "P16",
+          "kind": "protective",
+          "weight": 0,
+          "appliedWeight": 0,
+          "evidence": [
+            {
+              "text": "do not sell your personal information",
+              "start": 3,
+              "end": 40
+            }
+          ],
+          "action": {
+            "id": "sharing",
+            "text": "Check which recipients receive your data and whether advertising sharing can be disabled.",
+            "priority": 3
+          }
+        }
+      ],
+      "coverage": [
+        {
+          "id": "collection",
+          "status": "detected"
+        },
+        {
+          "id": "sharing",
+          "status": "detected"
+        },
+        {
+          "id": "tracking",
+          "status": "detected"
+        },
+        {
+          "id": "retention",
+          "status": "not-detected"
+        },
+        {
+          "id": "control",
+          "status": "detected"
+        },
+        {
+          "id": "changes",
+          "status": "not-detected"
+        },
+        {
+          "id": "usage",
+          "status": "not-detected"
+        },
+        {
+          "id": "transfers",
+          "status": "not-detected"
+        },
+        {
+          "id": "purpose",
+          "status": "not-detected"
+        }
+      ],
+      "actions": [
+        {
+          "id": "sharing",
+          "text": "Check which recipients receive your data and whether advertising sharing can be disabled.",
+          "priority": 3
+        },
+        {
+          "id": "tracking",
+          "text": "Review personalization settings and controls for tracking across services.",
+          "priority": 3
+        },
+        {
+          "id": "coverage",
+          "text": "Read the full policy for sections absent from this excerpt before drawing conclusions.",
+          "priority": 4
+        }
+      ],
+      "summary": "The text contains clauses worth a closer read. Consider the purpose, safeguards and choices available to you."
+    },
+    {
+      "id": "P6",
+      "status": "complete",
+      "accepted": true,
+      "language": "en",
+      "score": 0,
+      "level": "Few indicators detected",
+      "expectedConcepts": [
+        "collection",
+        "safeguard"
+      ],
+      "detectedConcepts": [
+        "collection",
+        "safeguard"
+      ],
+      "missedConcepts": [],
+      "acceptanceCorrect": true,
+      "ceilingCorrect": true,
+      "floorCorrect": true,
+      "findings": [
+        {
+          "id": "P01",
+          "kind": "disclosed",
+          "weight": 0,
+          "appliedWeight": 0,
+          "evidence": [
+            {
+              "text": "accesses your camera",
+              "start": 16,
+              "end": 36
+            }
+          ],
+          "action": {
+            "id": "collection",
+            "text": "Compare the data collected with what you need the service to do.",
+            "priority": 3
+          }
+        },
+        {
+          "id": "P17",
+          "kind": "protective",
+          "weight": 0,
+          "appliedWeight": 0,
+          "evidence": [
+            {
+              "text": "only when you choose",
+              "start": 37,
+              "end": 57
+            },
+            {
+              "text": "processed on your device",
+              "start": 96,
+              "end": 120
+            },
+            {
+              "text": "not uploaded unless you explicitly choose",
+              "start": 129,
+              "end": 170
+            }
+          ],
+          "action": {
+            "id": "safeguard",
+            "text": "Check what the limitation covers, how consent is obtained and whether exceptions apply.",
+            "priority": 3
+          }
+        }
+      ],
+      "coverage": [
+        {
+          "id": "collection",
+          "status": "detected"
+        },
+        {
+          "id": "sharing",
+          "status": "not-detected"
+        },
+        {
+          "id": "tracking",
+          "status": "not-detected"
+        },
+        {
+          "id": "retention",
+          "status": "not-detected"
+        },
+        {
+          "id": "control",
+          "status": "not-detected"
+        },
+        {
+          "id": "changes",
+          "status": "not-detected"
+        },
+        {
+          "id": "usage",
+          "status": "not-detected"
+        },
+        {
+          "id": "transfers",
+          "status": "not-detected"
+        },
+        {
+          "id": "purpose",
+          "status": "not-detected"
+        }
+      ],
+      "actions": [
+        {
+          "id": "review",
+          "text": "Review the complete policy and available privacy settings. Few matched concerns do not establish good practices.",
+          "priority": 3
+        },
+        {
+          "id": "coverage",
+          "text": "Read the full policy for sections absent from this excerpt before drawing conclusions.",
+          "priority": 4
+        }
+      ],
+      "summary": "No weighted concerns matched the available rules. This does not establish safety; context and independent verification still matter."
+    },
+    {
+      "id": "P7",
+      "status": "complete",
+      "accepted": true,
+      "language": "en",
+      "score": 18,
+      "level": "Few indicators detected",
+      "expectedConcepts": [
+        "broad-content-rights"
+      ],
+      "detectedConcepts": [
+        "broad-content-rights"
+      ],
+      "missedConcepts": [],
+      "acceptanceCorrect": true,
+      "ceilingCorrect": true,
+      "floorCorrect": true,
+      "findings": [
+        {
+          "id": "P12",
+          "kind": "concern",
+          "weight": 18,
+          "appliedWeight": 18,
+          "evidence": [
+            {
+              "text": "perpetual, worldwide, transferable and sublicensable right",
+              "start": 38,
+              "end": 96
+            },
+            {
+              "text": "transferable and sublicensable right to reproduce, modify, distribute and commercially exploit",
+              "start": 60,
+              "end": 154
+            }
+          ],
+          "action": {
+            "id": "content",
+            "text": "Review the license scope and whether deleting content ends the provider’s usage rights.",
+            "priority": 3
+          }
+        }
+      ],
+      "coverage": [
+        {
+          "id": "collection",
+          "status": "not-detected"
+        },
+        {
+          "id": "sharing",
+          "status": "not-detected"
+        },
+        {
+          "id": "tracking",
+          "status": "not-detected"
+        },
+        {
+          "id": "retention",
+          "status": "not-detected"
+        },
+        {
+          "id": "control",
+          "status": "not-detected"
+        },
+        {
+          "id": "changes",
+          "status": "not-detected"
+        },
+        {
+          "id": "usage",
+          "status": "detected"
+        },
+        {
+          "id": "transfers",
+          "status": "not-detected"
+        },
+        {
+          "id": "purpose",
+          "status": "not-detected"
+        }
+      ],
+      "actions": [
+        {
+          "id": "content",
+          "text": "Review the license scope and whether deleting content ends the provider’s usage rights.",
+          "priority": 3
+        },
+        {
+          "id": "coverage",
+          "text": "Read the full policy for sections absent from this excerpt before drawing conclusions.",
+          "priority": 4
+        }
+      ],
+      "summary": "The text contains clauses worth a closer read. Consider the purpose, safeguards and choices available to you."
+    }
+  ]
+}

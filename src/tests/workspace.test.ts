@@ -37,7 +37,7 @@ describe("Sherpaw follows actual application and engine states", () => {
     {
       text: EXAMPLES.find((e) => e.id === "reminder")!.text,
       mode: "scam" as const,
-      expected: "few",
+      expected: "zero",
     },
     {
       text: "We share personal data with advertising partners. We collect precise location information to provide our service.",

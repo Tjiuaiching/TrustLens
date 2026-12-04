@@ -21,6 +21,8 @@
   "include": [
     "src",
     "scripts/scoring-doc.ts",
+    "scripts/evaluate.ts",
+    "evaluation/concepts.ts",
     "vite.config.ts",
     "vitest.config.ts"
   ]

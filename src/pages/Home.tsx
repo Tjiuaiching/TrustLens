@@ -73,6 +73,7 @@ export function Home() {
               </span>
               <Search size={19} aria-hidden="true" />
             </div>
+            <span className="specimen-fictional">{t("home.fictional")}</span>
             <div
               className="specimen-message"
               role="group"
@@ -110,13 +111,11 @@ export function Home() {
               ))}
             </div>
           </div>
-          <p className="hero-preview-note">{t("home.curated")}</p>
         </div>
       </section>
       <section className="home-tools page-width" aria-labelledby="tools-title">
         <div className="section-heading">
           <h2 id="tools-title">{t("home.tools")}</h2>
-          <span>{t("input.languages")}</span>
         </div>
         <div className="home-tool-links">
           <Link

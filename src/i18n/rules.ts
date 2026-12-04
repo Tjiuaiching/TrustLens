@@ -10,6 +10,7 @@ export const RULE_IDS = [
   "S09",
   "S10",
   "S11",
+  "S12",
   "P01",
   "P02",
   "P03",
@@ -26,6 +27,8 @@ export const RULE_IDS = [
   "P14",
   "P15",
   "P16",
+  "P17",
+  "P18",
   "U01",
   "U02",
   "U03",
@@ -59,9 +62,9 @@ export const idRules = {
     action: verify,
   },
   S02: {
-    title: "Ancaman akun atau tekanan keamanan dalam konteks",
+    title: "Ancaman atau tekanan terkait akun dan pengiriman",
     explanation:
-      "Ancaman bisa menekan penerima untuk bertindak. Teks tentang masalah keamanan hanya disertakan jika dekat dengan URL dan permintaan verifikasi atau pembukaan tautan yang tidak dinegasikan. Pemberitahuan keamanan yang sah bisa memakai bahasa serupa. Identitas pengirim tidak diverifikasi.",
+      "Konsekuensi bisa menekan penerima untuk bertindak. Klaim masalah atau perubahan akun memerlukan URL dan konteks verifikasi/tautan; pengembalian paket memerlukan permintaan pembaruan alamat dan URL. Pemberitahuan sah bisa terlihat serupa. Identitas pengirim tidak diverifikasi.",
     action: verify,
   },
   S03: {
@@ -95,9 +98,9 @@ export const idRules = {
     action: payment,
   },
   S08: {
-    title: "Mengaku sebagai pihak resmi",
+    title: "Mengaku sebagai pihak resmi atau orang yang dikenal",
     explanation:
-      "Klaim pihak resmi atau peran dukungan muncul dekat sebuah permintaan. Sebutan dukungan teknis saja tidak menambah poin: perlu konteks masalah keamanan dan tautan verifikasi, atau permintaan tindakan sensitif. Teks saja tidak membuktikan identitas pengirim.",
+      "Klaim pihak resmi atau peran dukungan muncul dekat permintaan, atau pengakuan sebagai orang yang dikenal disertai perubahan nomor/perangkat dan permintaan uang. Sebutan dukungan saja memerlukan konteks keamanan/tautan verifikasi atau tindakan sensitif. Gabungan ini perlu diperiksa mandiri; teks tidak membuktikan identitas atau penyamaran.",
     action: verify,
   },
   S09: {
@@ -121,9 +124,9 @@ export const idRules = {
       "Jangan pasang berkas yang diberikan atau izinkan akses perangkat. Periksa permintaan bantuan melalui layanan resmi.",
   },
   P01: {
-    title: "Pengumpulan data umum diungkapkan",
+    title: "Pengumpulan data atau akses layanan diungkapkan",
     explanation:
-      "Teks menjelaskan pengumpulan informasi kontak, perangkat, atau keuangan. Pengumpulan saja tidak membuktikan bahaya atau pelanggaran hukum.",
+      "Teks menjelaskan pengumpulan data atau akses layanan seperti izin kamera. Ini bisa merupakan operasi biasa; tinjau tujuan dan pilihan pengguna. Pengamatan ini tidak menambah poin kekhawatiran serta tidak membuktikan bahaya atau pelanggaran hukum.",
     action:
       "Bandingkan data yang dikumpulkan dengan fungsi layanan yang kamu butuhkan.",
   },
@@ -226,6 +229,27 @@ export const idRules = {
       "Pernyataan ini menyebutkan bahwa data tidak dijual. Ini tidak meniadakan bentuk pembagian lain atau membuktikan praktik sebenarnya.",
     action: sharing,
   },
+  S12: {
+    title: "Proyeksi keuangan jangka pendek disebutkan",
+    explanation:
+      "Teks memproyeksikan pertumbuhan uang dalam waktu singkat. Angka, mata uang, pemisah angka dan imbal hasil tidak divalidasi atau dihitung. Pengamatan informasional ini tidak menambah poin; periksa asumsi dan tawarannya secara mandiri.",
+    action:
+      "Periksa jumlah, mata uang, jangka waktu dan asumsi. Jangan anggap proyeksi sebagai hasil yang dijamin.",
+  },
+  P17: {
+    title: "Batas tujuan, persetujuan atau pemrosesan lokal disebutkan",
+    explanation:
+      "Klausul menyebut batas tujuan, pemrosesan lokal atau pilihan pengguna. Ini hanya menggambarkan teks; bukan verifikasi penerapan dan tidak meniadakan klausul lain yang perlu dicermati.",
+    action:
+      "Periksa cakupan batasan, cara persetujuan diperoleh dan pengecualiannya.",
+  },
+  P18: {
+    title: "Pemberitahuan perubahan kebijakan dijelaskan",
+    explanation:
+      "Proses pemberitahuan disebutkan. Periksa waktu dan salurannya; pernyataan ini tidak memastikan efektivitas atau kecukupan hukumnya.",
+    action:
+      "Periksa cara perubahan kebijakan diberitahukan dan kapan ketentuan baru berlaku.",
+  },
   U01: {
     title: "Tautan pendek menyembunyikan tujuan",
     explanation:
@@ -256,7 +280,7 @@ export const idRules = {
     action: verify,
   },
   C02: {
-    title: "Tekanan terkait akun disertai permintaan membuka tautan",
+    title: "Konsekuensi disertai permintaan membuka tautan",
     explanation: compound,
     action: verify,
   },

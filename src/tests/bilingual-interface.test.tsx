@@ -313,7 +313,7 @@ describe("localized investigation workflow", () => {
     fireEvent.click(
       screen.getByRole("button", { name: "Analyze edited text" }),
     );
-    await screen.findByRole("heading", { name: "Few indicators detected" });
+    await screen.findByRole("heading", { name: "No known indicators matched" });
     expect(container.querySelector(".interactive-original")?.textContent).toBe(
       draft,
     );

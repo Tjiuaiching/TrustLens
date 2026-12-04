@@ -2,7 +2,29 @@
 
 Date: **December 4, 2026** (client date). The original 72-test suite remains unchanged. The first final audit fixed compatibility normalization in two secondary engine checks. The follow-up phishing audit expands contextual coverage in engine 1.1.0; numerical weights, caps, thresholds and bundled examples remain unchanged. This report separates executed checks from unverified browser behavior.
 
-## Final independent audit
+## Engine 1.2.0 final verification
+
+The owner-evaluation work continues the completed earlier audits below. Source and all original 342 test cases remain; assertions were updated only for approved zero-heading/pose, compact fictional-label and reported-training behavior. No assertion, timeout, lint rule or strict compiler option was weakened. Five existing parameterized cases expand with the new registry/mascot entries; new evaluation suites add 43 engine/development and four DOM tests.
+
+| Check | Executed result |
+| --- | --- |
+| `npm.cmd run test -- --maxWorkers=1 --reporter=json --outputFile=tmp/evaluation-delivery-final-tests.json` | **394 passed, zero failed, eleven files**, success true / exit 0 |
+| Composition | 72 original engine + 38 workspace + 7 assets + 72 localization + 28 bilingual DOM + 23 original DOM + 29 Home-entry + 18 earlier audit + 60 phishing + 43 owner/development + 4 evaluation UI |
+| `npm.cmd run lint` | Passed, zero warnings/errors |
+| `npm.cmd run build` | Passed, strict TypeScript and Vite |
+| `npm.cmd audit --json` | Zero reported vulnerabilities; dependency manifests/lockfile unchanged |
+| Owner development fixtures | 15 completed, zero rejected; all declared concepts represented and ceilings met |
+| Frozen evaluation (not unit-test count) | 32 cases: 30 accepted, two correctly rejected, seven missed concepts in six cases; all acceptance/ceiling/floor expectations met |
+| Production HTTP | Six document routes + three app assets + eighteen mascot paths passed, correct MIME and SHA-256 bytes |
+| PDF | Seven rendered pages, 75 in-bounds text boxes, no detected text overlap; current engine label and preserved team content |
+| Browser | Fresh isolated production-tab attempt on port 4184 failed: “The browser access host is unavailable.” |
+| Freeze integrity | Final manifest’s 13 engine/rule/type hashes and the original pre-tuning holdout hash match; the first source manifest is retained separately |
+
+All prior test files remain. Preliminary failures exposed intentional old UX expectations, a new test stylesheet-path loading error and an unscoped finding-details query. They were corrected while preserving/strengthening the relevant assertions. Single-worker execution keeps the existing DOM timeout reliable on this machine. The first holdout execution followed development verification. A later independent code review reproduced three P17 safeguard-negation errors on new development cases (0 passed / 3 failed), then fixed them (all 43 development tests passed). The first freeze and results remain unchanged. A final manifest records that correction, followed by a verification rerun of the already-seen fixed set; this is not a new unseen evaluation and its seven missed concepts were not used for tuning. Full results, including failures, are in EVALUATION.md and evaluation/*.json.
+
+DOM tests verify localized zero-result headings, exact approved EN/ID dialogue, investigating pose, retained informational observations, nonzero-low behavior, narrative recommendations, excluded base weight, partial-language notices, About summaries, and computed neutral CSS declarations loaded from source. These are not browser rendering or responsive visual checks. Actual viewport/overflow, touch, screen-reader behavior, browser console and observed-network inspection remain **unverified**. No screenshot or browser pass is fabricated.
+
+## Earlier independent audit
 
 The subsequent [phishing audit addendum](PHISHING-AUDIT.md) records the high-priority owner fixture, confirmed root cause, before/after scores, 26 independent fictional fixtures and 60 additional regression tests. It continues the completed review below, without replacing its security/history/team work. Latest: **342 tests passed, zero failed, across nine files**, using `npm.cmd run test -- --maxWorkers=1`; strict lint/build passed, npm audit reported zero vulnerabilities and production route/asset checks passed. Default/two-worker runs hit resource-sensitive existing DOM timeouts; the failing workflow passed in isolation and the complete single-worker run passed without changing any assertion or timeout. The production-browser attempt on port 4183 remained unavailable.
 
@@ -49,7 +71,7 @@ The 29 focused tests exercise all six Home entry points in both locales, default
 - Filters retain category/severity behavior, expose an empty state, and reset appropriately when source navigation needs hidden findings. Edit keeps the previous snapshot; stale highlights remain attached to that original text. Reanalysis and Start fresh reset the intended state.
 - Internal navigation to Methodology and back preserves the draft in page memory. No persistent history is added.
 - English is the default. EN/ID switching updates document language/title without reanalysis or route changes. Only `trustlens.locale` is written to storage; reload clears case data. Invalid/denied storage remains usable.
-- All 301 bilingual UI keys have both languages and matching interpolation parameters, including the contextual phishing methodology added in 1.1.0. Stable-ID coverage includes 35 rules with explanations/actions, 18 categories, nine coverage topics, four concern levels, ten Sherpaw dialogues and all twelve example titles.
+- All 314 bilingual UI keys have both languages and matching interpolation parameters, including the contextual phishing methodology added in 1.1.0. Stable-ID coverage includes 38 rules with explanations/actions, 18 categories, nine coverage topics, four concern levels, eleven Sherpaw state entries and all twelve example titles.
 - Both interface/input-language combinations work. Locale changes preserve scores, original text, evidence references/offsets, action IDs/priorities, current view, filters, active tab, scope, expanded finding and selected evidence. A stale original snapshot stays attached to its old text until the user analyzes again.
 - Full-policy and partial-excerpt scope remain distinct; missing disclosure topics do not add points. Ordinary/protective observations remain separate from weighted concerns.
 - The bank fixture's presentation totals are **131 raw → 129 after category caps → 100 final**, with combined signals counted once. The 55-point miniature and excerpt scope checks remain dynamic engine results.

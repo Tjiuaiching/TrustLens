@@ -7,6 +7,10 @@ import {
   authorityRequest,
   contextualScare,
   contextualLink,
+  ACCOUNT_CHANGE,
+  DELIVERY_CONSEQUENCE,
+  FAMILIAR_IDENTITY,
+  contactRestriction,
 } from "../engines/scam/context";
 
 const verify: RecommendedAction = {
@@ -57,7 +61,7 @@ export const SCAM_RULES: RiskRule[] = [
     id: "S02",
     mode: "scam",
     category: "threat",
-    title: "Account threats or contextual security pressure",
+    title: "Threats or contextual account and delivery pressure",
     weight: 18,
     severity: "high",
     kind: "indicator",
@@ -66,11 +70,13 @@ export const SCAM_RULES: RiskRule[] = [
       /\b(?:akun|rekening|kartu)\s+(?:anda )?(?:akan |telah |segera )?(?:diblokir|ditutup|dibekukan|dinonaktifkan)\b/gu,
       /\b(?:face arrest|legal action against you|pay a penalty|denda tambahan|ancaman penangkapan)\b/gu,
       SECURITY_SCARE,
+      ACCOUNT_CHANGE,
+      DELIVERY_CONSEQUENCE,
     ],
     condition: contextualScare,
     contextRadius: 600,
     explanation:
-      "Threats can pressure a recipient into acting. Security-scare wording is included only near a supplied URL and an affirmative verification or link request. A genuine security alert can use similar wording; sender identity is not verified.",
+      "Consequences can pressure a recipient into acting. Security scares or account changes need nearby verification/link context and a supplied URL; parcel-return wording needs an address-update request and URL. Legitimate notifications can look similar. Sender identity is not verified.",
     action: verify,
     skipNegated: true,
     reference: "ftc",
@@ -85,7 +91,7 @@ export const SCAM_RULES: RiskRule[] = [
     kind: "indicator",
     patterns: [
       /\b(?:send|share|provide|enter|reply with|give|tell me|submit|confirm)\b[^.!?;]{0,65}?\b(?:otp|one.time (?:password|code)|password|pin|verification code|banking (?:login|credentials))\b/gu,
-      /\b(?:kirim(?:kan)?|bagikan|berikan|masukkan|sebutkan|balas dengan|konfirmasi)\b[^.!?;]{0,65}?\b(?:otp|kata sandi|sandi|pin|kode (?:verifikasi|rahasia)|password)\b/gu,
+      /\b(?:kirim(?:kan)?|mengirim(?:kan)?|bagikan|membagikan|berikan|memberikan|masukkan|sebutkan|balas dengan|konfirmasi)\b[^.!?;]{0,65}?\b(?:otp|kata sandi|sandi|pin|kode (?:verifikasi|rahasia)|password)\b/gu,
       /\b(?:otp|password|verification code|pin|kode verifikasi|kata sandi)\b[^.!?;]{0,35}?\b(?:required|needed|dibutuhkan|diperlukan)\b/gu,
     ],
     explanation:
@@ -123,6 +129,8 @@ export const SCAM_RULES: RiskRule[] = [
     patterns: [
       /\b(?:upfront (?:fee|payment)|advance (?:fee|payment)|registration fee|processing fee|activation fee|deposit (?:to|before)|pay[^.!?;]{0,35}(?:to claim|to receive|to unlock|before (?:starting|receiving)))\b/gu,
       /\b(?:biaya (?:pendaftaran|administrasi|aktivasi)|bayar (?:dulu|terlebih dahulu)|transfer[^.!?;]{0,40}(?:untuk (?:klaim|menerima)|sebelum (?:bekerja|mulai)))\b/gu,
+      /\b(?:refundable\s+)?(?:deposit|payment|pembayaran|setoran)\b[^.!?;]{0,75}\b(?:aktivasi\s+akun\s+kerja|before\s+(?:you\s+can\s+)?start(?:ing)?\s+work|sebelum\s+(?:mulai|bekerja))\b/gu,
+      /\bsebelum\s+onboarding\b[^.!?;]{0,65}\b(?:deposit|payment|pembayaran)\b/gu,
     ],
     explanation:
       "Paying before receiving a job, prize or promised benefit is a pattern worth checking independently.",
@@ -141,6 +149,7 @@ export const SCAM_RULES: RiskRule[] = [
     patterns: [
       /\b(?:guaranteed (?:profit|returns?)|risk.free investment|you (?:have )?won|selected (?:as (?:a |the )?winner|for a (?:cash )?prize)|claim your (?:cash |free )?prize)\b/gu,
       /\b(?:keuntungan (?:pasti|dijamin)|profit dijamin|tanpa risiko|anda (?:telah )?memenangkan|terpilih sebagai pemenang|klaim hadiah)\b/gu,
+      /\b(?:tidak\s+ada\s+risiko\s+kerugian|no\s+risk\s+of\s+loss|zero[- ]risk\s+investment|guarantee\s+(?:your\s+)?profits?|menjamin\s+(?:profit|keuntungan))\b/gu,
     ],
     explanation:
       "Unexpected rewards and guaranteed returns are commonly used to attract attention. Check the offer before responding.",
@@ -170,7 +179,7 @@ export const SCAM_RULES: RiskRule[] = [
     id: "S08",
     mode: "scam",
     category: "impersonation",
-    title: "Claim of official authority",
+    title: "Claimed authority or familiar identity",
     weight: 8,
     severity: "low",
     kind: "indicator",
@@ -178,11 +187,12 @@ export const SCAM_RULES: RiskRule[] = [
       /\b(?:we (?:are|represent)|i am (?:from|with)|this is|official (?:message|notice|support) from)\s+(?:the )?(?:[\p{L}]+\s+){0,3}(?:bank|government|tax office|support team|recruitment team|customer (?:service|support))\b/gu,
       /\b(?:kami (?:dari|adalah|mewakili)|saya dari|pesan resmi dari)\s+(?:[\p{L}]+\s+){0,3}(?:bank|pajak|pemerintah|tim rekrutmen|layanan pelanggan)\b/gu,
       TECHNICAL_AUTHORITY,
+      FAMILIAR_IDENTITY,
     ],
     condition: authorityRequest,
     contextRadius: 180,
     explanation:
-      "An authority or support role appears near a request. A bare technical role needs a security-scare/verification link or a sensitive action nearby; the role alone adds no points. Text cannot authenticate that identity.",
+      "An authority or support role appears near a request, or a familiar identity is paired with changed-phone context and a money request. Bare support roles need security/verification-link context or a sensitive action. These combinations call for independent confirmation; text cannot authenticate identity or establish impersonation.",
     action: verify,
     skipNegated: true,
     reference: "ftc",
@@ -215,7 +225,10 @@ export const SCAM_RULES: RiskRule[] = [
     patterns: [
       /\b(?:do not tell anyone|don't tell anyone|keep (?:this|it) (?:a )?secret|do not contact (?:the )?(?:bank|support|police)|don't (?:call|contact) (?:the )?bank)\b/gu,
       /\b(?:jangan (?:beri tahu|beritahu|ceritakan)(?: (?:siapa pun|siapapun|orang lain))?|rahasiakan (?:ini|pesan ini)|jangan hubungi (?:bank|polisi|layanan pelanggan))\b/gu,
+      /\b(?:jangan\s+(?:telepon|hubungi)\s+nomor\s+(?:lama|sebelumnya)|(?:don't|do not)\s+(?:call|contact)\s+(?:my|the)\s+old\s+number)\b/gu,
     ],
+    condition: contactRestriction,
+    contextRadius: 600,
     explanation:
       "Isolation can stop someone from getting a second opinion or checking a sender’s identity.",
     action: {
@@ -248,5 +261,29 @@ export const SCAM_RULES: RiskRule[] = [
     },
     skipNegated: true,
     reference: "ftc",
+  },
+  {
+    id: "S12",
+    mode: "scam",
+    category: "financial",
+    title: "Short-term financial projection stated",
+    weight: 0,
+    severity: "info",
+    kind: "indicator",
+    patterns: [
+      /\b(?:dana|modal|uang|setoran|investasi)\b[^!?;\n]{0,100}?\b(?:berkembang menjadi|menjadi|berlipat)\b[^!?;\n]{0,85}?\bdalam\s+(?:\d+|satu|dua|tiga|empat|lima|tujuh)\s+(?:jam|hari|minggu)\b/gu,
+      /\b(?:turn|grow|double|triple)\b[^!?;\n]{0,100}?\b(?:in|within)\s+(?:\d+|two|three|four|five|seven)\s+(?:hours?|days?|weeks?)\b/gu,
+    ],
+    condition: (context) =>
+      /(?:rp\s*\d|[$£€]\s*\d|\d\s*(?:rupiah|dollars?|pounds?))/u.test(context),
+    explanation:
+      "The wording projects money growing over a short period. Figures, currencies, separators and implied returns have not been validated or calculated. This informational observation adds no points; compare assumptions and independently verify any offer.",
+    action: {
+      id: "projection",
+      text: "Check the stated amounts, currency, timeframe and assumptions. Do not treat projections as guaranteed results.",
+      priority: 3,
+    },
+    skipNegated: true,
+    reference: "prototype",
   },
 ];

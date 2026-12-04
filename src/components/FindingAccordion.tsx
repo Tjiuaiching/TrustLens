@@ -85,15 +85,17 @@ export function FindingAccordion({
             </div>
             <div>
               <dt>{t("finding.base")}</dt>
-              <dd>{finding.weight}</dd>
+              <dd>{finding.sourceWeight ?? finding.weight}</dd>
             </div>
             <div>
               <dt>{t("finding.applied")}</dt>
               <dd>
                 {finding.appliedWeight}
-                {finding.appliedWeight < finding.weight
-                  ? ` ${t("finding.cap")}`
-                  : ""}
+                {finding.context === "reported"
+                  ? ` ${t("finding.reported")}`
+                  : finding.appliedWeight < finding.weight
+                    ? ` ${t("finding.cap")}`
+                    : ""}
               </dd>
             </div>
             <div>

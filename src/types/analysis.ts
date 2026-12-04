@@ -5,6 +5,7 @@ export type FindingKind =
   | "concern"
   | "disclosed"
   | "protective"
+  | "reported"
   | "compound";
 export type AnalysisStatus =
   | "complete"
@@ -35,6 +36,8 @@ export interface RecommendedAction {
   priority: number;
 }
 export interface RiskIndicator {
+  context?: "reported";
+  sourceWeight?: number;
   id: string;
   ruleId: string;
   category: string;
@@ -86,6 +89,7 @@ export interface CategoryScore extends RiskCategory {
   count: number;
 }
 export interface AnalysisResult {
+  partialAnalysis?: boolean;
   engineVersion: string;
   mode: AnalysisMode;
   scope: "full" | "excerpt";

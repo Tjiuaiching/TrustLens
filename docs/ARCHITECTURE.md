@@ -22,20 +22,22 @@ The typed static catalog in `src/i18n/messages.ts` and `documents.ts` requires b
 
 ## Pure analysis flow
 
-1. Validate empty, maximum, minimum and word count. Recognize a small English/Indonesian vocabulary; return an unscored context/language state when insufficient.
+1. Validate empty, maximum, meaningful word diversity and minimum context. Usually require 20 characters/four words; recognizable supported short text can use 12 characters/three distinct words. Language hints exclude URLs/email addresses and do not stop supported-rule evaluation. Unknown recognizable fragments receive a partial-analysis flag; unsupported input is unscored. Privacy relevance independently checks data handling, recipients, permissions, processing and content rights without requiring a policy introduction.
 2. Normalize each Unicode code point with NFKC, case folding, smart apostrophe and whitespace conversion. Map every normalized code unit to an original UTF-16 start and end.
 3. Match all applicable rules. Basic clause context and negative prefixes suppress obvious protective wording. Existing explicit authority claims require a request within a 180-character normalized window. Bare technical-support roles require security-scare, verification and supplied-URL context within 600 normalized characters on each side, or a sensitive action in the existing 180-character window. New security-pressure and verification-link checks also use bounded 600-character context across paragraphs; verification directed through an official app is excluded unless its clause also directs link use.
 4. Extract up to three unique original spans per rule; one rule creates one observation regardless of repetition.
-5. For messages, parse URL structure using `URL` without network operations and append unique compound findings supported by nearby source findings.
+5. For messages, parse URL structure using `URL` without network operations. Convert locally attributed narrative/educational evidence to zero-point reported observations, retaining `sourceWeight` and contextual guidance. When an ID also has active evidence, only that active evidence remains weighted. Append unique compounds from active weighted source findings only.
 6. For policies, check nine disclosure topics separately. Missing topics produce no scored finding and no fabricated evidence.
 7. Allocate rule weights in stable registry order within category caps. Clamp the category sum to 100. Assemble deduplicated, priority-sorted actions.
-8. Return an immutable-by-convention plain typed result with engine version 1.1.0. No timestamps, randomness or external state affect results.
+8. Return an immutable-by-convention plain typed result with engine version 1.2.0. No timestamps, randomness or external state affect results.
 
 The pre-submission audit made coverage's retention/purpose qualifiers and the job compound's contextual checks use the same compatibility normalization as rule matching. Proximity windows still use original-text character positions; source evidence/offsets are unchanged. This resolves full-width text inconsistencies without changing rule weights, caps, thresholds or the rule registry.
 
 Version 1.1.0 expands S02/S08/S09 language coverage, enabling the existing C02 combination, and adds a contextual lexical shape to U04. U04's additional condition requires two adjacent opaque-looking subdomain labels plus nearby affirmative security-scare and verification wording. Its 600-character window uses original UTF-16 positions around the URL, then normalizes that bounded text. The shared matcher passes normalized match positions to contextual conditions; exposed evidence still maps to exact original UTF-16 slices. The final two hostname labels are excluded from shape checks without claiming public-suffix or organization identification. Platforms are never blacklisted. See SCORING.md for precise conditions and PHISHING-AUDIT.md for observations and limits. All 35 IDs, numerical weights, caps and concern thresholds remain unchanged.
 
 `scoreFindings` intentionally allocates `appliedWeight` on freshly created findings before returning them. It never mutates input text or the shared rule registry. Fresh regex instances prevent persistent `lastIndex` state between analyses. The exact same input, scope, mode and engine version produce the same result.
+
+Version 1.2.0 adds delivery, familiar-identity/changed-phone, job-deposit, account-change, indirect privacy and license coverage. The original 35 IDs remain, plus S12/P17/P18 as zero-point observations (38 total). Numerical registry weights, categories, caps, thresholds and compound dependencies remain unchanged. Input acceptance is independent of risk hits; relevant ordinary privacy clauses can complete with zero points. `evaluation/` separates exact owner development fixtures from a prelabelled, hashed 32-case agent-authored holdout and a source freeze. Evaluation does not run as part of Vitest and its failures are reported rather than tuned away. See EVALUATION.md and FUTURE-ARCHITECTURE.md; no ML model or OCR is implemented.
 
 ## Contracts
 
@@ -51,9 +53,9 @@ Desktop source text has a bounded scroll area inside a sticky panel. At widths u
 
 ## Mascot and score presentation
 
-`mascotState` maps actual engine level labels from `LEVELS` to ten UI states and six supplied poses. It does not duplicate score thresholds or add analysis rules. Speech is supplementary and does not create a live announcement on every keypress. A fixed illustration frame, contain sizing, responsive image sources, PNG fallback and an image-failure fallback preserve usability. CSS hover movement is subtle and disabled with reduced motion. See SHERPAW.md for asset verification.
+`mascotState` maps actual engine level labels from `LEVELS` to eleven UI states (including neutral zero) and six supplied poses. It does not duplicate score thresholds or add analysis rules. Speech is supplementary and does not create a live announcement on every keypress. A fixed illustration frame, contain sizing, responsive image sources, PNG fallback and an image-failure fallback preserve usability. CSS hover movement is subtle and disabled with reduced motion. See SHERPAW.md for asset verification.
 
-`scoringTotals` sums already capped category scores, including combined signals once. It also exposes raw category weights and the reductions from category/overall caps. Final scores come directly from the result. Version 1.1.0 changes detection coverage; categories, weights and thresholds remain unchanged.
+`scoringTotals` sums already capped category scores, including combined signals once. It also exposes active raw category weights and reductions from category/overall caps. Reported observations contribute zero, with their excluded registry weight visible in technical details. Completed zero scores use a distinct neutral display heading and investigating pose with the original low-concern dialogue; the raw concern thresholds are unchanged. Non-zero low results keep the existing classification.
 
 ## Privacy boundary
 

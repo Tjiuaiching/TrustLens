@@ -36,9 +36,12 @@ export function categoryLabel(
     : original;
 }
 export function levelLabel(
-  result: Pick<AnalysisResult, "level" | "status">,
+  result: Pick<AnalysisResult, "level" | "status"> &
+    Partial<Pick<AnalysisResult, "score">>,
   locale: Locale,
 ): string {
+  if (result.status === "complete" && result.score === 0)
+    return translate(locale, "level.zero");
   const index = LEVELS.findIndex((l) => l.label === result.level);
   const keys = [
     "level.few",
@@ -58,9 +61,11 @@ export function findingLabel(finding: RiskIndicator, locale: Locale): string {
     locale,
     finding.kind === "protective"
       ? "finding.protective"
-      : finding.kind === "disclosed"
-        ? "finding.disclosed"
-        : `finding.${finding.severity}`,
+      : finding.kind === "reported"
+        ? "finding.reported"
+        : finding.kind === "disclosed"
+          ? "finding.disclosed"
+          : `finding.${finding.severity}`,
   );
 }
 
@@ -80,8 +85,17 @@ export function localizeResult(
       : {
           ...finding,
           title,
-          explanation: copy.explanation,
-          action: { ...finding.action, text: copy.action },
+          explanation:
+            finding.context === "reported"
+              ? t("finding.reportedExplanation") + " " + copy.explanation
+              : copy.explanation,
+          action: {
+            ...finding.action,
+            text:
+              finding.context === "reported"
+                ? t("action.reported")
+                : copy.action,
+          },
         };
   });
   return {
@@ -124,6 +138,8 @@ export function localizeResult(
       if (source) return { ...action, text: source.action.text };
       if (action.id === "review")
         return { ...action, text: t(`action.review.${raw.mode}`) };
+      if (action.id === "reported")
+        return { ...action, text: t("action.reported") };
       if (action.id === "coverage")
         return { ...action, text: t(`action.coverage.${raw.scope}`) };
       if (import.meta.env.DEV)
@@ -135,6 +151,7 @@ export function localizeResult(
       t("limit.score"),
       t(`limit.${raw.mode}`),
       ...(raw.mode === "privacy" ? [t(`limit.${raw.scope}`)] : []),
+      ...(raw.partialAnalysis ? [t("limit.partial")] : []),
     ],
   };
 }

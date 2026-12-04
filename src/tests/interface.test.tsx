@@ -97,9 +97,7 @@ describe("interactive educational homepage", () => {
         .getByRole("link", { name: "Review a privacy policy" })
         .getAttribute("href"),
     ).toBe("/privacy");
-    expect(
-      screen.getByText("Fictional educational example, not a live analysis."),
-    ).toBeTruthy();
+    expect(screen.getByText("Fictional example")).toBeTruthy();
     expect(document.querySelector(".case-score")).toBeNull();
   });
   it("reveals explanations through selectable, keyboard-focusable phrases", () => {
@@ -213,7 +211,7 @@ describe("completed investigation workflow", () => {
       await vi.runOnlyPendingTimersAsync();
     });
     expect(
-      screen.getByRole("heading", { name: "Few indicators detected" }),
+      screen.getByRole("heading", { name: "No known indicators matched" }),
     ).toBeTruthy();
     expect(
       (screen.getByRole("button", { name: "Start fresh" }) as HTMLButtonElement)
@@ -413,7 +411,7 @@ describe("completed investigation workflow", () => {
       screen.getByRole("button", { name: "Analyze edited text" }),
     );
     await screen.findByRole("heading", {
-      name: "Few indicators detected",
+      name: "No known indicators matched",
     });
     expect(container.querySelector(".interactive-original")?.textContent).toBe(
       edited,
@@ -452,15 +450,15 @@ describe("completed investigation workflow", () => {
       text,
     );
   });
-  it("keeps a protective OTP warning at few indicators, never a safety claim", async () => {
+  it("keeps a zero-score protective warning neutral, never a safety claim", async () => {
     const { container } = app();
-    await analyzeMessage("otp-warning", "Few indicators detected");
+    await analyzeMessage("otp-warning", "No known indicators matched");
     expect(container.querySelector(".case-score strong")?.textContent).toBe(
       "0",
     );
     expect(
       container.querySelector(".sherpaw-compact")?.getAttribute("data-pose"),
-    ).toBe("confident");
+    ).toBe("investigating");
     expect(
       screen.getByText("Not many clues this time. Stay alert, though!"),
     ).toBeTruthy();
@@ -483,7 +481,7 @@ describe("completed investigation workflow", () => {
     fireEvent.change(screen.getByRole("textbox"), { target: { value: text } });
     fireEvent.click(screen.getByRole("button", { name: "Analyze message" }));
     await screen.findByRole("heading", {
-      name: "Few indicators detected",
+      name: "No known indicators matched",
     });
     expect(container.querySelector(".interactive-original")?.textContent).toBe(
       text,
@@ -556,7 +554,7 @@ describe("privacy disclosure scope", () => {
     load("transparent");
     fireEvent.click(screen.getByRole("button", { name: "Analyze policy" }));
     await screen.findByRole("heading", {
-      name: "Few indicators detected",
+      name: "No known indicators matched",
     });
     expect(container.querySelector(".case-score strong")?.textContent).toBe(
       "0",

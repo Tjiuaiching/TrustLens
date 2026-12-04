@@ -144,6 +144,7 @@ export function Methodology() {
             <h3>{t("method.urls")}</h3>
             <p>{t("method.urlsBody")}</p>
             <p>{t("method.contextual")}</p>
+            <p>{t("method.interpretation")}</p>
             <h3>{t("method.combined")}</h3>
             <ul>
               {COMPOUND_RULES.map((rule) => (

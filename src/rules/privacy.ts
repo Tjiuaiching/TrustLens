@@ -1,4 +1,5 @@
 import type { RecommendedAction, RiskRule } from "../types/analysis";
+import { clauseAt, isNegated } from "../engines/shared/text";
 
 const review = (id: string, text: string): RecommendedAction => ({
   id,
@@ -18,16 +19,18 @@ export const PRIVACY_RULES: RiskRule[] = [
     id: "P01",
     mode: "privacy",
     category: "collection",
-    title: "Ordinary data collection disclosed",
+    title: "Data collection or service access disclosed",
     weight: 0,
     severity: "info",
     kind: "disclosed",
     patterns: [
       /\b(?:collect|gather|process)\b[^.!?;]{0,80}\b(?:contact|email|name|phone|device|ip address|payment|financial)\b/gu,
       /\b(?:mengumpulkan|memproses)\b[^.!?;]{0,80}\b(?:kontak|email|nama|telepon|perangkat|alamat ip|pembayaran|keuangan)\b/gu,
+      /\b(?:access(?:es)?|use[sd]?|process(?:es)?)\b[^.!?;]{0,65}\b(?:camera|microphone|location|images?|audio)\b/gu,
+      /\b(?:mengakses|menggunakan|memproses)\b[^.!?;]{0,65}\b(?:kamera|mikrofon|lokasi|foto|gambar|audio)\b/gu,
     ],
     explanation:
-      "The text describes collection of contact, device or financial information. Collection alone does not establish harm or unlawfulness.",
+      "The text describes data collection or service access such as a camera permission. These can be ordinary operations; review purpose and user choice. The observation adds no concern points and does not establish harm or unlawfulness.",
     action: review(
       "collection",
       "Compare the data collected with what you need the service to do.",
@@ -67,7 +70,13 @@ export const PRIVACY_RULES: RiskRule[] = [
     patterns: [
       /\b(?:share|disclose|provide)\b[^.!?;]{0,100}\b(?:advertis(?:ing|ers|ement)|marketing partners|data brokers)\b/gu,
       /\b(?:membagikan|berbagi|memberikan)\b[^.!?;]{0,100}\b(?:mitra iklan|pengiklan|pemasaran|pialang data)\b/gu,
+      /\b(?:business|commercial|advertising|marketing)\s+partners\b[^.!?;]{0,100}\b(?:receive|obtain|access)\b/gu,
     ],
+    condition: (context, match) =>
+      !/\bpartners\b[^.!?;]{0,100}\b(?:receive|obtain|access)\b/u.test(match) ||
+      /\b(?:advertising|advertis(?:ers|ements)|marketing|personaliz(?:e|ed|ation)|tailored?\s+offers|commercial\s+content)\b/u.test(
+        context,
+      ),
     explanation:
       "Advertising recipients may use information beyond the service you intended to use. The effect depends on the data and available controls.",
     action: sharing,
@@ -103,6 +112,10 @@ export const PRIVACY_RULES: RiskRule[] = [
     patterns: [
       /\b(?:share|disclose)\b[^.!?;]{0,100}\b(?:third parties|third.party|affiliates|service providers|processors)\b/gu,
       /\b(?:membagikan|berbagi)\b[^.!?;]{0,100}\b(?:pihak ketiga|afiliasi|penyedia layanan)\b/gu,
+      /\b(?:share|disclose|provide)\b[^.!?;]{0,80}\b(?:business partners|commercial partners|affiliates)\b/gu,
+      /\b(?:information|data|records|identifiers)\b[^.!?;]{0,70}\b(?:made available|disclosed|provided|transferred|sent)\b[^.!?;]{0,60}\b(?:partners|affiliates|providers|third parties)\b/gu,
+      /\b(?:business|commercial)\s+partners\b[^.!?;]{0,60}\b(?:receive|obtain)\b/gu,
+      /\b(?:informasi|data)\b[^.!?;]{0,65}\b(?:diteruskan|dibagikan|diberikan)\b[^.!?;]{0,60}\b(?:mitra|afiliasi|pihak ketiga)\b/gu,
     ],
     explanation:
       "Sharing is described. Service providers can have ordinary operational roles; this finding makes no legal or safety judgment.",
@@ -121,6 +134,8 @@ export const PRIVACY_RULES: RiskRule[] = [
     patterns: [
       /\b(?:behavioral (?:advertising|profiling)|behavioural (?:advertising|profiling)|cross.(?:service|site|app) tracking|track (?:you|your activity) across|build (?:a )?profile|persistent identifiers)\b/gu,
       /\b(?:iklan berbasis perilaku|profil perilaku|pelacakan lintas (?:situs|layanan)|melacak aktivitas anda di berbagai|pengenal persisten)\b/gu,
+      /\bpersonaliz(?:e|ed|ing|ation)\b[^.!?;]{0,55}\b(?:offers?|content)\b[^.!?;]{0,45}\bacross\s+(?:services|applications|sites)\b/gu,
+      /\bpersonalisasi\b[^.!?;]{0,60}\blintas\s+(?:layanan|aplikasi|situs)\b/gu,
     ],
     explanation:
       "Combining activity over time or across services can create a detailed profile of your interests or behavior.",
@@ -159,6 +174,7 @@ export const PRIVACY_RULES: RiskRule[] = [
     kind: "protective",
     patterns: [
       /\b(?:retain|keep|store|delete)\b[^.!?;]{0,65}\b\d+ (?:days?|months?|years?)\b/gu,
+      /\b(?:deleted|retained|stored|removed)\b[^.!?;]{0,65}\b\d+\s+(?:days?|months?|years?)\b/gu,
       /\b(?:menyimpan|disimpan|menghapus|hapus)\b[^.!?;]{0,65}\b\d+ (?:hari|bulan|tahun)\b/gu,
     ],
     explanation:
@@ -219,6 +235,7 @@ export const PRIVACY_RULES: RiskRule[] = [
     patterns: [
       /\b(?:change|update|modify)\b[^.!?;]{0,70}\b(?:without (?:prior )?notice|without notifying|at (?:our )?sole discretion)\b/gu,
       /\b(?:mengubah|memperbarui|diubah)\b[^.!?;]{0,70}\b(?:tanpa (?:pemberitahuan|notifikasi)|kebijakan sepihak)\b/gu,
+      /\b(?:berubah|diperbarui)\b[^.!?;]{0,85}\b(?:tanpa\s+(?:pemberitahuan|notifikasi))\b/gu,
     ],
     explanation:
       "Changes could take effect without a meaningful opportunity to review new uses of data.",
@@ -238,8 +255,10 @@ export const PRIVACY_RULES: RiskRule[] = [
     severity: "high",
     kind: "concern",
     patterns: [
-      /\b(?:perpetual|irrevocable|unlimited)\b[^.!?;]{0,65}\b(?:licen[cs]e|rights)\b/gu,
-      /\b(?:lisensi|hak)\b[^.!?;]{0,65}\b(?:abadi|tidak dapat dicabut|tanpa batas)\b/gu,
+      /\b(?:perpetual|irrevocable|unlimited)\b[^.!?;]{0,160}\b(?:licen[cs]e|rights?)\b/gu,
+      /\b(?:lisensi|hak)\b[^.!?;]{0,120}\b(?:abadi|selamanya|tidak dapat dicabut|tanpa batas)\b/gu,
+      /(?<!non[- ])\b(?:transferable|sublicensable)\b[^.!?;]{0,120}\b(?:commercially exploit|commercial exploitation|(?<!non[- ])sublicensable|surviv(?:e|ing) termination)\b/gu,
+      /\b(?:dapat dialihkan|disublisensikan)\b[^.!?;]{0,90}\b(?:eksploitasi komersial|setelah penutupan akun)\b/gu,
     ],
     explanation:
       "Broad or lasting content rights may extend beyond delivering the service. Read what content and uses the license covers.",
@@ -247,7 +266,13 @@ export const PRIVACY_RULES: RiskRule[] = [
       "content",
       "Review the license scope and whether deleting content ends the provider’s usage rights.",
     ),
-    skipNegated: true,
+    skipNegated: false,
+    condition: (_context, match, location) =>
+      !location ||
+      !isNegated(
+        clauseAt(location.text, location.start, location.end).before,
+        match.replace(/tidak dapat dicabut/gu, "irrevocable"),
+      ),
     reference: "prototype",
   },
   {
@@ -303,6 +328,7 @@ export const PRIVACY_RULES: RiskRule[] = [
     patterns: [
       /\b(?:for any purpose|any purpose we (?:choose|deem)|other (?:business|commercial) purposes|purposes at our discretion)\b/gu,
       /\b(?:untuk tujuan apa pun|untuk segala tujuan|tujuan lain sesuai kebijakan kami)\b/gu,
+      /\b(?:for any (?:business|commercial) purpose|(?:business|commercial) purposes?\s+(?:we\s+)?(?:consider appropriate|choose|decide)|kepentingan komersial\b[^.!?;]{0,70}\bkeperluan lain\b[^.!?;]{0,45}\bkami tentukan)\b/gu,
     ],
     explanation:
       "Broad purpose wording makes it harder to predict how information may be used.",
@@ -324,10 +350,60 @@ export const PRIVACY_RULES: RiskRule[] = [
     patterns: [
       /\b(?:do not|never|will not|don't) sell\b[^.!?;]{0,45}\b(?:data|personal information)\b/gu,
       /\btidak (?:akan )?menjual\b[^.!?;]{0,45}\b(?:data|informasi pribadi)\b/gu,
+      /\b(?:information|data)\s+(?:is|are)\s+not\s+sold\b/gu,
     ],
     explanation:
       "This statement rules out sale in its wording. It does not rule out all other sharing or verify actual practice.",
     action: sharing,
     reference: "ico",
+  },
+  {
+    id: "P17",
+    mode: "privacy",
+    category: "control",
+    title: "Purpose, consent or local-processing safeguard stated",
+    weight: 0,
+    severity: "info",
+    kind: "protective",
+    patterns: [
+      /\b(?:processed|processing)\s+(?:(?:locally|only)\s+)?(?:on\s+your\s+device|locally)\b/gu,
+      /\b(?:not uploaded|stay(?:s)? on your device)\b[^.!?;]{0,85}\b(?:unless|choose|consent)\b/gu,
+      /\b(?:only when|only after)\s+you\s+(?:choose|consent|tap)\b/gu,
+      /\bdiproses\s+(?:(?:secara\s+)?lokal\s+)?(?:di perangkat|secara lokal)\b/gu,
+      /\b(?:unggah\w*|upload\w*)\b[^.!?;]{0,70}\b(?:persetujuan|memilih)\b/gu,
+      /\b(?:only|solely)\s+to\s+(?:provide|deliver|complete)\b/gu,
+    ],
+    explanation:
+      "The clause states a purpose limitation, local processing or user choice. This describes wording only; it does not verify implementation or cancel other concerning clauses.",
+    action: review(
+      "safeguard",
+      "Check what the limitation covers, how consent is obtained and whether exceptions apply.",
+    ),
+    skipNegated: true,
+    condition: (_context, match) =>
+      !/\b(?:without\s+(?:your\s+)?consent|tanpa\s+persetujuan)\b/u.test(match),
+    reference: "prototype",
+  },
+  {
+    id: "P18",
+    mode: "privacy",
+    category: "changes",
+    title: "Policy-change notification is described",
+    weight: 0,
+    severity: "info",
+    kind: "protective",
+    patterns: [
+      /\bchanges\s+to\s+(?:this|the|our)\s+policy\b[^.!?;]{0,70}\b(?:communicated|notified|email)\b/gu,
+      /\b(?:notify|inform|email)\s+you\b[^.!?;]{0,70}\b(?:changes|updates)\b/gu,
+      /\b(?:memberi tahu|memberitahukan|mengirim notifikasi)\b[^.!?;]{0,70}\bperubahan\b/gu,
+    ],
+    explanation:
+      "A notification process is mentioned. Check timing and delivery; the statement does not establish that notifications are effective or legally sufficient.",
+    action: review(
+      "changes",
+      "Check how policy changes are communicated and when new terms take effect.",
+    ),
+    skipNegated: true,
+    reference: "prototype",
   },
 ];

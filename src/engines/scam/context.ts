@@ -8,7 +8,29 @@ export const TECHNICAL_AUTHORITY =
 export const ACCOUNT_VERIFICATION =
   /\b(?:(?:verify|validate)\s+(?:(?:your|the|new)\s+){0,2}(?:(?:e-?mail)\s+)?(?:account|email(?:\s+address)?)|confirm\s+(?:your\s+)?identity|(?:verifikasi|validasi)\s+(?:ulang\s+)?(?:akun(?:\s+email)?(?:\s+anda)?|email(?:\s+anda)?)|konfirmasi\s+identitas(?:\s+anda)?|(?:lakukan|melakukan)\s+(?:proses\s+)?verifikasi)\b/gu;
 export const LINK_DIRECTIVE =
-  /\b(?:(?:click|tap|open|follow|visit|access|check|review)\b[^.!?;]{0,80}?\b(?:link|page|website|https?|www|verify|verification)|(?:klik|buka|kunjungi|tekan|periksa|akses|tinjau)\b[^.!?;]{0,80}?\b(?:tautan|link|halaman|laman|https?|verifikasi)|(?:verify|validate|confirm)\s+(?:using|via|through)\s+(?:(?:this|the|following)\s+)?(?:link|page))\b/gu;
+  /\b(?:(?:click|tap|open|follow|visit|access|check|review|update)\b[^.!?;]{0,80}?\b(?:link|page|website|https?|www|verify|verification)|(?:klik|buka|kunjungi|tekan|periksa|akses|tinjau|update|perbarui|lengkapi)\b[^.!?;]{0,80}?\b(?:tautan|link|halaman|laman|https?|verifikasi)|(?:verify|validate|confirm)\s+(?:using|via|through)\s+(?:(?:this|the|following)\s+)?(?:link|page))\b/gu;
+export const ACCOUNT_CHANGE =
+  /\b(?:(?:change|changes)\s+to\s+your\s+account\s+(?:details|settings)|(?:account|recovery email)\b[^.!?;]{0,35}\b(?:changed unexpectedly|changed without|unexpected change)|perubahan\s+(?:detail|pengaturan)\s+akun|akun\b[^.!?;]{0,30}\bdiubah)\b/gu;
+export const DELIVERY_CONSEQUENCE =
+  /\b(?:paket\s+(?:akan\s+)?dikembalikan|(?:parcel|shipment|package)\s+(?:(?:is|will be)\s+)?returned|gagal\s+(?:dikirim|diantar))\b/gu;
+export const FAMILIAR_IDENTITY =
+  /\b(?:(?:ma|pa|mama|papa|ibu|ayah|bu)[,:]?\s+ini\s+(?:aku|anakmu)|(?:mum|mom|dad)[,:]?\s+(?:it's|it is|this is)\s+(?:me|your\s+(?:son|daughter)))\b/gu;
+export function familyPaymentContext(text: string): boolean {
+  return (
+    /\b(?:pinjam\s+uang|kirim(?:kan)?\s+uang|transfer|lend\s+me|send\s+(?:me\s+)?(?:money|[$£€]))/u.test(
+      text,
+    ) &&
+    /\b(?:nomor\s+(?:baru|teman)|(?:hp|ponsel)\b[^.!?;]{0,30}\b(?:rusak|hilang)|new\s+number|(?:friend's|borrowed)\s+(?:phone\s+)?number|phone\b[^.!?;]{0,25}\b(?:broke|lost))\b/u.test(
+      text,
+    )
+  );
+}
+export function contactRestriction(context: string, match: string): boolean {
+  return (
+    !/\b(?:nomor\s+(?:lama|sebelumnya)|old\s+number)\b/u.test(match) ||
+    familyPaymentContext(context)
+  );
+}
 
 /** These descriptive Indonesian scare phrases do not negate a later request. */
 function requestPrefix(before: string): string {
@@ -88,6 +110,8 @@ export function authorityRequest(
   match: string,
   location?: RuleMatchContext,
 ): boolean {
+  if (new RegExp(FAMILIAR_IDENTITY.source, "u").test(match))
+    return familyPaymentContext(location ? nearMatch(location, 600) : context);
   if (!isTechnicalRole(match)) {
     return hasAffirmative(
       context,
@@ -104,8 +128,16 @@ export function authorityRequest(
   );
 }
 export function contextualScare(context: string, match: string): boolean {
+  if (new RegExp(DELIVERY_CONSEQUENCE.source, "u").test(match))
+    return (
+      hasSuppliedUrl(context) &&
+      /\b(?:update|perbarui|lengkapi|ubah)\b[^.!?;]{0,60}\b(?:alamat|address|delivery)/u.test(
+        context,
+      )
+    );
   return (
-    !isScarePhrase(match) ||
+    (!isScarePhrase(match) &&
+      !new RegExp(ACCOUNT_CHANGE.source, "u").test(match)) ||
     (hasSuppliedUrl(context) &&
       (hasLinkVerification(context) || hasAffirmative(context, LINK_DIRECTIVE)))
   );

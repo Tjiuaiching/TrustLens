@@ -241,9 +241,11 @@ describe("ordinary investigation interactions", () => {
       const { container } = app("scam", locale);
       goHome(locale);
       const note = container.querySelector<HTMLElement>("#hero-clue-copy")!;
-      expect(container.querySelector(".hero-preview-note")?.textContent).toBe(
-        translate(locale, "home.curated"),
-      );
+      expect(
+        container.querySelector(".interactive-specimen .specimen-fictional")
+          ?.textContent,
+      ).toBe(translate(locale, "home.fictional"));
+      expect(container.querySelector(".hero-preview-note")).toBeNull();
       expect(container.querySelector(".specimen-sender small")).toBeNull();
       expect(within(note).getAllByRole("paragraph")).toHaveLength(1);
       expect(within(note).getByRole("paragraph").textContent).toBe(

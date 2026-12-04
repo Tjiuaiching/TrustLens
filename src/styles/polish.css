@@ -63,7 +63,7 @@
   aspect-ratio: 1;
   left: 0;
   bottom: 34px;
-  background: #f1f0e5;
+  background: rgba(155, 169, 140, 0.12);
   border: 0;
   border-radius: 50%;
 }
@@ -117,9 +117,9 @@
   padding: 16px 18px;
   min-height: 140px;
   margin: 16px 0 0;
-  border: 1px solid var(--cream-line);
+  border: 1px solid #dfd1b8;
   border-radius: 14px;
-  background: var(--cream);
+  background: #fbf2e1;
 }
 .hero-clue-note::before {
   content: "";
@@ -128,9 +128,9 @@
   top: 24px;
   width: 10px;
   height: 10px;
-  background: var(--cream);
-  border-left: 1px solid var(--cream-line);
-  border-bottom: 1px solid var(--cream-line);
+  background: #fbf2e1;
+  border-left: 1px solid #dfd1b8;
+  border-bottom: 1px solid #dfd1b8;
   transform: rotate(45deg);
 }
 .hero-clue-stack {
@@ -157,6 +157,93 @@
 }
 .hero-clue-note .eyebrow {
   color: var(--brown);
+}
+.specimen-fictional {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 0 0 7px;
+}
+.case-overview[data-tone="zero"] {
+  --level-color: #596363;
+  border-left-color: #879394;
+}
+.case-overview[data-tone="zero"] .case-interpretation h2 {
+  color: #404b4d;
+}
+.case-overview[data-tone="zero"] .case-score strong {
+  color: #596363;
+}
+.partial-analysis {
+  color: var(--muted);
+  font-size: 14px;
+  border-left: 2px solid #879394;
+  padding-left: 12px;
+}
+.about-page .document-header {
+  max-width: 720px;
+  margin-inline: 0;
+}
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) minmax(215px, 1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+.about-page .about-body {
+  max-width: none;
+  margin: 0;
+  min-width: 0;
+}
+.about-page .about-body section {
+  margin-bottom: 30px;
+}
+.about-page .about-body h2 {
+  font-size: clamp(23px, 2.4vw, 29px);
+}
+.about-summary {
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+  position: sticky;
+  top: 28px;
+}
+.about-summary h2 {
+  font-family: inherit;
+  font-size: 16px;
+  margin: 0 0 14px;
+}
+.about-summary ul {
+  padding-left: 18px;
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.about-summary li {
+  margin-bottom: 7px;
+}
+.about-summary .text-button {
+  white-space: normal;
+  text-align: left;
+}
+.about-page .project-credit {
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+@media (max-width: 760px) {
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .about-summary {
+    position: static;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 22px 0 0;
+  }
 }
 .hero-clue,
 .evidence-highlight {

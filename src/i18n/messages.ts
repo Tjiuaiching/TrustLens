@@ -2,6 +2,31 @@
 // enter this catalog: localization changes presentation, not the investigation.
 export type Locale = "en" | "id";
 export const messages = {
+  "home.fictional": { en: "Fictional example", id: "Contoh fiktif" },
+  "level.zero": {
+    en: "No known indicators matched",
+    id: "Tidak ada indikator yang dikenali",
+  },
+  "mascot.zero": {
+    en: "Not many clues this time. Stay alert, though!",
+    id: "Tidak banyak petunjuk kali ini. Tapi tetap waspada, ya!",
+  },
+  "finding.reported": {
+    en: "Reported or educational context",
+    id: "Konteks cerita atau edukasi",
+  },
+  "finding.reportedExplanation": {
+    en: "This pattern appears in locally attributed or educational wording, so it adds no concern points. Context interpretation is limited.",
+    id: "Pola ini muncul dalam cerita yang menyebut permintaan pihak lain atau contoh edukasi, sehingga tidak menambah poin kekhawatiran. Penafsiran konteks tetap terbatas.",
+  },
+  "action.reported": {
+    en: "This appears to describe someone else's request or an educational example. Review the pattern in context; if you receive a similar request, verify it independently before acting.",
+    id: "Teks ini tampaknya menceritakan permintaan pihak lain atau contoh edukasi. Tinjau polanya sesuai konteks; jika menerima permintaan serupa, periksa secara mandiri sebelum bertindak.",
+  },
+  "limit.partial": {
+    en: "Partial analysis: only recognizable English/Indonesian fragments were inspected. Language is uncertain; surrounding meaning may be missed.",
+    id: "Analisis sebagian: hanya bagian bahasa Inggris/Indonesia yang dikenali yang diperiksa. Bahasa belum pasti; makna di sekitarnya bisa terlewat.",
+  },
   "nav.skip": { en: "Skip to content", id: "Lewati ke konten" },
   "nav.home": { en: "TrustLens home", id: "Beranda TrustLens" },
   "nav.open": { en: "Open navigation", id: "Buka navigasi" },
@@ -39,10 +64,6 @@ export const messages = {
   "home.preview": {
     en: "Interactive fictional message preview",
     id: "Pratinjau interaktif pesan fiktif",
-  },
-  "home.fictional": {
-    en: "Fictional educational example",
-    id: "Contoh fiktif untuk belajar",
   },
   "home.select": {
     en: "Select a phrase to explore its meaning",

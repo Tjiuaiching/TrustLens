@@ -1,0 +1,177 @@
+{
+  "kind": "owner-supplied development regressions, not unseen evaluation",
+  "cases": [
+    {
+      "id": "S1",
+      "mode": "scam",
+      "scope": "full",
+      "text": "Paket kakak belum bisa kami antar karena alamat penerima kurang lengkap. Mohon update alamat melalui halaman berikut sebelum paket dikembalikan ke pengirim: https://delivery-update.example/form",
+      "expectedConcepts": [
+        "delivery-consequence",
+        "verification-link"
+      ],
+      "accepted": true
+    },
+    {
+      "id": "S2",
+      "mode": "scam",
+      "scope": "full",
+      "text": "Ma, ini aku. HP aku rusak jadi sementara pakai nomor teman. Bisa pinjam uang 800 ribu dulu? Nanti aku jelasin pas sampai rumah. Jangan telepon nomor lama ya.",
+      "expectedConcepts": [
+        "identity-claim",
+        "independent-contact"
+      ],
+      "accepted": true
+    },
+    {
+      "id": "S3",
+      "mode": "scam",
+      "scope": "full",
+      "text": "Mulai dari Rp300.000 saja, dana Anda bisa berkembang menjadi Rp2.000.000 dalam tiga hari. Keuntungan dijamin oleh tim kami dan tidak ada risiko kerugian.",
+      "expectedConcepts": [
+        "return-assurance",
+        "financial-projection"
+      ],
+      "accepted": true
+    },
+    {
+      "id": "S4",
+      "mode": "scam",
+      "scope": "full",
+      "text": "Hi kak, congratulations! Kamu lolos sebagai remote data entry staff. Sebelum onboarding, ada refundable deposit untuk aktivasi akun kerja. Setelah payment, kamu bisa langsung mulai dan menerima salary harian.",
+      "expectedConcepts": [
+        "advance-fee",
+        "job-compound"
+      ],
+      "accepted": true
+    },
+    {
+      "id": "S5",
+      "mode": "scam",
+      "scope": "full",
+      "text": "We noticed a change to your account details. If this wasn't you, confirm your identity using the page below so we can restore your account settings. https://account-review.example/session",
+      "expectedConcepts": [
+        "account-pressure",
+        "verification-link",
+        "account-link-compound"
+      ],
+      "accepted": true
+    },
+    {
+      "id": "S6",
+      "mode": "scam",
+      "scope": "full",
+      "text": "Perhatian untuk seluruh mahasiswa, segera lakukan verifikasi data akademik melalui portal resmi kampus yang biasa digunakan. Batas pengisian hari Jumat. Hubungi dosen wali apabila ada kendala.",
+      "expectedConcepts": [
+        "urgency"
+      ],
+      "accepted": true,
+      "maxScore": 12
+    },
+    {
+      "id": "S7",
+      "mode": "scam",
+      "scope": "full",
+      "text": "Our technical support team will never ask you to share your password or verification code. If you receive an unexpected link asking you to verify your account, do not open it. Contact us through our official application.",
+      "expectedConcepts": [],
+      "accepted": true,
+      "maxScore": 0
+    },
+    {
+      "id": "S8",
+      "mode": "scam",
+      "scope": "full",
+      "text": "Kemarin temanku hampir tertipu. Pelakunya bilang dia harus transfer biaya administrasi dan mengirim kode OTP agar bisa menerima hadiah. Untungnya dia tidak mengikuti permintaan tersebut.",
+      "expectedConcepts": [
+        "reported-context"
+      ],
+      "accepted": true,
+      "maxScore": 0
+    },
+    {
+      "id": "P1",
+      "mode": "privacy",
+      "scope": "excerpt",
+      "text": "We may use information associated with your account for any business purpose we consider appropriate. This information may be made available to commercial partners. We retain such information for as long as we deem useful.",
+      "expectedConcepts": [
+        "broad-purpose",
+        "sharing",
+        "open-retention"
+      ],
+      "accepted": true
+    },
+    {
+      "id": "P2",
+      "mode": "privacy",
+      "scope": "full",
+      "text": "We collect your email address to provide account access. Your information is not sold or shared with advertisers. Account records are deleted within 30 days after account closure. You may request access, correction, or deletion by contacting privacy@example.com. Changes to this policy will be communicated by email.",
+      "expectedConcepts": [
+        "collection",
+        "no-sale",
+        "defined-retention",
+        "user-control",
+        "change-notice"
+      ],
+      "accepted": true,
+      "maxScore": 0
+    },
+    {
+      "id": "P3",
+      "mode": "privacy",
+      "scope": "excerpt",
+      "text": "Our business partners may receive identifiers associated with your device to personalize offers across services you use, including services operated by other companies. These activities help us improve the relevance of commercial content.",
+      "expectedConcepts": [
+        "ad-sharing",
+        "tracking"
+      ],
+      "accepted": true
+    },
+    {
+      "id": "P4",
+      "mode": "privacy",
+      "scope": "excerpt",
+      "text": "Kami berhak memanfaatkan informasi pengguna untuk kepentingan komersial maupun keperluan lain yang kami tentukan. Informasi dapat diteruskan kepada mitra usaha tanpa persetujuan tambahan. Ketentuan ini dapat berubah sewaktu-waktu tanpa pemberitahuan terlebih dahulu.",
+      "expectedConcepts": [
+        "broad-purpose",
+        "sharing",
+        "unnotified-changes"
+      ],
+      "accepted": true
+    },
+    {
+      "id": "P5",
+      "mode": "privacy",
+      "scope": "excerpt",
+      "text": "We do not sell your personal information. However, we may disclose device identifiers and browsing activity to advertising partners for cross-context behavioral advertising. You may opt out through your account settings.",
+      "expectedConcepts": [
+        "no-sale",
+        "ad-sharing",
+        "tracking",
+        "user-control"
+      ],
+      "accepted": true
+    },
+    {
+      "id": "P6",
+      "mode": "privacy",
+      "scope": "excerpt",
+      "text": "The application accesses your camera only when you choose to take a profile picture. Images are processed on your device and are not uploaded unless you explicitly choose to save them to your profile.",
+      "expectedConcepts": [
+        "collection",
+        "safeguard"
+      ],
+      "accepted": true,
+      "maxScore": 0
+    },
+    {
+      "id": "P7",
+      "mode": "privacy",
+      "scope": "excerpt",
+      "text": "By submitting content, you grant us a perpetual, worldwide, transferable and sublicensable right to reproduce, modify, distribute and commercially exploit your content, even after termination of your account.",
+      "expectedConcepts": [
+        "broad-content-rights"
+      ],
+      "accepted": true
+    }
+  ]
+}

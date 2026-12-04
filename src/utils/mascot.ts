@@ -6,6 +6,7 @@ export type MascotState =
   | "pending"
   | "insufficient"
   | "few"
+  | "zero"
   | "some"
   | "elevated"
   | "high"
@@ -31,6 +32,10 @@ export const MASCOT: Record<
   },
   few: {
     pose: "confident",
+    dialogue: "Not many clues this time. Stay alert, though!",
+  },
+  zero: {
+    pose: "investigating",
     dialogue: "Not many clues this time. Stay alert, though!",
   },
   some: { pose: "suspicious", dialogue: "Something feels a little off..." },
@@ -64,6 +69,7 @@ export function mascotState({
   if (stale) return "stale";
   if (!result) return "ready";
   if (result.status !== "complete") return "insufficient";
+  if (result.score === 0) return "zero";
   // Use the engine's classifications, not a second set of score thresholds.
   return (
     CONCERN_STATES[LEVELS.findIndex((level) => level.label === result.level)] ??
