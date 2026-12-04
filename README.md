@@ -2,7 +2,7 @@
 
 TrustLens helps people inspect suspicious messages and privacy clauses before deciding what to do. Built by **Acecoops**, it analyzes English and Indonesian text locally in the browser.
 
-Live deployment: awaiting verified Vercel deployment.
+**Live app:** [trustlens-acecoops.vercel.app](https://trustlens-acecoops.vercel.app)
 
 ## Problem and approach
 
