@@ -1,6 +1,7 @@
-import { ChevronDown, LocateFixed } from "lucide-react";
+import { useLanguage } from "../i18n/context";
+import { Check, ChevronDown, LocateFixed } from "lucide-react";
 import type { AnalysisResult, RiskIndicator } from "../types/analysis";
-import { observationLabel } from "../utils/investigation";
+import { findingLabel } from "../i18n/presentation";
 
 export function FindingAccordion({
   finding,
@@ -17,30 +18,35 @@ export function FindingAccordion({
   onToggle: () => void;
   onReveal: () => void;
 }) {
+  const { t, locale } = useLanguage();
   const category = result.categories.find((c) => c.id === finding.category);
   return (
     <article
       className={`case-finding ${finding.weight ? `severity-${finding.severity}` : `kind-${finding.kind}`} ${selected ? "is-selected" : ""}`}
+      data-kind={finding.weight > 0 ? "concern" : "informational"}
     >
       <h3>
         <button
           id={`finding-summary-${finding.id}`}
           className="finding-toggle"
           aria-expanded={open}
+          aria-current={selected ? "true" : undefined}
           aria-controls={`finding-content-${finding.id}`}
           onClick={onToggle}
         >
           <span className="finding-heading">
-            <strong>{finding.title}</strong>
+            <strong>
+              {selected && <Check size={14} aria-hidden="true" />}{" "}
+              {finding.title}
+            </strong>
             <span className="finding-classification">
-              <span>{observationLabel(finding)}</span>
+              <span>{findingLabel(finding, locale)}</span>
               <span>{category?.label}</span>
             </span>
           </span>
           {finding.weight > 0 && (
             <span className="finding-points">
-              +{finding.appliedWeight}
-              <small>pts</small>
+              {t("finding.points", { count: finding.appliedWeight })}
             </span>
           )}
           <ChevronDown size={18} />
@@ -60,45 +66,48 @@ export function FindingAccordion({
         ))}
         <p>{finding.explanation}</p>
         <div className="finding-guidance">
-          <span>What you can do</span>
+          <span>{t("finding.action")}</span>
           <p>{finding.action.text}</p>
         </div>
         <button className="text-button reveal-evidence" onClick={onReveal}>
-          <LocateFixed size={17} /> View in original text
+          <LocateFixed size={17} />
+          {t("finding.view")}
         </button>
         <details className="technical-details">
           <summary>
-            Rule details <ChevronDown size={15} />
+            {t("finding.details")}
+            <ChevronDown size={15} />
           </summary>
           <dl>
             <div>
-              <dt>Rule</dt>
+              <dt>{t("finding.rule")}</dt>
               <dd>{finding.ruleId}</dd>
             </div>
             <div>
-              <dt>Base weight</dt>
+              <dt>{t("finding.base")}</dt>
               <dd>{finding.weight}</dd>
             </div>
             <div>
-              <dt>Applied weight</dt>
+              <dt>{t("finding.applied")}</dt>
               <dd>
                 {finding.appliedWeight}
                 {finding.appliedWeight < finding.weight
-                  ? " (category cap applied)"
+                  ? ` ${t("finding.cap")}`
                   : ""}
               </dd>
             </div>
             <div>
-              <dt>Category contribution</dt>
+              <dt>{t("finding.contribution")}</dt>
               <dd>
-                {category?.score} / {category?.cap} cap
+                {category?.score}{" "}
+                {t("breakdown.cap", { cap: category?.cap ?? 0 })}
               </dd>
             </div>
             <div>
-              <dt>Original character offsets</dt>
+              <dt>{t("finding.offsets")}</dt>
               <dd>
                 {finding.evidence.map((e) => `${e.start}–${e.end}`).join(", ")}{" "}
-                (exclusive end)
+                {t("finding.exclusive")}
               </dd>
             </div>
           </dl>

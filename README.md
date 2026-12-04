@@ -16,13 +16,14 @@ This is an implemented MVP, with original heuristic rules. It does not authentic
 
 - **Scam analyzer:** contextual pressure, threats, secret/identity requests, advance fees, rewards, unusual payments, authority claims, isolation, remote access, offline URL structure and four compound rules.
 - **Privacy analyzer:** concerning clauses, ordinary disclosed practices and protective wording. Nine disclosure checks are separate from the concern score. Full-policy and excerpt modes explain missing-context limits.
+- **Bilingual interface:** English by default, with an immediate EN / ID switch. All controls, rule explanations, recommendations, coverage, Sherpaw dialogue, Methodology and About are localized. Input language is independent of the interface; switching preserves the current case without reanalysis.
 - **Investigation workspace:** full-width overview and priority action, original text alongside tabbed evidence, score breakdown, recommended actions and privacy disclosure coverage. Input editing is a separate view rather than a permanently empty left column.
 - **Interactive evidence:** selecting a finding reveals its source; selecting a highlight opens all related observations, including overlaps. Findings start collapsed, category/severity filters remain available, and technical weights/offsets are progressively disclosed.
 - **Transparent totals:** category contributions and caps, combined signals counted once, total before the overall cap and the actual final score.
 - **Sherpaw:** six supplied detective-dog illustrations follow actual input, context, concern, reset and stale states. Responsive local WebP derivatives preserve transparent artwork; original PNGs are included.
 - **Five pages:** home, scam analyzer, privacy analyzer, methodology, about/privacy; plus a useful 404.
 - **Twelve fictional examples:** six per analyzer, including Indonesian texts and benign counterexamples.
-- **Privacy:** text lives only in page memory. No uploads, storage, analytics, external fonts, AI calls or URL navigation during analysis.
+- **Privacy:** text and evidence live only in page memory. Only the EN/ID preference is stored in `localStorage` under `trustlens.locale`. No input storage, analysis uploads, analytics, external fonts, AI calls or URL navigation during analysis.
 - Responsive layouts, visible focus states, native interactive highlights, keyboard tabs, reduced-motion support, accessible validation and announced analysis feedback. Browser visual QA is explicitly unverified; see TESTING.md.
 
 ## Run locally
@@ -78,6 +79,7 @@ src/
   components/       Input, overview, interactive original text, findings, result sections, Sherpaw, logo
   pages/            Home, Analyzer, Methodology, About, NotFound
   layouts/          Shared navigation and footer
+  i18n/             Typed EN/ID catalog, language provider and result presentation adapter
   engines/
     shared/         Normalization, offsets, matching and negation
     scam/           Offline URL analysis and compound rules
@@ -107,7 +109,7 @@ Levels: 0–19 few indicators detected; 20–39 some concerns; 40–69 elevated 
 
 `Please send your OTP immediately.` yields urgency 12 + secret request 28 + compound 15 = **55**, elevated concern. A benign reminder and the protective OTP example yield zero weighted points, accompanied by a clear limitation that zero does not establish safety.
 
-See [every active weight and cap](docs/SCORING.md), [architecture details](docs/ARCHITECTURE.md) and [verification evidence](docs/TESTING.md).
+See [every active weight and cap](docs/SCORING.md), [architecture details](docs/ARCHITECTURE.md), [bilingual behavior](docs/BILINGUAL.md) and [verification evidence](docs/TESTING.md).
 
 ## Testing and demo
 
@@ -141,14 +143,14 @@ Windows note: Git may report different sandbox/interactive file ownership. [SUBM
 - Analysis receives a string and returns data. It does not use fetch, XMLHttpRequest, sockets, navigation or DNS.
 - Input and evidence render as React text nodes. No raw HTML injection is used.
 - Source links on the methodology page open official guidance only after a deliberate click and use `noreferrer`.
-- Clear/start-fresh removes the current module's case. Navigation within TrustLens keeps that case in React memory, so visiting Methodology does not lose a draft. Reload or closing the page removes this in-memory session. No persistent browser storage or history feature is used; this is not secure memory erasure.
+- Clear/start-fresh removes the current module's case. Navigation within TrustLens keeps that case in React memory, so visiting Methodology does not lose a draft. Reload or closing the page removes this in-memory session. Only the EN/ID preference persists; no message history is stored. This is not secure memory erasure.
 - Do not paste live secrets. The static host still receives ordinary asset requests.
 
 ## Known limitations
 
 Basic regex context can miss obfuscation, slang, complex negation, quoted reports, indirect requests, unfamiliar organization phrasing and mixed-language dependencies. The small vocabulary-based language gate can reject valid English or Indonesian. URL analysis is lexical and supports visible http(s)/www links, not all possible link representations. Privacy coverage detects related wording rather than its completeness or legal adequacy; safeguards, real implementation and compliance are not verified. Input is capped at 100,000 UTF-16 characters, with a minimum of 20 characters and four words. English UI copy explains English and Indonesian input analysis.
 
-Browser visual and responsive QA remain unverified in this environment; see the explicit manual checklist. DOM interaction tests verify the new user flows but do not measure layout or real browser behavior. Optional history, comparison and report export remain outside the MVP. The supplied presentation is unchanged; slides 4 and 5 and their live-demo notes should be refreshed for the new workspace after browser QA. No replacement screenshots were fabricated.
+Browser visual and responsive QA remain unverified in this environment; see the explicit manual checklist. DOM interaction tests verify the new user flows but do not measure layout or real browser behavior. Optional history, comparison and report export remain outside the MVP. The supplied presentation is unchanged; slides 3–5 and their notes should be refreshed for the bilingual interface, unified hero, evidence colors and presentation adapter after browser QA. No replacement screenshots were fabricated.
 
 See [Sherpaw assets and state mapping](docs/SHERPAW.md) and the [current delivery report](docs/DELIVERY.md) for refinement details. Regenerating image derivatives is optional and requires Pillow for `python scripts/optimize-mascot.py`; it is not a production dependency.
 

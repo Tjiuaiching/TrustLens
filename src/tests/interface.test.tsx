@@ -318,7 +318,8 @@ describe("completed investigation workflow", () => {
       }),
     ).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
-    expect(screen.getByText("Showing 9 of 9 observations")).toBeTruthy();
+    expect(screen.queryByText("Showing 9 of 9 observations")).toBeNull();
+    expect(document.querySelectorAll(".case-finding")).toHaveLength(9);
   });
   it("clears incompatible filters when navigating from the original text", async () => {
     const { container } = app();

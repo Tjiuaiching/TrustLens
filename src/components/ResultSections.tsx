@@ -1,3 +1,4 @@
+import { useLanguage } from "../i18n/context";
 import { Link } from "react-router-dom";
 import { ChevronDown, CircleHelp } from "lucide-react";
 import type { AnalysisResult } from "../types/analysis";
@@ -10,16 +11,14 @@ export function ScoreBreakdown({
   result: AnalysisResult;
   onEvidence: (id: string) => void;
 }) {
+  const { t } = useLanguage();
   const totals = scoringTotals(result);
   const categories = result.categories.filter((c) => c.count > 0);
   const compounds = result.findings.filter((f) => f.kind === "compound");
   return (
     <section className="score-explanation" aria-labelledby="breakdown-heading">
-      <h3 id="breakdown-heading">How the points add up</h3>
-      <p className="section-description">
-        Each bar shows applied points relative to that category’s cap. Repeated
-        wording does not multiply a rule’s weight.
-      </p>
+      <h3 id="breakdown-heading">{t("breakdown.title")}</h3>
+      <p className="section-description">{t("breakdown.description")}</p>
       {categories.length ? (
         <div className="score-category-list">
           {categories.map((c) => (
@@ -30,36 +29,33 @@ export function ScoreBreakdown({
               <div>
                 <strong>{c.label}</strong>
                 <span>
-                  {c.score} <small>/ {c.cap} cap</small>
+                  {c.score} <small>{t("breakdown.cap", { cap: c.cap })}</small>
                 </span>
               </div>
               <div
                 className="points-track"
                 role="img"
-                aria-label={`${c.label}: ${c.score} of ${c.cap} category points`}
+                aria-label={t("breakdown.bar", {
+                  category: c.label,
+                  score: c.score,
+                  cap: c.cap,
+                })}
               >
                 <span style={{ width: `${(c.score / c.cap) * 100}%` }} />
               </div>
               {c.rawScore > c.score && (
-                <small>
-                  {c.rawScore} matched points before this category’s cap.
-                </small>
+                <small>{t("breakdown.raw", { count: c.rawScore })}</small>
               )}
             </div>
           ))}
         </div>
       ) : (
-        <p className="case-empty-message">
-          No weighted categories matched the provided text.
-        </p>
+        <p className="case-empty-message">{t("breakdown.empty")}</p>
       )}
       {compounds.length > 0 && (
         <div className="combined-explanation">
-          <h4>Why combined signals add points</h4>
-          <p>
-            Nearby indicators can reinforce one another. These contributions
-            share the combined-signals cap and are included once in the total.
-          </p>
+          <h4>{t("breakdown.combined")}</h4>
+          <p>{t("breakdown.combinedBody")}</p>
           {compounds.map((f) => (
             <button
               className="compound-evidence"
@@ -67,63 +63,53 @@ export function ScoreBreakdown({
               onClick={() => onEvidence(f.id)}
             >
               <span>{f.title}</span>
-              <strong>+{f.appliedWeight} pts</strong>
+              <strong>{t("finding.points", { count: f.appliedWeight })}</strong>
             </button>
           ))}
         </div>
       )}
       <dl className="scoring-math">
         <div>
-          <dt>Rule weights before category caps</dt>
+          <dt>{t("math.raw")}</dt>
           <dd>{totals.rawTotal}</dd>
         </div>
         <div>
-          <dt>Category cap reduction</dt>
+          <dt>{t("math.categoryReduction")}</dt>
           <dd>−{totals.categoryReduction}</dd>
         </div>
         <div className="subtotal">
-          <dt>Total before overall cap</dt>
+          <dt>{t("math.total")}</dt>
           <dd>{totals.totalBeforeCap}</dd>
         </div>
         <div>
-          <dt>Maximum overall score</dt>
+          <dt>{t("math.max")}</dt>
           <dd>{totals.maximum}</dd>
         </div>
         {totals.overallReduction > 0 && (
           <div>
-            <dt>Overall cap reduction</dt>
+            <dt>{t("math.overallReduction")}</dt>
             <dd>−{totals.overallReduction}</dd>
           </div>
         )}
         <div className="final-total">
-          <dt>
-            Final {result.mode === "scam" ? "risk indicator" : "concern"} score
-          </dt>
+          <dt>{t(`math.final.${result.mode}`)}</dt>
           <dd>{totals.finalScore}</dd>
         </div>
       </dl>
-      <p className="score-formula">
-        Final score = min(100, total before overall cap)
-      </p>
-      <p className="section-description">
-        These are prototype heuristic weights, not scientifically validated
-        probabilities. Informational and protective observations carry no points
-        and never cancel a concern.
-      </p>
+      <p className="score-formula">{t("math.formula")}</p>
+      <p className="section-description">{t("breakdown.prototype")}</p>
       <Link to="/methodology" className="inline-methodology">
-        Review all rules and caps
+        {t("breakdown.review")}
       </Link>
     </section>
   );
 }
 export function RecommendedActions({ result }: { result: AnalysisResult }) {
+  const { t } = useLanguage();
   return (
     <section className="action-section">
-      <h3>What you can do next</h3>
-      <p className="section-description">
-        Guidance from this analysis, ordered by priority. Keep the final
-        decision in your hands.
-      </p>
+      <h3>{t("actions.title")}</h3>
+      <p className="section-description">{t("actions.description")}</p>
       <ol className="recommended-actions">
         {result.actions.map((action) => (
           <li key={action.id}>
@@ -135,21 +121,23 @@ export function RecommendedActions({ result }: { result: AnalysisResult }) {
   );
 }
 export function DisclosureCoverage({ result }: { result: AnalysisResult }) {
+  const { t } = useLanguage();
   const detected = result.coverage.filter(
     (c) => c.status === "detected",
   ).length;
   return (
     <section className="disclosure-section">
-      <h3>What the provided text discloses</h3>
+      <h3>{t("coverage.title")}</h3>
       <p className="section-description">
         {result.scope === "excerpt"
-          ? "This is a partial excerpt. Topics not detected here may appear elsewhere in the full policy."
-          : "A detected topic means related wording exists, not that the disclosure is complete or legally sufficient."}{" "}
-        Missing topics add no concern points.
+          ? t("coverage.excerpt")
+          : t("coverage.full")}{" "}
       </p>
       <p className="coverage-summary">
-        {detected} of {result.coverage.length} topics have related wording
-        detected; review the remaining statuses below.
+        {t("coverage.summary", {
+          count: detected,
+          total: result.coverage.length,
+        })}
       </p>
       <div className="disclosure-list">
         {result.coverage.map((c) => (
@@ -158,10 +146,10 @@ export function DisclosureCoverage({ result }: { result: AnalysisResult }) {
               <span>{c.label}</span>
               <span className={`disclosure-status ${c.status}`}>
                 {c.status === "detected"
-                  ? "Detected"
+                  ? t("coverage.detected")
                   : c.status === "unclear"
-                    ? "Unclear / needs review"
-                    : "Not detected in provided text"}
+                    ? t("coverage.unclear")
+                    : t("coverage.not-detected")}
               </span>
               <ChevronDown size={16} />
             </summary>
@@ -171,7 +159,7 @@ export function DisclosureCoverage({ result }: { result: AnalysisResult }) {
                 <blockquote key={`${e.start}-${e.end}`}>
                   <p>“{e.text}”</p>
                   <cite>
-                    Characters {e.start}–{e.end}
+                    {t("coverage.characters", { start: e.start, end: e.end })}
                   </cite>
                 </blockquote>
               ))}
@@ -183,11 +171,12 @@ export function DisclosureCoverage({ result }: { result: AnalysisResult }) {
   );
 }
 export function AnalysisLimitations({ result }: { result: AnalysisResult }) {
+  const { t } = useLanguage();
   return (
     <details className="case-limitations">
       <summary>
         <CircleHelp size={17} />
-        <span>What this analysis can’t tell you</span>
+        <span>{t("limitations.title")}</span>
         <ChevronDown size={16} />
       </summary>
       <ul>
@@ -195,7 +184,7 @@ export function AnalysisLimitations({ result }: { result: AnalysisResult }) {
           <li key={l}>{l}</li>
         ))}
       </ul>
-      <Link to="/methodology">Read the full methodology</Link>
+      <Link to="/methodology">{t("limitations.read")}</Link>
     </details>
   );
 }

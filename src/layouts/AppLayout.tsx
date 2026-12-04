@@ -1,10 +1,13 @@
 import { useEffect, useReducer, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { Fingerprint, Menu, X } from "lucide-react";
+import { Globe2, Menu, X } from "lucide-react";
 import { Logo } from "../components/Logo";
 import { initialSessions, sessionReducer } from "../utils/analyzerSession";
+import { useLanguage } from "../i18n/context";
+import { translate, type TranslationKey } from "../i18n/translate";
 
 export function AppLayout() {
+  const { locale, setLocale, t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [sessions, dispatch] = useReducer(
     sessionReducer,
@@ -14,33 +17,35 @@ export function AppLayout() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
-    const titles: Record<string, string> = {
-      "/": "Understand before you trust.",
-      "/scam": "Scam analyzer",
-      "/privacy": "Privacy policy analyzer",
-      "/methodology": "Our methodology",
-      "/about": "About & privacy",
-    };
-    document.title = `TrustLens — ${titles[pathname] ?? "Page not found"}`;
   }, [pathname]);
+  useEffect(() => {
+    const titles: Record<string, TranslationKey> = {
+      "/": "title.home",
+      "/scam": "nav.scam",
+      "/privacy": "title.privacy",
+      "/methodology": "nav.methodology",
+      "/about": "nav.about",
+    };
+    document.title = `TrustLens — ${translate(locale, titles[pathname] ?? "notFound.label")}`;
+  }, [pathname, locale]);
   return (
     <div className="app-shell">
       <a href="#main" className="skip-link">
-        Skip to content
+        {t("nav.skip")}
       </a>
       <header className="site-header">
         <div className="header-inner">
           <Link
             to="/"
             className="brand-link"
-            aria-label="TrustLens home"
+            aria-label={t("nav.home")}
             onClick={() => setOpen(false)}
           >
             <Logo />
           </Link>
           <button
             className="mobile-menu icon-button"
-            aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-label={t(open ? "nav.close" : "nav.open")}
             aria-expanded={open}
             aria-controls="main-nav"
             onClick={() => setOpen(!open)}
@@ -50,21 +55,44 @@ export function AppLayout() {
           <nav
             id="main-nav"
             className={open ? "main-nav is-open" : "main-nav"}
-            aria-label="Main navigation"
+            aria-label={t("nav.main")}
           >
             <NavLink to="/scam" onClick={() => setOpen(false)}>
-              Scam analyzer
+              {t("nav.scam")}
             </NavLink>
             <NavLink to="/privacy" onClick={() => setOpen(false)}>
-              Privacy analyzer
+              {t("nav.privacy")}
             </NavLink>
             <NavLink to="/methodology" onClick={() => setOpen(false)}>
-              Our methodology
+              {t("nav.methodology")}
             </NavLink>
+            <div
+              className="language-switch"
+              role="group"
+              aria-label={t("nav.language")}
+            >
+              <Globe2 size={16} aria-hidden="true" />
+              <button
+                type="button"
+                lang="en"
+                aria-label="English"
+                aria-pressed={locale === "en"}
+                onClick={() => setLocale("en")}
+              >
+                EN
+              </button>
+              <span aria-hidden="true">/</span>
+              <button
+                type="button"
+                lang="id"
+                aria-label="Bahasa Indonesia"
+                aria-pressed={locale === "id"}
+                onClick={() => setLocale("id")}
+              >
+                ID
+              </button>
+            </div>
           </nav>
-          <span className="header-private">
-            <Fingerprint size={17} /> Private by design
-          </span>
         </div>
       </header>
       <main id="main" tabIndex={-1}>
@@ -73,9 +101,9 @@ export function AppLayout() {
       <footer className="site-footer">
         <div>
           <Logo small />
-          <span>Understand before you trust.</span>
+          <span>{t("title.home")}</span>
         </div>
-        <Link to="/about">About & privacy</Link>
+        <Link to="/about">{t("nav.about")}</Link>
       </footer>
     </div>
   );

@@ -1,4 +1,5 @@
-@layer base, responsive, refinement;
+@layer base, responsive, refinement, polish;
+@import "./polish.css" layer(polish);
 @import url("./responsive.css") layer(responsive);
 @import url("./refinement.css") layer(refinement);
 @layer base {

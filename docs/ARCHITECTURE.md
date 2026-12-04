@@ -2,13 +2,19 @@
 
 ## Application and routing
 
-React 19, Vite, strict TypeScript and React Router build a static single-page app. `main.tsx` defines five routes and a 404. `AppLayout` supplies navigation, a skip link and a reducer-backed in-memory case for each analysis mode through outlet context. Moving to Methodology and returning does not lose a draft or completed analysis. Nothing is written to persistent browser storage.
+React 19, Vite, strict TypeScript and React Router build a static single-page app. `main.tsx` defines five routes and a 404. `AppLayout` supplies navigation, a skip link and a reducer-backed in-memory case for each analysis mode through outlet context. Moving to Methodology and returning does not lose a draft or completed analysis. Only the interface language is written to persistent browser storage; inputs, results and evidence are not.
 
 `AnalyzerInput` provides a compact editor with the existing 100,000-character limit, examples and full/excerpt options. `Analyzer` coordinates that editor with a completed investigation view. `AnalysisOverview` spans the page and includes the actual score, level, priority action, edit/reset controls and a small companion. `Results` arranges the immutable original text alongside Evidence, Score breakdown, Recommended actions and (for privacy) Disclosure coverage tabs. Only a selected finding expands; technical details are a second disclosure.
 
 Editing preserves the result snapshot and existing evidence/filter state. `isStale` compares current text and scope with the snapshot; old highlights always use `result.originalText`, never the edited draft. Reanalysis increments a revision and resets selection, filters and tabs. Start fresh resets text, result, example, scope and mascot state for that mode. The existing one-animation-frame yield remains, with no artificial delay; reset/edit controls are disabled while analysis is pending. Inactive views do not render extra mascot images.
 
-`Home` preserves the two-column editorial hero and task entry actions. Three native buttons in a fictional, explicitly curated message reveal educational explanations. No hero score is fabricated. The methodology page still reads active categories, rules and compound definitions directly from the registries.
+`Home` preserves the two-column editorial hero and task entry actions. A contained cream scene groups Sherpaw, a fictional message and its clue explanation. Three native buttons reveal educational explanations and switch the companion from investigating to suspicious or alert. No hero score is fabricated. The methodology page still reads active categories, rules and compound definitions directly from the registries.
+
+## Interface localization
+
+`LanguageProvider` wraps the router without remounting routes or sessions. English is the default; validated `trustlens.locale` values `en`/`id` restore the preference. Switching updates the context, `document.lang`, document title and visible copy immediately. Storage failures leave the switch usable in memory. Language changes do not call the engine, change input-language detection or alter view/selection/filter/scope state.
+
+The typed static catalog in `src/i18n/messages.ts` and `documents.ts` requires both languages for each key and validates interpolation parameters at runtime. `rules.ts` covers every active rule ID, category and coverage topic. `presentation.ts` copies display strings around the raw immutable result; it preserves numeric contributions, action priority/IDs, evidence objects, original text and UTF-16 offsets. Shared action IDs resolve to the same last weighted rule used by the engine. The mascot classifier always receives the raw engine classification. See BILINGUAL.md for exact coverage and intentionally original content.
 
 ## Pure analysis flow
 
@@ -43,13 +49,13 @@ Desktop source text has a bounded scroll area inside a sticky panel. At widths u
 
 ## Privacy boundary
 
-The engine and UI do not import a networking client. There is no fetch, DNS lookup, analyzed-URL navigation, storage API, logging of input, remote font, tracking pixel or AI dependency. Text remains in React memory until the current case is cleared or the page reloads/closes. Internal navigation preserves that case; no history database or persistent session is added. No secure-memory-erasure claim is made.
+The engine and UI do not import a networking client. There is no fetch, DNS lookup, analyzed-URL navigation, input logging, remote font, tracking pixel or AI dependency. The only storage API access is the language preference in `LanguageProvider`; no input or evidence enters storage. Text remains in React memory until the current case is cleared or the page reloads/closes. Internal navigation preserves that case; no history database or persistent case session is added. No secure-memory-erasure claim is made.
 
 The hosting provider serves static assets and may process connection metadata. That is outside the analysis boundary. Production headers block script network connections, prevent framing, restrict sensitive browser capabilities and omit referrers. Deliberately selected methodology sources navigate to official external guidance; analyzed links always remain plain text.
 
 ## Design decisions and limits
 
-- Custom CSS retains the original base/responsive layers and tokens; a final refinement layer defines the new workspace and warm mascot accents.
+- Custom CSS retains the original base/responsive/refinement layers; the final `polish` layer defines the cohesive scene, locale-aware wrapping and semantic evidence tokens. Concern selection is amber with underline/check cues; informational selection stays blue-gray. Red accents describe actual high concern, never selection alone. Brand green remains on navigation and primary actions.
 - The original SVG identity and supplied local mascot files require no external font or image hosts.
 - Category caps bound repeated/multiple indicators; they do not statistically calibrate risk.
 - Full and excerpt policy scope share scoring; only coverage framing and advice differ.

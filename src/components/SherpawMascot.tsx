@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLanguage } from "../i18n/context";
 import {
   MASCOT,
   MASCOT_DIMENSIONS,
@@ -56,10 +57,11 @@ export function SherpawMascot({
   dialogue?: boolean;
   priority?: boolean;
 }) {
+  const { t } = useLanguage();
   const character = MASCOT[state];
   const sizes =
     variant === "hero"
-      ? "(max-width: 600px) 95px, (max-width: 900px) 190px, (max-width: 1150px) 138px, 170px"
+      ? "(max-width: 600px) 110px, (max-width: 1150px) 160px, 180px"
       : variant === "compact"
         ? "(max-width: 360px) 78px, (max-width: 600px) 91px, (max-width: 900px) 86px, 98px"
         : "(max-width: 360px) 125px, (max-width: 600px) 165px, (max-width: 900px) 175px, 220px";
@@ -77,8 +79,7 @@ export function SherpawMascot({
       />
       {dialogue && (
         <div className="mascot-speech">
-          <span>Sherpaw’s notes</span>
-          <p>{character.dialogue}</p>
+          <p>{t(`mascot.${state}`)}</p>
         </div>
       )}
     </div>

@@ -6,23 +6,25 @@ Date: **December 4, 2026** (client date). Windows, Node 24.14.1, npm 11.11.0. Th
 
 | Check | Result |
 | --- | --- |
-| `npm run test` with coverage | **140 tests passed, zero failed**, across four files |
+| `npm.cmd run test` | **235 tests passed, zero failed**, across six files; 140 baseline + 95 localization regressions |
 | Original `engine.test.tsx` | **72 passed**; unchanged |
 | `workspace.test.ts` | **38 passed**: state mapping, snapshots, overlaps, filters, totals |
 | `interface.test.tsx` | **23 passed**: React DOM interaction workflows in jsdom |
 | `mascot-assets.test.ts` | **7 passed**: all supplied files, hashes, dimensions and derivative paths |
+| `i18n.test.ts` | **68 passed**: catalog completeness, all 35 rule presentations, twelve examples, unchanged scores/evidence, coverage/actions, levels and dialogue |
+| `bilingual-interface.test.tsx` | **27 passed**: default/toggle/persistence/storage-denial, cross-language input, preserved exploration/stale/scope state, pages and dialogue |
 | `npm run lint` | **Passed**, zero warnings/errors |
 | `npm run build` | **Passed**, strict TypeScript and production Vite build |
-| `npm run docs:scoring` | Passed; rule tables and example totals generated from executable data |
-| `npm run dev` | Starts successfully; this refinement's isolated server selected port 5174 because 5173 was already occupied |
-| `npm run preview` | Starts successfully on port 4173 |
+| `npm run docs:scoring` | Passed during the preceding refinement; executable rule data is unchanged in this polish |
+| `npm run dev` | Starts successfully; this polish used isolated port 5180 |
+| `npm run preview` | Starts successfully on isolated port 4180 during this polish |
 | `node scripts/check-preview.mjs` | Passed: **6 document routes, 3 app assets, 18 mascot image paths** |
 | Image conversion | All six PNG originals preserved; full WebP RGBA pixels match; responsive WebP pixels match the expected proportional resizes |
 | Image inspection | All original poses and all six responsive derivatives visually inspected as local images |
 | Real browser / responsive visual QA | **Unavailable / unverified** |
 | Public deployment | **Not authorized, performed or verified** during refinement |
 
-The final dependency audit is recorded in DELIVERY.md. Two development-only tools were added: React Testing Library and jsdom. Production dependencies did not change. No tests, TypeScript settings or lint rules were disabled or weakened. An unsupported test-query option was corrected; a pending-state regression uses controlled test timers without changing application timing or increasing the test timeout.
+`npm.cmd audit --json` reports **zero vulnerabilities**. Package manifests/lockfile and all production dependencies are unchanged in this polish. The preceding refinement introduced React Testing Library and jsdom as development tools. No tests, TypeScript settings or lint rules were disabled or weakened. The existing unfiltered-count assertion was updated to require the new concise UI and still verify all nine findings. All 140 original test cases remain. A pending-state regression uses controlled timers without changing application timing or increasing the test timeout.
 
 ## What the tests establish
 
@@ -32,6 +34,9 @@ The final dependency audit is recorded in DELIVERY.md. Two development-only tool
 - Completed results replace the editor with a real overview, priority action and collapsed findings. Selecting a finding selects its source; selecting shared source evidence opens related findings. Pointer-equivalent DOM events and keyboard tab navigation are exercised.
 - Filters retain category/severity behavior, expose an empty state, and reset appropriately when source navigation needs hidden findings. Edit keeps the previous snapshot; stale highlights remain attached to that original text. Reanalysis and Start fresh reset the intended state.
 - Internal navigation to Methodology and back preserves the draft in page memory. No persistent history is added.
+- English is the default. EN/ID switching updates document language/title without reanalysis or route changes. Only `trustlens.locale` is written to storage; reload clears case data. Invalid/denied storage remains usable.
+- All 300 bilingual UI keys have both languages and matching interpolation parameters. Stable-ID coverage includes 35 rules with explanations/actions, 18 categories, nine coverage topics, four concern levels, ten Sherpaw dialogues and all twelve example titles.
+- Both interface/input-language combinations work. Locale changes preserve scores, original text, evidence references/offsets, action IDs/priorities, current view, filters, active tab, scope, expanded finding and selected evidence. A stale original snapshot stays attached to its old text until the user analyzes again.
 - Full-policy and partial-excerpt scope remain distinct; missing disclosure topics do not add points. Ordinary/protective observations remain separate from weighted concerns.
 - The bank fixture's presentation totals are **131 raw → 129 after category caps → 100 final**, with combined signals counted once. The 55-point miniature and excerpt scope checks remain dynamic engine results.
 - Malicious-looking HTML renders as literal text; original content contains no executable script/image/anchor elements. Unicode, long URLs, overlapping/repeated spans and long policies preserve every original character.
@@ -39,11 +44,11 @@ The final dependency audit is recorded in DELIVERY.md. Two development-only tool
 
 The original text renderer's assertions and engine network-isolation tests remain intact. jsdom does not render browser layout or load images like a real browser. It cannot establish pixel geometry, actual touch behavior, screen-reader output, observed network traffic or visual contrast.
 
-## Measured code coverage
+## Previous engine/helper coverage
 
-V8 scope remains `src/engines/**` and `src/utils/**`; component files are not included in these percentages. The new React components are exercised by the separate DOM tests.
+The following measurements were recorded in the preceding 140-test refinement. Coverage was not rerun for this presentation-only polish; engine/helper source is unchanged. V8 scope remains `src/engines/**` and `src/utils/**`; components and i18n files are not included in these percentages. The new interface and adapter are exercised by the separate 95 regressions.
 
-| Metric | Actual final run |
+| Metric | Previous recorded run |
 | --- | --- |
 | Statements | 98.20% (273/278) |
 | Branches | 89.25% (216/242) |
@@ -54,15 +59,15 @@ These metrics describe execution of selected code, **not detection accuracy, pre
 
 ## Source and accessibility review
 
-Source inspection confirms safe React text rendering, no input logging, no storage API, no analytics/remote fonts, no analysis fetch/navigation and no new backend or AI dependency. Formal text labels identify severity and observation kinds; color is supplementary. Native buttons implement hero/highlight interactions, ARIA controls expose accordions, and result tabs use arrow/Home/End navigation with a single active tab stop. Explicit focus navigation is covered in DOM tests. Motion is limited to subtle hover movement and respects `prefers-reduced-motion`.
+Source inspection confirms safe React text rendering, no input logging/storage, no analytics/remote fonts, no analysis fetch/navigation and no new backend or AI dependency. Storage access is restricted to the language preference provider. Formal text labels identify severity/kinds; amber/blue-gray selection includes underlines, a check icon and pressed/current attributes. Native buttons implement hero/highlight interactions, ARIA controls expose accordions, and result tabs use arrow/Home/End navigation with a single active tab stop. Explicit focus navigation is covered in DOM tests. Motion is limited to subtle hover movement and respects `prefers-reduced-motion`.
 
-Key opaque text/background pairs were calculated from the CSS palette (body, muted text, primary button, caution, high concern, mascot speech, selected hero clue, selected evidence and textarea placeholder). The selected clue color and placeholder were refined for readability. This is a source-level palette check, **not a completed browser accessibility or WCAG conformance audit**.
+Calculated contrast for the final evidence text/background pairs: concern **9.36:1**, selected concern **7.61:1**, informational **9.16:1**, selected informational **7.73:1**, actual-high-concern badge **5.69:1**. This checks opaque color values in source, **not rendered browser accessibility or WCAG conformance**. Static JSX inspection found only intentional proper names, language endonyms/codes and original curated message outside catalog calls.
 
 ## Environment and browser limit
 
 Vite/esbuild still require the approved execution path because the Windows sandbox blocks config-loader parent-directory traversal. `npm.cmd` avoids PowerShell's npm script execution-policy restriction; system execution policy was not changed.
 
-The safe browser attempt opened only a new in-app tab at the refinement server URL. It failed with **“The browser access host is unavailable.”** No unrelated Chrome window, account, private tab or browsing history was accessed. No browser-permission workaround was attempted. No UI screenshot, real viewport check, console inspection, touch test or completed screen-reader/DevTools network audit is claimed.
+The final safe browser attempt requested a fresh in-app tab at `http://127.0.0.1:5180/`. It failed with **“The browser access host is unavailable.”** No unrelated Chrome window, account, private tab or browsing history was accessed. No browser-permission workaround was attempted. No UI screenshot, real viewport check, console inspection, touch test or completed screen-reader/DevTools network audit is claimed. All viewport checks below remain pending in both EN and ID, including longer Indonesian labels.
 
 ## Required real-browser matrix — all pending
 
@@ -80,6 +85,8 @@ The safe browser attempt opened only a new in-app tab at the refinement server U
 Narrow-screen navigation is simulated with a media-query stub in DOM tests. This does **not** verify any of the viewport rows above.
 
 ## Manual QA checklist
+
+- [ ] EN/ID at every viewport: hero scene, header/menu language switch, long headings/actions, tab wrapping, filters, footer and zero horizontal overflow; toggle before/after analysis and while stale.
 
 - [ ] Home: both entry actions visible, six supplied poses correctly served, phrase buttons work by keyboard/pointer/touch; curated preview has no live score.
 - [ ] At each viewport: check headline, navigation, mascot overlap, clipping, footer, wrapping, horizontal overflow and 200% text zoom.

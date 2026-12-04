@@ -8,27 +8,13 @@ import {
   CircleHelp,
 } from "lucide-react";
 import { SherpawMascot } from "../components/SherpawMascot";
+import { useLanguage } from "../i18n/context";
 
-const CLUES = {
-  suspended: {
-    title: "Pressure through consequences",
-    explanation:
-      "Threatening account suspension can pressure you into acting before verifying a request.",
-  },
-  code: {
-    title: "A request for a secret",
-    explanation:
-      "Requests to share verification codes may be attempts to gain access to an account.",
-  },
-  immediately: {
-    title: "An artificial deadline",
-    explanation:
-      "Urgency can discourage independent verification. Pause and check through a channel you know.",
-  },
-};
+type Clue = "suspended" | "code" | "immediately";
 export function Home() {
-  const [clue, setClue] = useState<keyof typeof CLUES>("code");
-  const phrase = (id: keyof typeof CLUES, text: string) => (
+  const { t } = useLanguage();
+  const [clue, setClue] = useState<Clue | null>(null);
+  const phrase = (id: Clue, text: string) => (
     <button
       className="hero-clue"
       aria-pressed={clue === id}
@@ -42,64 +28,52 @@ export function Home() {
     <>
       <section className="home-hero page-width refined-hero">
         <div className="hero-copy">
-          <p className="eyebrow">
-            <span /> A closer look at digital trust
-          </p>
           <h1>
-            Understand
-            <br />
-            before you <em>trust.</em>
+            {t("home.understand")}
+            <br /> {t("home.before")} <em>{t("home.trust")}</em>
           </h1>
-          <p className="hero-description">
-            Look beyond a suspicious message or a privacy policy. See the
-            evidence, understand the concern, choose your next step.
-          </p>
+          <p className="hero-description">{t("home.description")}</p>
           <div className="hero-actions">
             <Link to="/scam" className="button button-primary">
-              <ScanText size={19} /> Check a message
+              <ScanText size={19} />
+              {t("home.check")}
             </Link>
             <Link to="/privacy" className="button button-secondary">
-              <FileText size={18} /> Review a privacy policy
+              <FileText size={18} />
+              {t("home.review")}
             </Link>
           </div>
           <p className="hero-assurance">
             <LockKeyhole size={17} />
-            <span>
-              Your text is processed in your browser and is not uploaded for
-              analysis.
-            </span>
+            <span>{t("privacy.local")}</span>
           </p>
         </div>
-        <div
-          className="hero-case"
-          aria-label="Interactive fictional message preview"
-        >
+        <div className="hero-case" aria-label={t("home.preview")}>
           <div className="specimen interactive-specimen">
             <div className="specimen-top">
               <span className="specimen-sender">
                 <span className="avatar">N</span>
                 <span>
-                  Northstar support<small>Fictional educational example</small>
+                  <span lang="en">Northstar support</span>
+                  <small>{t("home.fictional")}</small>
                 </span>
               </span>
-              <Search size={19} />
+              <Search size={19} aria-hidden="true" />
             </div>
             <div
               className="specimen-message"
               role="group"
-              aria-label="Select a phrase to explore its meaning"
+              lang="en"
+              aria-label={t("home.select")}
             >
               Your account will be {phrase("suspended", "suspended")}.<br />
               Send your {phrase("code", "verification code")}{" "}
               {phrase("immediately", "immediately")} to restore access.
             </div>
-            <p className="specimen-note">
-              Select a highlighted phrase. This preview is curated, not a live
-              analysis.
-            </p>
+            <p className="specimen-note">{t("home.curated")}</p>
           </div>
           <SherpawMascot
-            state="ready"
+            state={clue === "code" ? "high" : clue ? "some" : "ready"}
             variant="hero"
             dialogue={false}
             priority
@@ -110,49 +84,42 @@ export function Home() {
             aria-live="polite"
             aria-atomic="true"
           >
-            <span className="eyebrow">A clue worth checking</span>
-            <strong>{CLUES[clue].title}</strong>
-            <p>{CLUES[clue].explanation}</p>
+            <span className="eyebrow">{t("home.clue")}</span>
+            <strong>{t(`home.${clue ?? "default"}.title`)}</strong>
+            <p>{t(`home.${clue ?? "default"}.body`)}</p>
           </div>
         </div>
       </section>
       <section className="home-tools page-width" aria-labelledby="tools-title">
         <div className="section-heading">
-          <h2 id="tools-title">Choose what to investigate.</h2>
-          <span>English & Bahasa Indonesia inputs</span>
+          <h2 id="tools-title">{t("home.tools")}</h2>
+          <span>{t("input.languages")}</span>
         </div>
         <div className="home-tool-links">
           <Link to="/scam">
             <ScanText size={26} />
             <div>
-              <h3>A message or offer</h3>
-              <p>
-                Examine pressure, sensitive requests and unusual payment
-                patterns.
-              </p>
+              <h3>{t("home.message")}</h3>
+              <p>{t("home.message.body")}</p>
             </div>
-            <span>Scam analyzer</span>
+            <span>{t("nav.scam")}</span>
           </Link>
           <Link to="/privacy">
             <FileText size={26} />
             <div>
-              <h3>A policy or agreement</h3>
-              <p>
-                Review concerning clauses and what the provided text discloses.
-              </p>
+              <h3>{t("home.policy")}</h3>
+              <p>{t("home.policy.body")}</p>
             </div>
-            <span>Privacy analyzer</span>
+            <span>{t("nav.privacy")}</span>
           </Link>
         </div>
       </section>
       <section className="honesty-note page-width home-limit">
         <CircleHelp size={21} />
         <p>
-          <strong>A reading aid, not a safety verdict.</strong> Transparent
-          rules can miss or misinterpret wording. A low score does not establish
-          safety.
+          <strong>{t("home.boundary.title")}</strong> {t("home.boundary.body")}
         </p>
-        <Link to="/methodology">How it works</Link>
+        <Link to="/methodology">{t("method.how")}</Link>
       </section>
     </>
   );

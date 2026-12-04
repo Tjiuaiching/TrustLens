@@ -1,9 +1,11 @@
+import { useLanguage } from "../i18n/context";
 import type { Ref } from "react";
 import { Check, FlaskConical, LockKeyhole, Search, Trash2 } from "lucide-react";
 import type { AnalysisMode } from "../types/analysis";
 import type { AnalyzerSession } from "../utils/analyzerSession";
 import { EXAMPLES } from "../data/examples";
 import { MAX_INPUT_LENGTH } from "../rules/categories";
+import type { TranslationKey } from "../i18n/translate";
 
 export function AnalyzerInput({
   mode,
@@ -28,6 +30,7 @@ export function AnalyzerInput({
   onClear: () => void;
   onRun: () => void;
 }) {
+  const { t, number } = useLanguage();
   return (
     <form
       className="case-input-form"
@@ -39,14 +42,14 @@ export function AnalyzerInput({
     >
       <div className="input-heading">
         <h2 id="input-title">
-          {mode === "scam" ? "Your message" : "Policy text"}
+          {mode === "scam" ? t("input.message") : t("input.policy")}
         </h2>
-        <span>English / Bahasa Indonesia</span>
+        <span>{t("input.languages")}</span>
       </div>
       <div className="example-picker">
         <FlaskConical size={18} />
         <label className="sr-only" htmlFor="example-select">
-          Load a fictional example
+          {t("input.load")}
         </label>
         <select
           id="example-select"
@@ -54,23 +57,23 @@ export function AnalyzerInput({
           disabled={busy}
           onChange={(event) => onExample(event.target.value)}
         >
-          <option value="">Try a fictional example</option>
+          <option value="">{t("input.try")}</option>
           {EXAMPLES.filter((e) => e.mode === mode).map((e) => (
             <option value={e.id} key={e.id}>
-              {e.title} ({e.language})
+              {t(`example.${e.id}` as TranslationKey)} ({e.language})
             </option>
           ))}
         </select>
       </div>
       {session.example && (
         <p className="loaded-example">
-          <Check size={14} /> Fictional demo text. No real organization or
-          person.
+          <Check size={14} />
+          {t("input.fiction")}
         </p>
       )}
       {mode === "privacy" && (
         <fieldset className="case-scope">
-          <legend>Provided text</legend>
+          <legend>{t("input.provided")}</legend>
           <label>
             <input
               type="radio"
@@ -80,7 +83,7 @@ export function AnalyzerInput({
               disabled={busy}
               onChange={() => onScope("full")}
             />{" "}
-            Full policy
+            {t("input.full")}
           </label>
           <label>
             <input
@@ -91,12 +94,12 @@ export function AnalyzerInput({
               disabled={busy}
               onChange={() => onScope("excerpt")}
             />{" "}
-            Partial excerpt
+            {t("input.excerpt")}
           </label>
         </fieldset>
       )}
       <label htmlFor="analysis-text" className="sr-only">
-        {mode === "scam" ? "Message to analyze" : "Policy to analyze"}
+        {mode === "scam" ? t("input.messageLabel") : t("input.policyLabel")}
       </label>
       <textarea
         id="analysis-text"
@@ -109,8 +112,8 @@ export function AnalyzerInput({
         aria-describedby="input-help input-count input-error"
         placeholder={
           mode === "scam"
-            ? "Paste an SMS, WhatsApp message, email or offer…"
-            : "Paste a privacy policy, terms of service or a specific clause…"
+            ? t("input.messagePlaceholder")
+            : t("input.policyPlaceholder")
         }
         spellCheck={false}
       />
@@ -121,10 +124,14 @@ export function AnalyzerInput({
           disabled={busy || (!session.text && !session.result)}
           onClick={onClear}
         >
-          <Trash2 size={15} /> Clear text
+          <Trash2 size={15} />
+          {t("input.clear")}
         </button>
         <span id="input-count">
-          {session.text.length.toLocaleString()} / 100,000 characters
+          {t("input.count", {
+            count: number(session.text.length),
+            max: number(MAX_INPUT_LENGTH),
+          })}
         </span>
       </div>
       <div id="input-error" role="alert">
@@ -137,17 +144,15 @@ export function AnalyzerInput({
       >
         <Search size={18} />
         {busy
-          ? "Analyzing in your browser…"
+          ? t("input.pending")
           : mode === "scam"
-            ? "Analyze message"
-            : "Analyze policy"}
+            ? t("input.analyzeMessage")
+            : t("input.analyzePolicy")}
       </button>
       <p className="case-input-privacy" id="input-help">
         <LockKeyhole size={17} />
         <span>
-          Your text is processed in your browser and is not uploaded for
-          analysis. Avoid actual passwords, active OTPs or financial
-          credentials.
+          {t("privacy.local")} {t("input.secrets")}
         </span>
       </p>
     </form>

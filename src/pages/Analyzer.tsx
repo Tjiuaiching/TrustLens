@@ -1,6 +1,7 @@
+import { useLanguage } from "../i18n/context";
 import { useRef, useState } from "react";
 import { Link, useOutletContext } from "react-router-dom";
-import { AlertCircle, FileText, LockKeyhole, ScanText } from "lucide-react";
+import { AlertCircle, FileText, ScanText } from "lucide-react";
 import type { AnalysisMode } from "../types/analysis";
 import { EXAMPLES } from "../data/examples";
 import { analyze } from "../engines/analyze";
@@ -10,13 +11,18 @@ import { AnalysisOverview } from "../components/AnalysisOverview";
 import { AnalyzerInput } from "../components/AnalyzerInput";
 import { Results } from "../components/Results";
 import { SherpawMascot } from "../components/SherpawMascot";
+import { localizeResult } from "../i18n/presentation";
 
 export function Analyzer({ mode }: { mode: AnalysisMode }) {
+  const { t, locale } = useLanguage();
   const { sessions, dispatch } = useOutletContext<SessionContext>();
   const session = sessions[mode];
   const { text, scope, result, view } = session;
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<
+    "" | "analyzer.emptyError" | "analyzer.runError"
+  >("");
+  const displayedResult = result ? localizeResult(result, locale) : null;
   const input = useRef<HTMLTextAreaElement>(null);
   const overviewHeading = useRef<HTMLHeadingElement>(null);
   const feedbackHeading = useRef<HTMLHeadingElement>(null);
@@ -44,7 +50,7 @@ export function Analyzer({ mode }: { mode: AnalysisMode }) {
     if (busy) return;
     setError("");
     if (!text.trim()) {
-      setError("Paste text or load a fictional example first.");
+      setError("analyzer.emptyError");
       focusEditor();
       return;
     }
@@ -63,9 +69,7 @@ export function Analyzer({ mode }: { mode: AnalysisMode }) {
         )?.focus(),
       );
     } catch {
-      setError(
-        "The analysis could not finish. Try a shorter excerpt. Your text has not been uploaded.",
-      );
+      setError("analyzer.runError");
       dispatch({ mode, type: "edit" });
     } finally {
       setBusy(false);
@@ -77,27 +81,29 @@ export function Analyzer({ mode }: { mode: AnalysisMode }) {
         <div>
           <p className="eyebrow">
             <Icon size={16} />
-            {mode === "scam" ? "Scam analyzer" : "Privacy analyzer"}
+            {mode === "scam" ? t("nav.scam") : t("nav.privacy")}
           </p>
           <h1>
             {complete && view === "results"
-              ? "Investigation workspace"
+              ? t("analyzer.workspace")
               : mode === "scam"
-                ? "Check a message."
-                : "Review a privacy policy."}
+                ? t("analyzer.message")
+                : t("analyzer.policy")}
           </h1>
         </div>
-        <span className="case-local">
-          <LockKeyhole size={15} /> Local analysis · no account required
-        </span>
       </header>
       <div className="sr-only" role="status" aria-live="polite">
         {busy
-          ? "Analysis in progress"
+          ? t("input.pending")
           : stale
-            ? "Input changed. The previous analysis is out of date."
+            ? t("analyzer.changed")
             : result
-              ? `Analysis finished. ${result.level}. ${result.score === null ? "No score assigned." : `Score ${result.score} out of 100.`}`
+              ? result.score === null
+                ? t("analyzer.completedNoScore")
+                : t("analyzer.completed", {
+                    level: displayedResult?.level ?? "",
+                    score: result.score,
+                  })
               : ""}
       </div>
       {(!complete || view === "editor") && (
@@ -106,15 +112,13 @@ export function Analyzer({ mode }: { mode: AnalysisMode }) {
             <div className={`editing-notice ${stale ? "is-stale" : ""}`}>
               <AlertCircle size={18} />
               <p>
-                {stale
-                  ? "Input or scope changed. Analyze again to update the score and evidence."
-                  : "Your previous analysis is kept while you edit."}
+                {stale ? t("analyzer.editDirty") : t("analyzer.editCurrent")}
               </p>
               <button
                 className="text-button"
                 onClick={() => dispatch({ mode, type: "show-results" })}
               >
-                {stale ? "View previous analysis" : "Return to analysis"}
+                {stale ? t("analyzer.previous") : t("analyzer.return")}
               </button>
             </div>
           )}
@@ -123,7 +127,7 @@ export function Analyzer({ mode }: { mode: AnalysisMode }) {
               mode={mode}
               session={session}
               busy={busy}
-              error={error}
+              error={error ? t(error) : ""}
               inputRef={input}
               onText={(value) => {
                 dispatch({ mode, type: "text", text: value });
@@ -146,27 +150,27 @@ export function Analyzer({ mode }: { mode: AnalysisMode }) {
             />
             <section
               className="case-companion"
-              aria-label="Analysis guidance"
+              aria-label={t("actions.title")}
               aria-busy={busy}
             >
               <SherpawMascot state={state} priority />
               {result && result.status !== "complete" && !stale ? (
                 <div className="context-feedback">
                   <h2 ref={feedbackHeading} tabIndex={-1}>
-                    More context needed
+                    {t("analyzer.context")}
                   </h2>
-                  <p>{result.summary}</p>
-                  <strong>No score has been assigned.</strong>
+                  <p>{displayedResult?.summary}</p>
+                  <strong>{t("analyzer.noScore")}</strong>
                 </div>
               ) : (
                 <p className="companion-help">
                   {stale
-                    ? "When you’re ready, analyze again. The previous result remains linked to its original text."
-                    : "Paste a complete message or policy, or try a fictional example. Every observation will point to the words behind it."}
+                    ? t("analyzer.editDirty")
+                    : t(`analyzer.instructions.${mode}`)}
                 </p>
               )}
               <Link to="/methodology" className="inline-methodology">
-                How the rules work
+                {t("method.how")}
               </Link>
             </section>
           </div>
@@ -193,12 +197,6 @@ export function Analyzer({ mode }: { mode: AnalysisMode }) {
           <Results key={session.revision} result={result} stale={stale} />
         </div>
       )}
-      <p className="case-page-boundary">
-        {mode === "scam"
-          ? "Pattern detection does not verify identity or link safety."
-          : "Concern scoring does not determine legal compliance."}{" "}
-        <Link to="/about">About & privacy</Link>
-      </p>
     </div>
   );
 }

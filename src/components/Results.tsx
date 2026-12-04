@@ -1,14 +1,15 @@
+import { useLanguage } from "../i18n/context";
 import { useRef, useState } from "react";
 import {
   ChevronDown,
   FileSearch,
-  ListChecks,
   Search,
   SlidersHorizontal,
   X,
 } from "lucide-react";
 import type { AnalysisResult, Severity } from "../types/analysis";
 import { filterFindings, orderedFindings } from "../utils/investigation";
+import { localizeResult } from "../i18n/presentation";
 import {
   InteractiveOriginalText,
   type EvidenceReveal,
@@ -23,12 +24,14 @@ import {
 
 type DetailTab = "evidence" | "score" | "actions" | "coverage";
 export function Results({
-  result,
+  result: rawResult,
   stale = false,
 }: {
   result: AnalysisResult;
   stale?: boolean;
 }) {
+  const { t, locale, number } = useLanguage();
+  const result = localizeResult(rawResult, locale);
   const [tab, setTab] = useState<DetailTab>("evidence");
   const [category, setCategory] = useState("all");
   const [severity, setSeverity] = useState<Severity | "all">("all");
@@ -40,11 +43,11 @@ export function Results({
   );
   const sequence = useRef(0);
   const tabs: { id: DetailTab; label: string }[] = [
-    { id: "evidence", label: "Evidence" },
-    { id: "score", label: "Score breakdown" },
-    { id: "actions", label: "Recommended actions" },
+    { id: "evidence", label: t("tab.evidence") },
+    { id: "score", label: t("tab.score") },
+    { id: "actions", label: t("tab.actions") },
     ...(result.mode === "privacy"
-      ? [{ id: "coverage" as const, label: "Disclosure coverage" }]
+      ? [{ id: "coverage" as const, label: t("tab.coverage") }]
       : []),
   ];
   const filtered = filterFindings(result.findings, category, severity);
@@ -97,7 +100,8 @@ export function Results({
         <section className="source-panel" aria-labelledby="source-heading">
           <div className="source-toolbar">
             <h2 id="source-heading">
-              <FileSearch size={18} /> Original text
+              <FileSearch size={18} />
+              {t("source.title")}
             </h2>
             <button
               className="source-toggle text-button"
@@ -105,7 +109,7 @@ export function Results({
               aria-controls="source-body"
               onClick={() => setSourceOpen(!sourceOpen)}
             >
-              {sourceOpen ? "Hide text" : "Show text"}
+              {sourceOpen ? t("source.hide") : t("source.show")}
               <ChevronDown size={16} />
             </button>
             {openId && (
@@ -117,23 +121,20 @@ export function Results({
                   showFinding(openId);
                 }}
               >
-                Return to finding
+                {t("source.return")}
               </button>
             )}
           </div>
           <div id="source-body" hidden={!sourceOpen}>
             <div className="source-caption">
+              <span>{stale ? t("source.previous") : ""}</span>
               <span>
-                {stale ? "Previous analyzed version" : "Exact submitted text"}
-              </span>
-              <span>
-                {result.originalText.length.toLocaleString()} characters
+                {t("source.count", {
+                  count: number(result.originalText.length),
+                })}
               </span>
             </div>
-            <p className="source-hint">
-              Select a highlight to explore its findings. Links remain plain
-              text.
-            </p>
+            <p className="source-hint">{t("source.hint")}</p>
             <InteractiveOriginalText
               text={result.originalText}
               findings={result.findings}
@@ -143,19 +144,19 @@ export function Results({
               visible={sourceOpen}
             />
             <div className="source-legend">
-              <span>Concern wording</span>
-              <span>Informational wording</span>
+              <span>{t("source.concern")}</span>
+              <span>{t("source.info")}</span>
             </div>
           </div>
         </section>
         <section
           className="investigation-panel"
-          aria-label="Investigation details"
+          aria-label={t("results.details")}
         >
           <div
             className={`investigation-tabs tabs-${tabs.length}`}
             role="tablist"
-            aria-label="Investigation sections"
+            aria-label={t("results.sections")}
             onKeyDown={(event) => {
               if (
                 !["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)
@@ -190,9 +191,6 @@ export function Results({
                 onClick={() => setTab(item.id)}
               >
                 {item.label}
-                {item.id === "evidence" && (
-                  <span>{result.findings.length}</span>
-                )}
               </button>
             ))}
           </div>
@@ -206,18 +204,15 @@ export function Results({
               <>
                 <div className="evidence-section-heading">
                   <div>
-                    <h2>Follow the evidence.</h2>
-                    <p>
-                      Higher-priority concerns first. Select a finding to see
-                      why it matters.
-                    </p>
+                    <h2>{t("results.findings")}</h2>
+                    <p>{t("results.hint")}</p>
                   </div>
                   <Search size={22} />
                 </div>
                 <div className="case-filters">
                   <SlidersHorizontal size={16} />
                   <label className="sr-only" htmlFor="category-filter">
-                    Filter by category
+                    {t("filter.category")}
                   </label>
                   <select
                     id="category-filter"
@@ -227,7 +222,7 @@ export function Results({
                       resetSelection();
                     }}
                   >
-                    <option value="all">All categories</option>
+                    <option value="all">{t("filter.allCategories")}</option>
                     {result.categories
                       .filter((c) => c.count > 0)
                       .map((c) => (
@@ -237,7 +232,7 @@ export function Results({
                       ))}
                   </select>
                   <label className="sr-only" htmlFor="severity-filter">
-                    Filter by severity
+                    {t("filter.severity")}
                   </label>
                   <select
                     id="severity-filter"
@@ -247,11 +242,11 @@ export function Results({
                       resetSelection();
                     }}
                   >
-                    <option value="all">All severities</option>
-                    <option value="high">High</option>
-                    <option value="medium">Medium</option>
-                    <option value="low">Low</option>
-                    <option value="info">Informational</option>
+                    <option value="all">{t("filter.allSeverities")}</option>
+                    <option value="high">{t("severity.high")}</option>
+                    <option value="medium">{t("severity.medium")}</option>
+                    <option value="low">{t("severity.low")}</option>
+                    <option value="info">{t("severity.info")}</option>
                   </select>
                 </div>
                 {selected.length > 0 && (
@@ -259,12 +254,12 @@ export function Results({
                     <div>
                       <span>
                         {related.length > 1
-                          ? `${related.length} findings share this evidence`
-                          : "Selected evidence"}
+                          ? t("selection.shared", { count: related.length })
+                          : t("selection.selected")}
                       </span>
                       <button
                         className="icon-button"
-                        aria-label="Clear evidence selection"
+                        aria-label={t("selection.clear")}
                         onClick={resetSelection}
                       >
                         <X size={16} />
@@ -275,6 +270,9 @@ export function Results({
                         {related.map((f) => (
                           <button
                             key={f.id}
+                            data-kind={
+                              f.weight > 0 ? "concern" : "informational"
+                            }
                             aria-pressed={openId === f.id}
                             onClick={() => {
                               setOpenId(f.id);
@@ -288,22 +286,25 @@ export function Results({
                     )}
                   </div>
                 )}
-                <p className="filter-count" role="status">
-                  Showing {filtered.length} of {result.findings.length}{" "}
-                  observations
-                  {selected.length ? ` · ${selected.length} selected` : ""}
-                </p>
+                {filtered.length !== result.findings.length && (
+                  <p className="filter-count" role="status">
+                    {t("filter.count", {
+                      count: filtered.length,
+                      total: result.findings.length,
+                    })}
+                  </p>
+                )}
                 {!filtered.length && (
                   <div className="case-empty-message">
                     <h3>
                       {result.findings.length
-                        ? "No observations match these filters."
-                        : "No indicators matched these rules."}
+                        ? t("filter.empty")
+                        : t("results.empty")}
                     </h3>
                     <p>
                       {result.findings.length
-                        ? "Try another filter or clear both to see all observations."
-                        : "This does not establish safety. Use context and independent verification before acting."}
+                        ? t("filter.retry")
+                        : t("results.emptyHint")}
                     </p>
                     {result.findings.length > 0 && (
                       <button
@@ -313,7 +314,7 @@ export function Results({
                           setSeverity("all");
                         }}
                       >
-                        Clear filters
+                        {t("filter.clear")}
                       </button>
                     )}
                   </div>
@@ -321,7 +322,7 @@ export function Results({
                 <div
                   className="finding-list"
                   role="group"
-                  aria-label="Analysis findings"
+                  aria-label={t("results.group")}
                 >
                   {filtered.map((f) => (
                     <FindingAccordion
@@ -344,13 +345,6 @@ export function Results({
             {tab === "coverage" && <DisclosureCoverage result={result} />}
           </div>
         </section>
-      </div>
-      <div className="case-bottom-note">
-        <ListChecks size={18} />
-        <p>
-          Keep the context in view. A low score never establishes safety, and a
-          high score does not confirm fraud or unlawful practices.
-        </p>
       </div>
       <AnalysisLimitations result={result} />
     </>

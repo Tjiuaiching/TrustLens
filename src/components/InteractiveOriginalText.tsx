@@ -1,3 +1,4 @@
+import { useLanguage } from "../i18n/context";
 import { useEffect, useMemo, useRef } from "react";
 import type { RiskIndicator } from "../types/analysis";
 import { evidenceSegments } from "../utils/investigation";
@@ -22,6 +23,7 @@ export function InteractiveOriginalText({
   reveal: EvidenceReveal | null;
   visible: boolean;
 }) {
+  const { t } = useLanguage();
   const root = useRef<HTMLDivElement>(null);
   const segments = useMemo(
     () => evidenceSegments(text, findings),
@@ -47,7 +49,7 @@ export function InteractiveOriginalText({
     <div
       className="interactive-original"
       ref={root}
-      aria-label="Original analyzed text"
+      aria-label={t("source.original")}
     >
       {segments.map((segment) => {
         if (!segment.findingIds.length)
@@ -58,14 +60,24 @@ export function InteractiveOriginalText({
         const weighted = findings.some(
           (f) => segment.findingIds.includes(f.id) && f.weight > 0,
         );
+        const highConcern = findings.some(
+          (f) =>
+            segment.findingIds.includes(f.id) &&
+            f.weight > 0 &&
+            f.severity === "high",
+        );
         return (
           <button
             type="button"
             key={segment.start}
             className={`evidence-highlight ${weighted ? "weighted" : "informational"}`}
             data-finding-ids={segment.findingIds.join(" ")}
+            data-severity={highConcern ? "high" : undefined}
             aria-pressed={selected}
-            aria-label={`Explore evidence: ${segment.text}. ${segment.findingIds.length} related ${segment.findingIds.length === 1 ? "finding" : "findings"}.`}
+            aria-label={t("source.explore", {
+              text: segment.text,
+              count: segment.findingIds.length,
+            })}
             onClick={() => onSelect(segment.findingIds)}
           >
             {segment.text}
