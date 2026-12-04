@@ -59,9 +59,9 @@ export const idRules = {
     action: verify,
   },
   S02: {
-    title: "Ancaman terhadap akun atau keuangan",
+    title: "Ancaman akun atau tekanan keamanan dalam konteks",
     explanation:
-      "Ancaman kehilangan akses atau denda bisa menekan penerima untuk bertindak tanpa pemeriksaan.",
+      "Ancaman bisa menekan penerima untuk bertindak. Teks tentang masalah keamanan hanya disertakan jika dekat dengan URL dan permintaan verifikasi atau pembukaan tautan yang tidak dinegasikan. Pemberitahuan keamanan yang sah bisa memakai bahasa serupa. Identitas pengirim tidak diverifikasi.",
     action: verify,
   },
   S03: {
@@ -97,13 +97,13 @@ export const idRules = {
   S08: {
     title: "Mengaku sebagai pihak resmi",
     explanation:
-      "Pengirim mengaku memiliki kewenangan di dekat sebuah permintaan. Teks saja tidak dapat membuktikan identitas tersebut.",
+      "Klaim pihak resmi atau peran dukungan muncul dekat sebuah permintaan. Sebutan dukungan teknis saja tidak menambah poin: perlu konteks masalah keamanan dan tautan verifikasi, atau permintaan tindakan sensitif. Teks saja tidak membuktikan identitas pengirim.",
     action: verify,
   },
   S09: {
     title: "Permintaan untuk membuka tautan",
     explanation:
-      "Permintaan membuka tautan bisa mengalihkan langkah berikutnya dari saluran yang kamu percaya. Tujuannya belum dikunjungi atau diverifikasi.",
+      "Arahan membuka tautan, atau permintaan verifikasi akun di dekat URL yang diberikan, bisa mengalihkan langkah berikutnya. Email verifikasi biasa juga bisa cocok dengan indikator berbobot rendah ini. Tujuannya belum dikunjungi atau diverifikasi. Utamakan saluran yang sudah kamu kenal.",
     action: link,
   },
   S10: {
@@ -247,7 +247,7 @@ export const idRules = {
   U04: {
     title: "Struktur tautan tidak biasa",
     explanation:
-      "Informasi pengguna yang tertanam, banyak subdomain, atau URL panjang bisa membuat host sebenarnya lebih sulit diperiksa.",
+      "Informasi pengguna yang tertanam, susunan subdomain bertingkat, atau URL panjang bisa menyulitkan pemeriksaan host. Dua subdomain berurutan yang tampak acak juga diperhatikan jika dekat dengan klaim masalah keamanan dan permintaan verifikasi. Platform hosting dan angka pada nama host saja bukan bukti bahaya. Tujuan tidak diperiksa.",
     action: link,
   },
   C01: {
@@ -256,7 +256,7 @@ export const idRules = {
     action: verify,
   },
   C02: {
-    title: "Ancaman akun disertai permintaan membuka tautan",
+    title: "Tekanan terkait akun disertai permintaan membuka tautan",
     explanation: compound,
     action: verify,
   },

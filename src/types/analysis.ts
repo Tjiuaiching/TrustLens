@@ -54,6 +54,12 @@ export interface AnalysisCoverage {
   detail: string;
   evidence: Evidence[];
 }
+export interface RuleMatchContext {
+  /** Normalized UTF-16 positions for conditions only; evidence uses original offsets. */
+  text: string;
+  start: number;
+  end: number;
+}
 export interface RiskRule {
   id: string;
   mode: AnalysisMode;
@@ -68,7 +74,11 @@ export interface RiskRule {
   reference: "ftc" | "ico" | "prototype";
   skipNegated?: boolean;
   contextRadius?: number;
-  condition?: (context: string, match: string) => boolean;
+  condition?: (
+    context: string,
+    match: string,
+    location?: RuleMatchContext,
+  ) => boolean;
 }
 export interface CategoryScore extends RiskCategory {
   score: number;

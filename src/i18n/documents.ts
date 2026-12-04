@@ -106,6 +106,10 @@ export const documentMessages = {
     en: "U01 shortened host: 12. U02 numeric address: 14. U03 punycode hostname: 10. U04 embedded user information, more than five hostname labels or a URL longer than 220 characters: 12. URL findings share the link category cap of 22. A hostname’s reputation is never checked.",
     id: "U01 host pemendek tautan: 12. U02 alamat numerik: 14. U03 nama host punycode: 10. U04 informasi pengguna tertanam, lebih dari lima bagian nama host, atau URL lebih dari 220 karakter: 12. Temuan URL memakai batas kategori tautan sebesar 22. Reputasi nama host tidak pernah diperiksa.",
   },
+  "method.contextual": {
+    en: "U04 also observes two adjacent opaque-looking subdomains near both a security scare and a verification request. Shared hosting is not inherently suspicious. New security-pressure and verification-link checks use nearby context across paragraphs (up to 600 characters on each side); bare support roles require that combination or a sensitive action. Instructions to verify through an official app are excluded unless the same clause also directs use of a link. Ordinary verification links may produce only the low-weight S09 observation. These checks cannot authenticate a sender or establish fraud.",
+    id: "U04 juga mengamati dua subdomain berurutan yang tampak acak di dekat peringatan keamanan dan permintaan verifikasi. Hosting bersama tidak serta-merta mencurigakan. Pemeriksaan baru atas tekanan keamanan dan tautan verifikasi memakai konteks antarparagraf (hingga 600 karakter di setiap sisi); penyebutan peran dukungan saja memerlukan gabungan itu atau tindakan sensitif. Instruksi verifikasi melalui aplikasi resmi dikecualikan, kecuali klausa yang sama juga mengarahkan penggunaan tautan. Tautan verifikasi biasa dapat menghasilkan hanya pengamatan S09 berbobot rendah. Pemeriksaan ini tidak mengautentikasi pengirim atau memastikan penipuan.",
+  },
   "method.combined": {
     en: "Combined message signals",
     id: "Gabungan indikator pesan",

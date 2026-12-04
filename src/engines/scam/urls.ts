@@ -1,4 +1,6 @@
 import type { RiskIndicator } from "../../types/analysis";
+import { normalizeText } from "../shared/text";
+import { hasOpaqueSubdomains, hasSecurityVerificationLink } from "./context";
 
 /** Remove unmatched wrappers, while preserving a valid IPv6 host or balanced URL path. */
 function trimUrlPunctuation(value: string): string {
@@ -95,12 +97,21 @@ export function analyzeUrls(text: string): RiskIndicator[] {
       url.username ||
       url.password ||
       host.split(".").length > 5 ||
-      raw.length > 220
+      raw.length > 220 ||
+      (hasOpaqueSubdomains(host) &&
+        hasSecurityVerificationLink(
+          normalizeText(
+            text.slice(
+              Math.max(0, match.index - 600),
+              match.index + raw.length + 600,
+            ),
+          ).text,
+        ))
     )
       add(
         "U04",
         "Unusual link structure",
-        "Embedded user information, many subdomains or a long URL can make the actual host harder to inspect.",
+        "Embedded user information, deep nesting or a long URL can obscure the host. Two adjacent opaque-looking subdomains also count when paired with a nearby security scare and verification request. Hosting platforms and numeric-looking labels alone do not establish harm; no destination was checked.",
         12,
       );
   }

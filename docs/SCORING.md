@@ -1,6 +1,6 @@
 # Scoring methodology
 
-Engine version: **1.0.0**.
+Engine version: **1.1.0**.
 
 TrustLens scores matched wording. These original prototype weights and thresholds are not validated probabilities, accuracy measures, legal advice or a compliance test. Reference organizations do not endorse the scores.
 
@@ -50,7 +50,7 @@ Compound findings are included in their own category capped at 40. Every rule co
 | ID | Mode | Category | Finding | Kind | Severity | Weight | Rationale |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S01 | scam | urgency | Pressure to act quickly | indicator | medium | 12 | ftc |
-| S02 | scam | threat | Threat of an account or financial consequence | indicator | high | 18 | ftc |
+| S02 | scam | threat | Account threats or contextual security pressure | indicator | high | 18 | ftc |
 | S03 | scam | credentials | Request for a secret or verification code | indicator | high | 28 | ftc |
 | S04 | scam | credentials | Request for identity or bank details | indicator | medium | 16 | ftc |
 | S05 | scam | financial | Advance fee or payment to unlock a benefit | indicator | high | 24 | ftc |
@@ -84,9 +84,19 @@ Compound findings are included in their own category capped at 40. Every rule co
 | U01 | Known shortener host: bit.ly, tinyurl.com, t.co, s.id, rb.gy, or fictional short.example (www prefix ignored) | 12 |
 | U02 | IPv4 or bracketed IPv6 hostname | 14 |
 | U03 | Punycode hostname containing xn-- | 10 |
-| U04 | Embedded username/password, more than five hostname labels, or URL length >220 | 12 |
+| U04 | Embedded username/password, more than five hostname labels, URL length >220, or the contextual opaque-subdomain condition below | 12 |
 
 All use the links category cap of 22. Only http(s) and www forms are parsed. The URL constructor does not perform a network request. Reputation, redirects, DNS, TLS and destination content are not checked. Shorteners can be legitimate; international names are not inherently deceptive.
+
+The additional U04 condition requires two adjacent subdomain labels, each 8–40 ASCII alphanumeric characters with at least three digits and two letters, plus affirmative security-scare and account-verification wording within 600 original UTF-16 characters on either side of the URL. The last two host labels are excluded from this lexical shape check; this is not public-suffix parsing or an ownership claim. Opaque labels alone add no points under this condition. No shared-hosting platform is blacklisted. Existing deep nesting, user-information and long-URL checks remain independent.
+
+## Contextual message coverage (1.1.0)
+
+S02 retains its 18-point weight and adds common EN/ID security-scare phrases only near a syntactically supplied URL plus an affirmative verification or link directive. S08 retains 8 points: standalone support roles require the security-scare/verification/URL combination within 600 normalized characters on either side, or a nearby sensitive action within its existing 180-character window. Existing explicit authority-claim patterns retain the 180-character request window. S09 retains 8 points and expands multiline link directions and account-verification wording; verification wording requires a supplied URL within its 600-normalized-character window. This low-weight observation can occur in legitimate signup mail. S03 remains exclusively about secrets; ordinary identity/account verification is not a secret request.
+
+New contextual requests apply clause-aware protective negation, while Indonesian descriptive phrases such as `aktivitas yang tidak biasa` do not incorrectly negate a following request. Verification directed through an official app is excluded from the new verification-link context unless its clause also gives an explicit link directive. This is wording recognition, not app or sender authentication. Context windows can cross paragraphs but are bounded; nearby unrelated text, quoted examples and complex negation can still produce errors. A standard-looking URL can still be malicious, and a legitimate security notice can resemble phishing.
+
+No IDs, weights, category caps, concern thresholds or compound dependencies changed. Existing C02 (S02 + S09, 12 points) now activates for contextual account pressure as well as account threats. The owner fixture computes 12 + 18 + 8 + 8 + 12 + 12 = 70; this is a result of the rules, never a target score or fraud probability. See PHISHING-AUDIT.md for the measured before/after fixtures and counterexamples.
 
 ## Compound rules
 
@@ -119,7 +129,7 @@ The Score breakdown reads `CategoryScore.score`, where category caps have alread
 
 For the bundled bank example, the actual rule-weight total is 131; category caps remove 2, leaving 129 before the overall cap. Combined signals contribute 40 within that total. The maximum is 100, the overall cap removes 29, and the final score is 100. These documentation values are generated from the engine; no example total is hardcoded in the interface.
 
-Category bars represent applied points relative to that category's cap, never a probability. Per-rule technical details expose base/applied weights and original offsets. Missing disclosures remain independent of these totals. Engine version, weights, thresholds and rules were unchanged by the UI refinement.
+Category bars represent applied points relative to that category's cap, never a probability. Per-rule technical details expose base/applied weights and original offsets. Missing disclosures remain independent of these totals. Version 1.1.0 expands detection coverage; numerical weights, caps and thresholds remain unchanged.
 
 ## Bundled examples (computed by this script)
 

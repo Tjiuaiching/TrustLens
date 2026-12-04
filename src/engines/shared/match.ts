@@ -29,7 +29,14 @@ export function matchRules(
                 Math.max(0, match.index - rule.contextRadius),
                 match.index + match[0].length + rule.contextRadius,
               );
-        if (rule.condition && !rule.condition(conditionContext, match[0]))
+        if (
+          rule.condition &&
+          !rule.condition(conditionContext, match[0], {
+            text: normalized.text,
+            start: match.index,
+            end: match.index + match[0].length,
+          })
+        )
           continue;
         const span = originalEvidence(
           original,

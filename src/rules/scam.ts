@@ -1,4 +1,13 @@
 import type { RecommendedAction, RiskRule } from "../types/analysis";
+import {
+  SECURITY_SCARE,
+  TECHNICAL_AUTHORITY,
+  ACCOUNT_VERIFICATION,
+  LINK_DIRECTIVE,
+  authorityRequest,
+  contextualScare,
+  contextualLink,
+} from "../engines/scam/context";
 
 const verify: RecommendedAction = {
   id: "verify",
@@ -48,7 +57,7 @@ export const SCAM_RULES: RiskRule[] = [
     id: "S02",
     mode: "scam",
     category: "threat",
-    title: "Threat of an account or financial consequence",
+    title: "Account threats or contextual security pressure",
     weight: 18,
     severity: "high",
     kind: "indicator",
@@ -56,9 +65,12 @@ export const SCAM_RULES: RiskRule[] = [
       /\b(?:account|access|funds|card)\s+(?:will be |has been |is |may be |will |be )?(?:permanently )?(?:suspended|blocked|closed|frozen|terminated)\b/gu,
       /\b(?:akun|rekening|kartu)\s+(?:anda )?(?:akan |telah |segera )?(?:diblokir|ditutup|dibekukan|dinonaktifkan)\b/gu,
       /\b(?:face arrest|legal action against you|pay a penalty|denda tambahan|ancaman penangkapan)\b/gu,
+      SECURITY_SCARE,
     ],
+    condition: contextualScare,
+    contextRadius: 600,
     explanation:
-      "Threatening loss of access or a penalty can pressure a recipient into acting without verification.",
+      "Threats can pressure a recipient into acting. Security-scare wording is included only near a supplied URL and an affirmative verification or link request. A genuine security alert can use similar wording; sender identity is not verified.",
     action: verify,
     skipNegated: true,
     reference: "ftc",
@@ -165,11 +177,12 @@ export const SCAM_RULES: RiskRule[] = [
     patterns: [
       /\b(?:we (?:are|represent)|i am (?:from|with)|this is|official (?:message|notice|support) from)\s+(?:the )?(?:[\p{L}]+\s+){0,3}(?:bank|government|tax office|support team|recruitment team|customer (?:service|support))\b/gu,
       /\b(?:kami (?:dari|adalah|mewakili)|saya dari|pesan resmi dari)\s+(?:[\p{L}]+\s+){0,3}(?:bank|pajak|pemerintah|tim rekrutmen|layanan pelanggan)\b/gu,
+      TECHNICAL_AUTHORITY,
     ],
-    condition: hasRequest,
+    condition: authorityRequest,
     contextRadius: 180,
     explanation:
-      "The sender claims authority near a request. Text alone cannot authenticate that identity.",
+      "An authority or support role appears near a request. A bare technical role needs a security-scare/verification link or a sensitive action nearby; the role alone adds no points. Text cannot authenticate that identity.",
     action: verify,
     skipNegated: true,
     reference: "ftc",
@@ -182,14 +195,13 @@ export const SCAM_RULES: RiskRule[] = [
     weight: 8,
     severity: "low",
     kind: "indicator",
-    patterns: [
-      /\b(?:click|tap|open|follow|visit)\b[^.!?;]{0,50}\b(?:link|https?|www|verify|verification)\b/gu,
-      /\b(?:klik|buka|kunjungi|tekan)\b[^.!?;]{0,50}\b(?:tautan|link|https?|verifikasi)\b/gu,
-    ],
+    patterns: [LINK_DIRECTIVE, ACCOUNT_VERIFICATION],
+    condition: contextualLink,
+    contextRadius: 600,
     explanation:
-      "A link request can redirect the next step away from a channel you trust. The destination has not been visited or verified.",
+      "A link direction, or an account-verification request near a supplied URL, can redirect the next step. Ordinary verification emails can match this low-weight indicator too. The destination has not been visited or verified; prefer a channel you already know.",
     action: link,
-    skipNegated: true,
+    skipNegated: false,
     reference: "ftc",
   },
   {

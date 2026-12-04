@@ -9,7 +9,7 @@ export const COMPOUND_RULES = [
   },
   {
     id: "C02",
-    title: "Account threat paired with a link request",
+    title: "Account pressure paired with a link request",
     requires: ["S02", "S09"],
     weight: 12,
   },

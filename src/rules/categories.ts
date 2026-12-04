@@ -30,7 +30,7 @@ export const CATEGORIES: RiskCategory[] = [
   { id: "purpose", label: "Purpose of processing", cap: 12, mode: "privacy" },
   { id: "compound", label: "Combined signals", cap: 40, mode: "both" },
 ];
-export const ENGINE_VERSION = "1.0.0";
+export const ENGINE_VERSION = "1.1.0";
 export const MAX_INPUT_LENGTH = 100_000;
 export const MIN_INPUT_LENGTH = 20;
 export const LEVELS = [
