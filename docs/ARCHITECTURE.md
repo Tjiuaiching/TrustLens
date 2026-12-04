@@ -8,7 +8,11 @@ React 19, Vite, strict TypeScript and React Router build a static single-page ap
 
 Editing preserves the result snapshot and existing evidence/filter state. `isStale` compares current text and scope with the snapshot; old highlights always use `result.originalText`, never the edited draft. Reanalysis increments a revision and resets selection, filters and tabs. Start fresh resets text, result, example, scope and mascot state for that mode. The existing one-animation-frame yield remains, with no artificial delay; reset/edit controls are disabled while analysis is pending. Inactive views do not render extra mascot images.
 
-`Home` preserves the two-column editorial hero and task entry actions. A contained cream scene groups Sherpaw, a fictional message and its clue explanation. Three native buttons reveal educational explanations and switch the companion from investigating to suspicious or alert. No hero score is fabricated. The methodology page still reads active categories, rules and compound definitions directly from the registries.
+`Home` preserves the two-column editorial hero and task entry actions. The message spans the artwork width, above a reserved lower band overlapped by foreground Sherpaw. A speech-style clue note sits beside him, over a subtle cream motif; there is no enclosing rectangular card. Three native buttons reveal localized explanations and switch the companion from investigating to suspicious or alert. No hero score is fabricated. The methodology page still reads active categories, rules and compound definitions directly from the registries.
+
+Home's four analyzer links and the two header analyzer links clicked while on Home explicitly dispatch `start` before ordinary same-tab navigation. `startInvestigation` respects modified/cancelled clicks. The reducer creates a default target session with a new revision and `wasReset: false`, so Sherpaw starts in the initial sleepy state. Other modes retain their session object. The new route mounts its empty editor, clearing local validation/exploration state; no unconditional mount effect or language-dependent reset is involved. Header links outside Home and Methodology returns retain the existing draft/result. The manual Clear / Start fresh action keeps its existing next-case dialogue through `wasReset: true`.
+
+Both analyzers render the actual first recommendation below an `h3`, with an 8px bottom margin and full-width wrapping. The former 70px label column no longer controls the layout.
 
 ## Interface localization
 
@@ -49,7 +53,7 @@ Desktop source text has a bounded scroll area inside a sticky panel. At widths u
 
 ## Privacy boundary
 
-The engine and UI do not import a networking client. There is no fetch, DNS lookup, analyzed-URL navigation, input logging, remote font, tracking pixel or AI dependency. The only storage API access is the language preference in `LanguageProvider`; no input or evidence enters storage. Text remains in React memory until the current case is cleared or the page reloads/closes. Internal navigation preserves that case; no history database or persistent case session is added. No secure-memory-erasure claim is made.
+The engine and UI do not import a networking client. There is no fetch, DNS lookup, analyzed-URL navigation, input logging, remote font, tracking pixel or AI dependency. The only storage API access is the language preference in `LanguageProvider`; no input or evidence enters storage. Text remains in React memory until the case is explicitly cleared, restarted through a Home entry, or the page reloads/closes. Other navigation preserves the draft/result; no history database or persistent case session is added. No secure-memory-erasure claim is made.
 
 The hosting provider serves static assets and may process connection metadata. That is outside the analysis boundary. Production headers block script network connections, prevent framing, restrict sensitive browser capabilities and omit referrers. Deliberately selected methodology sources navigate to official external guidance; analyzed links always remain plain text.
 

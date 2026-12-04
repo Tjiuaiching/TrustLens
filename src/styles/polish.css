@@ -41,38 +41,44 @@
   gap: 32px;
 }
 .hero-case {
+  --hero-mascot-size: 180px;
+  --hero-overlap: 56px;
   position: relative;
   isolation: isolate;
-  grid-template-columns: 180px minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  align-items: end;
-  gap: 22px 4px;
-  padding: 28px 22px 24px 12px;
-  background: #f1f0e5;
-  border: 1px solid #e1e2d3;
-  border-radius: 14px;
-  overflow: hidden;
+  grid-template-columns: var(--hero-mascot-size) minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  align-items: start;
+  gap: 0 16px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
 }
 .hero-case::before {
   content: "";
   position: absolute;
   z-index: -1;
-  width: 240px;
+  width: min(82%, 380px);
   aspect-ratio: 1;
-  left: 12px;
-  bottom: 24px;
-  border: 1px solid #d8ddca;
+  left: 0;
+  bottom: 34px;
+  background: #f1f0e5;
+  border: 0;
   border-radius: 50%;
 }
 .hero-case .interactive-specimen {
-  grid-column: 2;
+  grid-column: 1 / -1;
   grid-row: 1;
   min-width: 0;
+  width: calc(100% - 28px);
+  justify-self: end;
   margin: 0;
-  padding: 18px 18px 0;
+  /* This lower band is reserved for the foreground art, never message text. */
+  padding: 22px 24px calc(var(--hero-overlap) + 8px);
   transform: none;
   background: #fffdf7;
-  box-shadow: 0 5px 14px #33433208;
+  box-shadow: 0 8px 22px #3343320c;
 }
 .interactive-specimen .specimen-top {
   gap: 8px;
@@ -96,20 +102,49 @@
   overflow-wrap: anywhere;
 }
 .hero-case .sherpaw-hero {
-  --mascot-size: 180px;
+  --mascot-size: var(--hero-mascot-size);
   grid-column: 1;
-  grid-row: 1 / 3;
-  align-self: end;
-  margin: 0 0 12px;
-  z-index: 1;
+  grid-row: 2;
+  align-self: start;
+  margin: calc(-1 * var(--hero-overlap)) 0 0;
+  z-index: 2;
 }
 .hero-clue-note {
+  position: relative;
   grid-column: 2;
   grid-row: 2;
-  padding-left: 12px;
+  padding: 16px 18px;
   min-height: 140px;
-  margin: 0;
-  border-left: 2px solid var(--evidence-concern-active-border);
+  margin: 16px 0 0;
+  border: 0;
+  border-radius: 3px 10px 10px 10px;
+  background: var(--cream);
+}
+.hero-clue-note::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 18px;
+  border-block: 7px solid transparent;
+  border-right: 8px solid var(--cream);
+}
+.hero-clue-stack {
+  display: grid;
+}
+/* Measure all localized notes in one cell so selecting a clue cannot resize it. */
+.hero-clue-copy {
+  grid-area: 1 / 1;
+}
+.hero-clue-copy[aria-hidden="true"] {
+  visibility: hidden;
+}
+.hero-preview-note {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  margin: 14px 0 0 28px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
 }
 .hero-clue-note p {
   color: #59645a;
@@ -242,6 +277,23 @@
 .case-overview-header .eyebrow {
   margin-right: auto;
 }
+.priority-action {
+  display: block;
+  min-width: 0;
+  padding-top: 16px;
+}
+.priority-action > h3 {
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--teal);
+}
+.priority-action p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
 .mascot-speech p {
   margin-top: 0;
 }
@@ -301,14 +353,10 @@
 }
 @media (max-width: 1150px) {
   .hero-case {
-    grid-template-columns: 160px minmax(0, 1fr);
-    padding: 22px 18px 20px 6px;
-  }
-  .hero-case .sherpaw-hero {
-    --mascot-size: 160px;
+    --hero-mascot-size: 160px;
   }
   .hero-case .interactive-specimen {
-    padding-inline: 14px;
+    padding-inline: 22px;
   }
   .main-nav {
     gap: 20px;
@@ -323,22 +371,6 @@
     width: 100%;
     max-width: 660px;
     justify-self: center;
-    grid-template-columns: 160px minmax(0, 1fr);
-    gap: 18px 14px;
-    padding: 24px;
-  }
-  .hero-case .interactive-specimen {
-    grid-column: 2;
-  }
-  .hero-case .sherpaw-hero {
-    grid-row: 1 / 3;
-    align-self: end;
-    margin: 0 0 8px;
-  }
-  .hero-clue-note {
-    grid-column: 2;
-    grid-row: 2;
-    min-height: 0;
   }
   .main-nav {
     gap: 14px;
@@ -404,26 +436,17 @@
     font-size: clamp(42px, 10vw, 57px);
   }
   .hero-case {
-    grid-template-columns: 110px minmax(0, 1fr);
-    gap: 20px 10px;
-    padding: 18px 16px 20px;
+    --hero-mascot-size: 110px;
+    --hero-overlap: 36px;
+    column-gap: 12px;
   }
   .hero-case .interactive-specimen {
-    grid-column: 1 / -1;
-    grid-row: 1;
+    width: calc(100% - 12px);
+    padding-top: 18px;
     padding-inline: 18px;
   }
-  .hero-case .sherpaw-hero {
-    --mascot-size: 110px;
-    grid-column: 1;
-    grid-row: 2;
-    margin: 0;
-    align-self: center;
-  }
   .hero-clue-note {
-    grid-column: 2;
-    grid-row: 2;
-    padding-left: 10px;
+    padding: 13px 14px;
   }
   .hero-clue-note strong {
     font-size: 14px;
@@ -432,9 +455,11 @@
     font-size: 13px;
   }
   .hero-case::before {
-    width: 180px;
+    width: 78%;
     bottom: 10px;
-    left: 2px;
+  }
+  .hero-preview-note {
+    margin-left: 12px;
   }
   .hero-actions .button {
     white-space: normal;
@@ -502,18 +527,14 @@
 }
 @media (max-width: 360px) {
   .hero-case {
-    grid-template-columns: 94px minmax(0, 1fr);
-    padding-inline: 12px;
-    gap: 18px 6px;
-  }
-  .hero-case .sherpaw-hero {
-    --mascot-size: 94px;
+    --hero-mascot-size: 94px;
+    column-gap: 10px;
   }
   .hero-case .interactive-specimen {
     padding-inline: 14px;
   }
   .hero-clue-note {
-    padding-left: 8px;
+    padding-inline: 12px;
   }
   .hero-clue-note p {
     font-size: 12px;

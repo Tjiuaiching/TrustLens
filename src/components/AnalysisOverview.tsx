@@ -88,7 +88,7 @@ export function AnalysisOverview({
         <SherpawMascot state={state} variant="compact" priority />
         {result.actions[0] && (
           <div className="priority-action">
-            <span>{t("overview.first")}</span>
+            <h3>{t("overview.first")}</h3>
             <p>{result.actions[0].text}</p>
           </div>
         )}

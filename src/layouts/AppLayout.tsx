@@ -5,6 +5,7 @@ import { Logo } from "../components/Logo";
 import { initialSessions, sessionReducer } from "../utils/analyzerSession";
 import { useLanguage } from "../i18n/context";
 import { translate, type TranslationKey } from "../i18n/translate";
+import { startInvestigation } from "../utils/investigationNavigation";
 
 export function AppLayout() {
   const { locale, setLocale, t } = useLanguage();
@@ -57,10 +58,24 @@ export function AppLayout() {
             className={open ? "main-nav is-open" : "main-nav"}
             aria-label={t("nav.main")}
           >
-            <NavLink to="/scam" onClick={() => setOpen(false)}>
+            <NavLink
+              to="/scam"
+              onClick={(event) => {
+                if (pathname === "/")
+                  startInvestigation(event, dispatch, "scam");
+                setOpen(false);
+              }}
+            >
               {t("nav.scam")}
             </NavLink>
-            <NavLink to="/privacy" onClick={() => setOpen(false)}>
+            <NavLink
+              to="/privacy"
+              onClick={(event) => {
+                if (pathname === "/")
+                  startInvestigation(event, dispatch, "privacy");
+                setOpen(false);
+              }}
+            >
               {t("nav.privacy")}
             </NavLink>
             <NavLink to="/methodology" onClick={() => setOpen(false)}>

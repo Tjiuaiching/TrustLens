@@ -2,7 +2,13 @@
 
 Date: **December 4, 2026** (client date). Windows, Node 24.14.1, npm 11.11.0. The original 72-test suite passed before changes and remains byte-for-byte unchanged. Engine, rule, type and bundled-example source files are unchanged. This report separates executed checks from unverified browser behavior.
 
-## Actual automated results
+## Latest targeted UX verification
+
+After the Home composition, fresh-entry navigation and recommendation-layout fixes: **264 tests passed, zero failed**, across seven files. All 235 baseline cases are preserved unchanged; `home-investigation.test.tsx` adds 29 regressions. `npm.cmd run lint` passes with zero warnings/errors and `npm.cmd run build` passes strict TypeScript/Vite compilation. The isolated development URL on port 5181 returns HTTP 200. A fresh browser request again failed with “The browser access host is unavailable”; rendered/responsive/touch/screen-reader/console checks remain unverified. No dependency changes or external deployment were made. See TARGETED-UX.md for scope and modified files.
+
+The 29 focused tests exercise all six Home entry points in both locales, default scope/empty editor/sleepy state, reset exploration, stale/error clearing, preservation of the other analyzer, language, editing, result navigation and Methodology returns, actual recommendation text beneath a localized heading, selected-clue accessibility, reducer revision/isolation and modified/cancelled link clicks. Existing test cases/settings were not changed.
+
+## Previous bilingual-polish results
 
 | Check | Result |
 | --- | --- |

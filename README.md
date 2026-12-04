@@ -139,16 +139,16 @@ Windows note: Git may report different sandbox/interactive file ownership. [SUBM
 
 ## Privacy boundaries
 
-- There is no backend, authentication, remote database, tracking script, browser storage or service worker.
+- There is no backend, authentication, remote database, tracking script, input storage or service worker. Browser storage holds only the EN/ID preference.
 - Analysis receives a string and returns data. It does not use fetch, XMLHttpRequest, sockets, navigation or DNS.
 - Input and evidence render as React text nodes. No raw HTML injection is used.
 - Source links on the methodology page open official guidance only after a deliberate click and use `noreferrer`.
-- Clear/start-fresh removes the current module's case. Navigation within TrustLens keeps that case in React memory, so visiting Methodology does not lose a draft. Reload or closing the page removes this in-memory session. Only the EN/ID preference persists; no message history is stored. This is not secure memory erasure.
+- Home analyzer buttons, secondary entries and header analyzer links clicked from Home start a fresh investigation for their target mode, with empty input, default scope and sleepy Sherpaw. The other analyzer and language preference are preserved. Other navigation, including visiting Methodology and returning, retains the current case in memory. Clear/start-fresh also clears the current mode. Reload or closing the page removes all in-memory cases; only EN/ID persists. This is not secure memory erasure.
 - Do not paste live secrets. The static host still receives ordinary asset requests.
 
 ## Known limitations
 
-Basic regex context can miss obfuscation, slang, complex negation, quoted reports, indirect requests, unfamiliar organization phrasing and mixed-language dependencies. The small vocabulary-based language gate can reject valid English or Indonesian. URL analysis is lexical and supports visible http(s)/www links, not all possible link representations. Privacy coverage detects related wording rather than its completeness or legal adequacy; safeguards, real implementation and compliance are not verified. Input is capped at 100,000 UTF-16 characters, with a minimum of 20 characters and four words. English UI copy explains English and Indonesian input analysis.
+Basic regex context can miss obfuscation, slang, complex negation, quoted reports, indirect requests, unfamiliar organization phrasing and mixed-language dependencies. The small vocabulary-based language gate can reject valid English or Indonesian. URL analysis is lexical and supports visible http(s)/www links, not all possible link representations. Privacy coverage detects related wording rather than its completeness or legal adequacy; safeguards, real implementation and compliance are not verified. Input is capped at 100,000 UTF-16 characters, with a minimum of 20 characters and four words. Either interface language can explain English or Indonesian input.
 
 Browser visual and responsive QA remain unverified in this environment; see the explicit manual checklist. DOM interaction tests verify the new user flows but do not measure layout or real browser behavior. Optional history, comparison and report export remain outside the MVP. The supplied presentation is unchanged; slides 3–5 and their notes should be refreshed for the bilingual interface, unified hero, evidence colors and presentation adapter after browser QA. No replacement screenshots were fabricated.
 

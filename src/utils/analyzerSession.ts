@@ -18,6 +18,7 @@ export type SessionEvent = { mode: AnalysisMode } & (
   | { type: "analyzed"; result: AnalysisResult }
   | { type: "edit" }
   | { type: "show-results" }
+  | { type: "start" }
   | { type: "fresh" }
 );
 export interface SessionContext {
@@ -41,8 +42,8 @@ export function initialSessions(): SessionContext["sessions"] {
 export function isStale(session: AnalyzerSession): boolean {
   return Boolean(
     session.result &&
-      (session.text !== session.result.originalText ||
-        session.scope !== session.result.scope),
+    (session.text !== session.result.originalText ||
+      session.scope !== session.result.scope),
   );
 }
 export function sessionReducer(
@@ -85,10 +86,11 @@ export function sessionReducer(
           ? { ...current, view: "results" }
           : current;
       break;
+    case "start":
     case "fresh":
       next = {
         ...newSession(),
-        wasReset: true,
+        wasReset: event.type === "fresh",
         revision: current.revision + 1,
       };
       break;

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useOutletContext } from "react-router-dom";
 import {
   ScanText,
   FileText,
@@ -9,10 +9,14 @@ import {
 } from "lucide-react";
 import { SherpawMascot } from "../components/SherpawMascot";
 import { useLanguage } from "../i18n/context";
+import type { SessionContext } from "../utils/analyzerSession";
+import { startInvestigation } from "../utils/investigationNavigation";
 
-type Clue = "suspended" | "code" | "immediately";
+const CLUES = ["default", "suspended", "code", "immediately"] as const;
+type Clue = Exclude<(typeof CLUES)[number], "default">;
 export function Home() {
   const { t } = useLanguage();
+  const { dispatch } = useOutletContext<SessionContext>();
   const [clue, setClue] = useState<Clue | null>(null);
   const phrase = (id: Clue, text: string) => (
     <button
@@ -34,11 +38,21 @@ export function Home() {
           </h1>
           <p className="hero-description">{t("home.description")}</p>
           <div className="hero-actions">
-            <Link to="/scam" className="button button-primary">
+            <Link
+              to="/scam"
+              className="button button-primary"
+              onClick={(event) => startInvestigation(event, dispatch, "scam")}
+            >
               <ScanText size={19} />
               {t("home.check")}
             </Link>
-            <Link to="/privacy" className="button button-secondary">
+            <Link
+              to="/privacy"
+              className="button button-secondary"
+              onClick={(event) =>
+                startInvestigation(event, dispatch, "privacy")
+              }
+            >
               <FileText size={18} />
               {t("home.review")}
             </Link>
@@ -70,7 +84,6 @@ export function Home() {
               Send your {phrase("code", "verification code")}{" "}
               {phrase("immediately", "immediately")} to restore access.
             </div>
-            <p className="specimen-note">{t("home.curated")}</p>
           </div>
           <SherpawMascot
             state={clue === "code" ? "high" : clue ? "some" : "ready"}
@@ -85,9 +98,20 @@ export function Home() {
             aria-atomic="true"
           >
             <span className="eyebrow">{t("home.clue")}</span>
-            <strong>{t(`home.${clue ?? "default"}.title`)}</strong>
-            <p>{t(`home.${clue ?? "default"}.body`)}</p>
+            <div className="hero-clue-stack">
+              {CLUES.map((id) => (
+                <div
+                  className="hero-clue-copy"
+                  key={id}
+                  aria-hidden={id !== (clue ?? "default")}
+                >
+                  <strong>{t(`home.${id}.title`)}</strong>
+                  <p>{t(`home.${id}.body`)}</p>
+                </div>
+              ))}
+            </div>
           </div>
+          <p className="hero-preview-note">{t("home.curated")}</p>
         </div>
       </section>
       <section className="home-tools page-width" aria-labelledby="tools-title">
@@ -96,7 +120,10 @@ export function Home() {
           <span>{t("input.languages")}</span>
         </div>
         <div className="home-tool-links">
-          <Link to="/scam">
+          <Link
+            to="/scam"
+            onClick={(event) => startInvestigation(event, dispatch, "scam")}
+          >
             <ScanText size={26} />
             <div>
               <h3>{t("home.message")}</h3>
@@ -104,7 +131,10 @@ export function Home() {
             </div>
             <span>{t("nav.scam")}</span>
           </Link>
-          <Link to="/privacy">
+          <Link
+            to="/privacy"
+            onClick={(event) => startInvestigation(event, dispatch, "privacy")}
+          >
             <FileText size={26} />
             <div>
               <h3>{t("home.policy")}</h3>
